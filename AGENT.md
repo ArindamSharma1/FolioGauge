@@ -1,3 +1,5 @@
 # FolioGauge agent handbook
 
-Use [AGENTS.md](AGENTS.md) for the instructions that Claude code/Codex discovers from the project root. It contains the task routing, repository rules, and verification requirements. [project-walktrough.md](project-walktrough.md) covers architecture, setup, APIs, troubleshooting, and the three upstream toolkits.
+Start with [AGENTS.md](AGENTS.md). It is the canonical instruction file for agents working in this repository and covers task routing, engineering defaults, and verification.
+
+Use [REBUILD_PLAN.md](REBUILD_PLAN.md) for the legacy audit, AI-led scanning workflow, self-hosted architecture, and delivery milestones. The [skill index](docs/skills/index.md) lists reusable workflows for debugging, implementation, and review.

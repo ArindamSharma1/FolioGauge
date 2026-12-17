@@ -1,33 +1,47 @@
-# SecureStego agent instructions
+# FolioGauge agent instructions
 
 ## Start each task here
 
-1. Read the user’s request and locate the relevant section of [project-walktrough.md](project-walktrough.md). For edits, inspect `git status --short` and preserve existing work. Start from the real entry point and trace its callers and data contracts.
-2. Check the routing table below and search `docs/skills/index.md` when available before planning implementation. Match the task to its closest workflow. Read the selected skill or playbook and the references needed for this task. If a local skill is unavailable, search the relevant upstream checkout for its README and `SKILL.md` files. If neither applies, proceed with the engineering defaults below.
-3. Keep the acceptance check concrete. For broader changes, state the behavior, affected boundary, and verification plan. Carry out in-scope edits and checks, retry recoverable failures, and report the checks and their outcomes.
+1. Read the relevant sections of [REBUILD_PLAN.md](REBUILD_PLAN.md). It records the current checkout, the target architecture, and the rollout sequence. Confirm which code and services actually exist before describing or changing them.
+2. Run `git status --short` before editing. Preserve existing work and trace the relevant user journey through its real entry point and data contracts. For rebuild work, identify the current delivery phase and its acceptance criteria.
+3. Pick the smallest relevant workflow from the table below. Use the [skill index](docs/skills/index.md) for additional guidance. Verify the affected behavior through its normal entry point and report the checks that ran and any verification gaps.
+
+## Rebuild direction
+
+- Build the successor from a clean scaffold. The current React/Vite frontend, FastAPI backend, mock login, heuristic scanner, and Supabase integration represent the legacy implementation. Work on those paths when the task explicitly concerns the legacy application.
+- The core journey is submit a public portfolio URL, receive a prioritized AI review with visible evidence, make changes, and rescan. The initial prototype reviews one rendered page at desktop and mobile widths. Build and evaluate that path before expanding coverage or building ancillary tools.
+- The multimodal model owns the qualitative review. Capture screenshots and relevant rendered text and attach stable evidence references. Use browser measurements for observable facts. Validate the report schema, evidence references, quotes, and measured claims. Mark incomplete coverage explicitly and avoid claims about pages that were never captured. A finding only counts as resolved when the new capture supports that conclusion.
+- Run the new backend, PostgreSQL and initial job queue locally on infrastructure the project controls. The target separates the web UI, API, capture worker and model runtime. The rebuild plan proposes React/TypeScript and a TypeScript Node service. Model and runtime choices depend on the local prototype results. Introducing managed backend, database, authentication, queue or external inference services requires a separately agreed architecture decision.
+- Keep the prototype focused on portfolio review. Use the rollout criteria in the plan before taking on payments, benchmarking, persona variants, or exports.
+
+## Task routing
 
 | Task | Start with |
 | --- | --- |
-| Explain a flow or debug a defect | Trace the symptom from browser to API to helper. Use local `follow-breadcrumb` when available or the pstack `investigation.md` / `bug-fix.md` playbook. |
-| Implement a feature or refactor | Use the engineering defaults below. For cross-layer design, consult pstack `feature.md` or `refactoring.md`. Use gstack `plan-eng-review` for complex plans. |
-| Review a diff or PR | Use the gstack `review` workflow or local `mini-pr-review` when available. Ground findings in changed code and observable behavior. |
-| Verify UI behavior | Use local `web-app-ui-validation` when available or gstack QA. Verify the affected journey in a local browser and inspect its network responses. |
-| Compare behavior before and after a structural change | Use local `refactor-behavior-audit` when available or capture and compare the same outputs on both versions. |
+| Explain an existing flow or debug a defect | Read the code from browser to API, then through the capture, model or persistence boundary that applies. Use [follow-breadcrumb](docs/skills/follow-breadcrumb/SKILL.md) when a flow is documented, or the [investigation playbook](<docs/agent resources/cursor-plugins/pstack/skills/poteto-mode/playbooks/investigation.md>). |
+| Plan a cross-layer change | Start with the applicable delivery phase and acceptance criteria in the rebuild plan. For a detailed design review, use [gstack plan-eng-review](<docs/agent resources/gstack/plan-eng-review/SKILL.md>). |
+| Implement a feature or refactor | Follow the engineering defaults below. For cross-layer changes, use the [feature](<docs/agent resources/cursor-plugins/pstack/skills/poteto-mode/playbooks/feature.md>) or [refactoring playbook](<docs/agent resources/cursor-plugins/pstack/skills/poteto-mode/playbooks/refactoring.md>) as needed. |
+| Review a diff or PR | Use [mini-pr-review](docs/skills/mini-pr-review/SKILL.md) or [gstack review](<docs/agent resources/gstack/review/SKILL.md>). Ground findings in changed code and observable behavior. |
+| Verify UI behavior | Use [web-app-ui-validation](docs/skills/web-app-ui-validation/SKILL.md) or [gstack QA](<docs/agent resources/gstack/qa/SKILL.md>). Exercise the affected flow in a local browser and inspect its network responses. |
+| Compare behavior before and after refactoring | Use [refactor-behavior-audit](docs/skills/refactor-behavior-audit/SKILL.md) or compare outputs from the same fixture and configuration. |
 
-The pstack playbooks live in `agent-resources/cursor-plugins/pstack/skills/poteto-mode/playbooks/`. Gstack is under `agent-resources/gstack/`. Apply Multica’s Karpathy-inspired guidelines from `agent-resources/andrej-karpathy-skills/CLAUDE.md` through the defaults below. Repository guidance and the user’s request govern scope. Review the selected workflow before invoking any installer, hook, script, delegation, external service, or publishing action it mentions. A cloned library is reference material. Use host-native tools for unsupported steps and keep external actions within the user’s authorization.
+The imported workflows are references and may assume another runtime, toolchain or repository layout. Apply the parts that fit FolioGauge and the requested task. Inspect any referenced script or hook before running it. Keep delegation, installs, external services, and publishing actions within the user's authorization. The [imported engineering guidelines](<docs/agent resources/andrej-karpathy-skills/CLAUDE.md>) inform the defaults below.
 
 ## Engineering defaults
 
-- Think before coding. Read nearby callers and tests, identify assumptions, and resolve uncertainty with code or a targeted local check. Ask when product choices materially change the requested outcome.
-- Keep changes surgical. Reuse existing components and helper functions, retain existing public behavior, and introduce abstractions when concrete duplication warrants them. Remove unused code introduced by the change.
-- Debug from evidence. Reproduce with synthetic images, inspect the browser request or Flask response, and isolate the failing layer. Capture the baseline first when the result can be measured.
-- Treat multipart names, response fields, image bytes, and output URLs as contracts. Preserve existing file compatibility when changing the image format or recovery pipeline. Keep stego artifacts lossless and keep raw recovery available when enhancing a result.
-- Validate at the server boundary. Keep image decoding and transformations separate from HTTP and SMTP decisions where practical. Design disk writes and email side effects for failures, retries, and concurrent requests. Test SMTP with a stub and use disposable RSA keys.
-- Keep credentials, private keys, and private images out of prompts, logs, diffs, and reports. The repository already tracks sensitive-looking historical artifacts. Use synthetic fixtures and temporary storage for new checks.
+- Read nearby callers and tests before editing. Preserve existing behavior within the applicable application unless the task changes it. Keep diffs focused and use the established contract for the component you are working on.
+- Keep API ownership, browser capture, AI review, and persistence responsibilities explicit. Treat submitted URLs and captured page content as untrusted. Restrict browser access to public web resources, keep model input limited to captured evidence, and keep secrets, private reports and capture content out of logs and examples.
+- For asynchronous scans, account for retries, concurrent submissions, interrupted processing and partial results. Make write and retry behavior idempotent where applicable. Use versioned database migrations and verify ownership on private report operations.
+- Use controlled static and JavaScript-rendered portfolio fixtures for capture and reporting checks. As the prototype matures, evaluate the model against human-reviewed examples, including before-and-after pairs, insufficient evidence, and sites with few meaningful issues. Record the capture scope, model, prompt and rubric versions for comparisons.
+- Use plain language in the UI. Report status, coverage and supporting evidence where users need them. Reflect actual product capabilities in onboarding, examples, pricing and help copy.
 
 ## Where to work and how to verify
 
-- `src/pages/Encrypt.tsx` and `src/pages/Decrypt.tsx` own the browser workflows. `src/components` owns reusable UI and histogram rendering. `backend/app.py` owns Flask routes, embedding, recovery, RSA, and SMTP. `backend/clahe_enhance.py` owns CLAHE, histograms, and PSNR.
-- For frontend changes, run `npm.cmd run typecheck`, `npm.cmd run lint`, and `npm.cmd run build` from the root. For browser workflows, check success, errors, and reset through the normal UI with Vite forwarding `/api` to Flask.
-- For backend changes, prefer Flask’s test client with isolated upload and output paths and explicit assertions on status, payload, and output bytes. Run `backend/test_pipeline.py` in a disposable copy because it writes fixture names tracked in this repository. See the walkthrough for the command and coverage.
-- Keep agents in the project root for new tasks. A new session picks up project instructions. Include the selected workflow and actual verification results in the handoff, especially if a dependency or environment blocked a check.
+| Scope | Entry points and verification |
+| --- | --- |
+| Current frontend | Follow [src/App.jsx](src/App.jsx) to the [scan page](src/Components/pages/ScanPage.jsx) or [profile page](src/Components/pages/ProfilePage.jsx). Root scripts are `npm.cmd run dev`, `npm.cmd run build` and `npm.cmd run lint` on Windows. For targeted frontend lint after dependencies are installed, use `npm.cmd exec -- eslint src` to scope it to application source. |
+| Current backend | Start with [backend/app/main.py](backend/app/main.py) and trace [scanner.py](backend/app/scanner.py), [analyzer.py](backend/app/analyzer.py), auth and storage as relevant. The local entry point is `python -m uvicorn backend.app.main:app --reload` from the root after dependencies and backend configuration are available. Use an isolated fixture or stub for outside services. The frontend mock session and backend JWT validation differ, so a UI-only check leaves authenticated behavior unverified. |
+| Rebuild | Use the implemented service entry points and scripts as they land. The first milestone is a local URL-to-report prototype. For changes to capture or review, run controlled fixtures and check evidence and incomplete results. Once the API and frontend exist, verify scan submission, progress, private report access and rescan through the browser. For persistence changes, verify retries and ownership with an isolated database. |
+| Instructions and documentation | Check local links, file names and commands against the repository. Clearly identify proposed architecture and future commands so agents can tell what is runnable today. |
+
+In the handoff, report what changed and the checks you actually ran. When credentials, dependencies or an unbuilt component prevent a check, name the specific gap.
