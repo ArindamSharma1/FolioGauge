@@ -4,13 +4,13 @@
 
 FolioGauge helps someone preparing a portfolio for job applications decide what to improve before they share it. They submit a public URL, an AI reviews the rendered portfolio, and the report shows what the reviewer observed, why it matters, and what to change. The owner can rescan after editing the site and review what improved. A score can summarize the review once the rubric is calibrated against human evaluations.
 
-Build a new frontend, API, worker and database schema from a clean scaffold. The initial backend and database run on infrastructure we control, starting on a local machine. The old checkout documents the original idea and its lessons. The stack and initial audience below are proposals. Local model inference is the first option to test so the complete scan can run on our infrastructure as well.
+Build a new frontend, API, worker and database schema from a clean scaffold. The initial backend and database run on infrastructure we control, starting on a local machine. The old checkout documents the original idea and its lessons. The stack and initial audience below are proposals. Model inference uses a hosted multimodal model API first, paid per use, while the rest of the stack stays on infrastructure we control. Local models remain an option to compare later on cost or privacy grounds.
 
 Start with early-career web developers applying for roles. Use one job-application review rubric for the beta. The existing product also addresses designers and freelancers, but case-study critique and client-facing credibility require distinct rubrics and examples. The first audience is a proposal to test with users during discovery.
 
 ## What the current checkout does
 
-This audit covers `master` at `e048500`. The repository combines a React 19 and Vite single-page app with a separate Python FastAPI backend. Supabase is the intended backend for account and report data. Vercel configuration covers frontend routing. The README describes Next.js, Prisma, browser capture, an LLM and GitHub enrichment. Those describe ambitions or a different architecture than the one in the checkout.
+This audit covers `master` at `e048500`. Later commits up to `3abcf45` added documentation and skills only; the application audit was not repeated. The repository combines a React 19 and Vite single-page app with a separate Python FastAPI backend. Supabase is the intended backend for account and report data. Vercel configuration covers frontend routing. The README describes Next.js, Prisma, browser capture, an LLM and GitHub enrichment. Those describe ambitions or a different architecture than the one in the checkout.
 
 | Area | What is present in the checkout |
 | --- | --- |
@@ -45,7 +45,7 @@ For example, an AI finding could point to the mobile hero where an introductory 
 
 Record the model, prompt version, rubric version and capture scope with each report. Use stable rubric IDs, normalized page and section identifiers, and evidence references to match findings across compatible rescans. A missing finding is insufficient evidence of a fix. Report a finding as resolved only when the new capture supports that conclusion. Show added, persistent or unverified findings where appropriate. Publish the scoring method and coverage rules if a calibrated FolioScore ships. The first release uses findings and coverage and excludes hiring probabilities and synthetic percentiles.
 
-Keep PDF, sharing, GitHub depth, persona variants, scheduled scans, Figma tools and payments outside the first release. Revisit paid scan packs or a subscription after users demonstrate repeat use. Benchmarks would require a defined, representative comparison cohort and a method the product can explain.
+Keep PDF, sharing, GitHub depth, persona variants, scheduled scans, Figma tools and payments outside the first release. The beta enforces a free scan quota sized to the inference budget. The intended model is that higher limits sit behind a paid subscription. Build checkout after users demonstrate repeat use, and price it against the measured cost per completed scan. Benchmarks would require a defined, representative comparison cohort and a method the product can explain.
 
 ## Proposed architecture
 
@@ -57,7 +57,30 @@ Use one repository with independently runnable components. Start locally with co
 | Backend API | A separate TypeScript Node service. It owns application sessions, authorization, portfolio and report access, scan submission and status. Serve the API and web app under one origin for the beta. Use a maintained authentication library with database-backed sessions and invite-only beta access. |
 | PostgreSQL | A self-hosted instance with versioned SQL migrations, a local seed for development, persistent storage, and an initial database-backed job queue. The application owns its schema and jobs. |
 | Capture worker | A separate worker coordinates bounded Playwright browser capture. Capture viewport screenshots or relevant page sections and extract rendered headings, visible text and links with stable evidence IDs. Keep screenshots and inputs small enough to judge where model context and latency are limited. [Playwright screenshot guide](https://playwright.dev/docs/screenshots) |
-| AI inference | A separate model runtime behind an internal review interface. Evaluate local vision models for screenshot understanding, structured findings and acceptable hardware requirements. Ollama is a candidate runtime for the spike. Choose the runtime and model from measured quality, latency and memory on the intended machine. [Ollama vision](https://docs.ollama.com/capabilities/vision), [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) |
+| AI inference | A review service behind an internal review interface calls a hosted multimodal model API first. The API key lives only in that service. It sends only captured evidence, requests schema-constrained structured output, and enforces timeouts, retries with backoff, per-scan token or image caps, and a monthly spending cap. Choose the provider and model from measured review quality, latency and cost per scan, and check the provider's data-retention terms. The same interface allows a local runtime (for example, Ollama) to be compared later. [Ollama vision](https://docs.ollama.com/capabilities/vision) |
+
+### Proposed stack
+
+Agreed as the proposed stack on 2026-12-17. Confirm each choice when its phase begins. Phase 1 needs only the capture worker, the review adapter, the shared schemas and a bare local report page. The API, ORM, queue and authentication choices land in Phase 2, after the pilot.
+
+- **Frontend:** Vite, React and TypeScript, with TanStack Router and TanStack Query (status polling). Styling uses Tailwind CSS and shadcn/ui components owned in the repository.
+- **API:** Fastify on Node 22 LTS, with schema-validated requests and responses. Hono is the lighter alternative.
+- **Shared contract:** Zod schemas in `packages/schema`. They validate model output, API responses and the frontend's data.
+- **Database:** self-hosted PostgreSQL, accessed through Drizzle ORM with version-controlled migrations from drizzle-kit. Kysely is the alternative if an ORM proves unnecessary.
+- **Queue:** pg-boss on the same PostgreSQL instance, providing retries, job expiry and concurrency limits. A dedicated queue is added only when measurements justify it.
+- **Authentication:** Better Auth, with database-backed sessions and invite-only beta access.
+- **Capture:** Playwright in the capture worker.
+- **Inference:** a hosted model API behind the review adapter (see Decisions).
+- **Evidence storage:** a local disk volume first, then self-hosted S3-compatible storage (for example, MinIO) if needed.
+- **Tooling:** pnpm workspaces, Vitest, Playwright end-to-end tests, ESLint and Prettier. Docker Compose runs local services.
+
+Why PostgreSQL rather than MySQL, SQLite or MongoDB:
+- It also hosts the job queue: `FOR UPDATE SKIP LOCKED` and pg-boss let workers claim jobs safely, with no separate queue service.
+- `jsonb` stores and indexes the report JSON alongside the relational tables.
+- Transactional schema changes mean a failed migration rolls back cleanly.
+- Partial unique indexes and strong transactions back the idempotency and quota-reservation rules.
+- Drizzle, pg-boss and Better Auth support it first-class, and `pgvector` is available later without adding another database.
+- SQLite limits concurrent writes once there are several workers. Accounts, scans and quotas are relational data, which rules out MongoDB.
 
 ### Scan lifecycle
 
@@ -69,14 +92,66 @@ Use one repository with independently runnable components. Start locally with co
 
 The initial data model needs accounts, portfolios, scan jobs and reports. Add usage reservations when quotas are enforced and artifact metadata if evidence images are retained. Store only the evidence needed for the report, with explicit expiry for any retained screenshots. Verify ownership for every report read or delete, implement account deletion, and keep full URLs, page text and secrets out of operational logs. Apply schema changes through version-controlled migrations and test the product with synthetic site fixtures.
 
-Start with one machine, a Postgres-backed queue and a single worker. Give browser capture and model inference separate concurrency and memory budgets so one cannot exhaust the other. Track queue time, capture and inference latency, peak memory, incomplete reviews, recommendation accuracy and cost per completed scan. Scale worker replicas or move inference to a dedicated machine we control when sustained demand justifies it. Add a dedicated queue when PostgreSQL contention or throughput becomes a measured constraint. Before beta, rehearse backup and restore, confirm deploy and rollback, and keep the database and model endpoint private.
+Start with one machine, a Postgres-backed queue and a single worker. Give browser capture and model inference separate concurrency and memory budgets so one cannot exhaust the other. Track queue time, capture and inference latency, peak memory, incomplete reviews, recommendation accuracy and cost per completed scan. Scale worker replicas when sustained demand justifies it, and reconsider local inference if hosted cost per scan becomes a constraint. Add a dedicated queue when PostgreSQL contention or throughput becomes a measured constraint. Before beta, rehearse backup and restore, confirm deploy and rollback, and keep the database and model endpoint private.
+
+## Decisions and prototype details
+
+Decided (2026-12-17): the first audience remains early-career web developers. Inference uses a hosted multimodal model API first, with usage limits. Higher limits are intended to sit behind a paid subscription once the rollout criteria are met. Local inference hardware is deferred. Claude Sonnet 5.5 is the proposed default model, pending the Phase 1 comparison. The monthly budget is still to be set.
+
+**Evaluation and determinism**
+- Define a versioned report JSON schema in Phase 0. Make it the single contract shared by the worker, API and UI, for example as a shared TypeScript package with runtime validation.
+- Track three review-quality measures separately, because valid evidence does not guarantee sound advice and a model can score well by reporting very little:
+  - Grounding: the share of findings whose cited evidence supports the claim. Proposed starting threshold: 90% on held-out examples.
+  - Prioritization: the share of top findings that a human reviewer agrees belong among the top fixes.
+  - Recall: obvious high-impact issues that human reviewers flagged and the model missed.
+- Set thresholds for all three before Phase 1 runs.
+- Make capture settings consistent: fixed viewports (proposed: 1440×900 desktop and 390×844 mobile), a pinned browser version, and disabled animations with reduced motion. For readiness, do not rely on network idle as the primary signal. Use a bounded check that main content is visible and fonts have loaded, with a deadline. Record a timed-out readiness check as a coverage limit.
+- Add prompt-injection fixtures, meaning pages with hidden or visible instructions aimed at the model. Confirm that the output stays bound to the rubric.
+- Build a golden-file replay runner: a CLI that sends stored captures through a model or prompt version and diffs the resulting reports. Prompt and model changes are then measured on the same evidence, without re-capturing.
+
+**Capture details**
+- An evidence region is a pixel bounding box on a named screenshot, plus a DOM selector and text anchor where available. The UI can highlight the region, and rescans can match it after layout shifts.
+- Detect cookie or consent banners, login walls and bot challenges. Report them as coverage limits, not as portfolio findings.
+- The browser assigns evidence IDs to text blocks and screenshot crops during capture. The model may cite only those IDs, and validation rejects any other reference.
+- Store captures by URL, viewport and content hash. Retries, replays and model comparisons reuse the stored capture. A rescan the user requests always captures the live page again.
+
+**First-impression check**
+- At submission, the user may optionally enter a target role (for example, "frontend developer").
+- The model independently describes the role the homepage appears to communicate and the project a visitor notices first. It cites the relevant screenshot region.
+- When a target role was given, the report shows it next to the model's reading, so a mismatch is easy to spot (for example, "You're applying for frontend roles, but your homepage reads as a generalist profile"). Without a target role, the report shows only the model's reading.
+- Include this check in the Phase 0 rubric and in the human-labeled evaluation set.
+- The submitter must confirm the portfolio is theirs or that they are authorized to scan it. Honor robots.txt disallow rules for the scanner user agent, and report a blocked scan as incomplete.
+
+**Process**
+- Phase 1 begins by choosing a hosted provider and setting the cost-per-scan and latency budget the model must meet. Keep provider keys out of the repository.
+- Shortlist hosted vision models and keep the review adapter provider-neutral. Proposed Phase 1 candidates (Anthropic prices checked 2026-12-17; confirm the others on official pricing pages):
+  - Claude Sonnet 5.5 ($2 / $10 per million input / output tokens): the proposed default for quality per cost, at about $0.06 per scan.
+  - Claude Haiku 5.5 ($0.10 / $0.50): the low-cost option, at about $0.003 per scan.
+  - One Google Gemini model and one OpenAI model at a comparable tier, for comparison.
+  - These estimates assume about 15k input and 3k output tokens per scan. Image token counts differ by provider, so measure actual usage.
+- Choose the model that meets the evidence-accuracy targets at the lowest cost per usable report. For each run, record the provider, model version, image sizes, token usage and cost. Cache the fixed rubric prompt where the provider supports it.
+- Growth path: free-tier scans may use a cheaper model and paid scans a stronger one (for example Claude Opus 5.5 at $4 / $20, about $0.12 per scan, or the best candidate at that time). Switching is a configuration change behind the same review interface. Re-run the held-out evaluation before any model switch.
+- Keep Phase 1 small: a capture command, a model adapter and a local report page. Keep the service boundaries in code, but do not deploy each component separately yet.
+- Before any pilot run, agree on the spend and data rules:
+  - Which evidence is sent to the hosted provider.
+  - When screenshots expire.
+  - How retries count against the global budget.
+- Measure cost per usable report, including failed attempts and retries.
+- Phase 1.5 (in the delivery table) is the gate before Phase 2.
+- In the beta, add per-finding "useful" and "wrong" feedback to support calibration.
+
+**Repository and operations**
+- Proposed monorepo layout: `apps/web`, `apps/api`, `workers/capture`, `services/review` (hosted model adapter), `packages/schema`, `db/migrations` and `fixtures/`. The legacy app stays where it is until cutover.
+- Logs identify work by scan ID only, never by URL, page text or screenshot. Keep basic metrics (stage latency, failures, memory) in a Postgres table before adopting any external tooling.
+- Screenshot retention proposal: keep screenshots while the report is accessible so the evidence stays visible, apply a default expiry (for example, 30 days), and delete them with the report or account. Confirm this before Phase 2.
 
 ## Delivery sequence and exit criteria
 
 | Phase | Deliverable | Exit criterion |
 | --- | --- | --- |
 | 0. Report and evaluation set | Draft the rubric and a sample report. Label a small set of consented portfolios and controlled static and JavaScript fixtures. Include before and after examples, strong sites with few issues, and cases where evidence is incomplete. | Human reviewers can identify which claims are supported and whether the top fixes are worth making. Keep held-out examples for evaluating changes. |
-| 1. Local AI scan prototype | From a local command, capture desktop and mobile evidence and return a structured review. Compare model candidates and text-only versus screenshot-plus-text inputs on the same examples. Record evidence accuracy, missed findings, repeated-run consistency, latency and memory. | A local model can produce page-specific recommendations human reviewers can verify on the held-out examples within the hardware budget. If the model falls short, adjust input size, model or hardware and measure again before committing to the stack. Verify browser restrictions before enabling broad URL submission. |
+| 1. AI scan prototype (hosted model) | From a local command, capture desktop and mobile evidence and send it to a hosted multimodal model API for a structured review. Compare model candidates and text-only versus screenshot-plus-text inputs on the same examples. Record evidence accuracy, missed findings, repeated-run consistency, latency and cost per scan. | A hosted model produces page-specific recommendations that human reviewers can verify on the held-out examples, within the cost-per-scan and latency budget. If it falls short, adjust the input size, prompt or model and measure again before committing. Verify browser restrictions before enabling broad URL submission. |
+| 1.5 Pilot with real users | A minimal local report page with no accounts. Review the portfolios of three to five target users. Ask each participant to pick one recommendation, apply it to their portfolio and rescan. Show old and new evidence side by side, and mark the finding resolved, still present or unverified. Note whether usage looks recurring or tied to application cycles. | Pilot users can name a fix they would make, and at least one participant completes the edit-and-rescan loop with a change the report can verify. Only then start Phase 2. |
 | 2. End-to-end beta | Build the frontend, API, login, Postgres migrations, queue, review pipeline, private reports and rescan comparison. Run the full stack locally and deploy it to a machine we control when ready. | Two accounts can complete isolated scans. Duplicate submissions, worker restarts and partial results leave history consistent. A known fix is verified on rescan. Account deletion and backup restoration pass. |
 | 3. Calibrate and grow | Measure report completion, first useful action, repeat scans and verified fixes. Review unsupported or unstable findings and measure capacity on the beta host. | Use those results to choose the next investment among multi-page coverage, review quality, scan capacity and repeat usage. |
 
