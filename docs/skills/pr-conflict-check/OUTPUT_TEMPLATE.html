@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open PR merge status</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #525252;
+      --line: #e5e5e5;
+      --paper: #fff;
+      --wash: #fafafa;
+      --green: #1f7a4d;
+      --green-wash: #edf7f1;
+      --amber: #a36a1c;
+      --amber-wash: #fdf6ea;
+      --red: #b3392f;
+      --red-wash: #fdf1f0;
+      --link: #1d4ed8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; }
+    main { width: min(100% - 32px, 1080px); margin: 0 auto; padding: 42px 0 64px; }
+    h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+    h2 { margin: 34px 0 10px; font-size: 1.3rem; }
+    p { margin: 8px 0; }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .meta, .note { color: var(--muted); font-size: .92rem; }
+    .counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin: 22px 0 28px; }
+    .count { min-height: 82px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    .count strong { display: block; margin-bottom: 3px; font-size: 1.65rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .count span { color: var(--muted); font-size: .9rem; }
+    .count.clean strong { color: var(--green); }
+    .count.conflict strong { color: var(--red); }
+    .count.unknown strong { color: var(--amber); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 690px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: var(--wash); font-size: .84rem; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    .status { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: .86rem; font-weight: 650; white-space: nowrap; }
+    .clean { color: var(--green); background: var(--green-wash); }
+    .conflict { color: var(--red); background: var(--red-wash); }
+    .unknown { color: var(--amber); background: var(--amber-wash); }
+    .commit { white-space: nowrap; }
+    code { padding: 2px 5px; border-radius: 4px; background: var(--wash); font-size: .9em; }
+    .empty { padding: 14px; color: var(--muted); }
+    footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 600px) {
+      main { width: min(100% - 22px, 1080px); padding-top: 28px; }
+      table { min-width: 0; }
+      thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      tbody, tbody tr, tbody td { display: block; width: 100%; }
+      tbody tr { padding: 8px 12px; border-bottom: 1px solid var(--line); }
+      tbody tr:last-child { border-bottom: 0; }
+      tbody td { display: grid; grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr); gap: 10px; padding: 7px 0; border: 0; overflow-wrap: anywhere; }
+      tbody td::before { content: attr(data-label); color: var(--muted); font-size: .82rem; font-weight: 650; }
+      .commit { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Open PR merge status</h1>
+      <p class="meta">For <strong>harsh</strong> · Generated December 9, 2026</p>
+      <p>3 open PRs across 2 repositories. One PR has conflicts; the other two are clean.</p>
+      <div class="counts" aria-label="Pull request totals">
+        <div class="count"><strong>3</strong><span>open PRs</span></div>
+        <div class="count clean"><strong>2</strong><span>clean</span></div>
+        <div class="count conflict"><strong>1</strong><span>has conflicts</span></div>
+        <div class="count unknown"><strong>0</strong><span>unknown merge state</span></div>
+      </div>
+    </header>
+
+    <section aria-labelledby="web-title">
+      <h2 id="web-title">web-app · 2 open PRs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>PR</th><th>Merge status</th><th>Latest commit</th><th>Commits behind dev</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="PR"><a href="https://github.com/example/web-app/pull/481">#481 · Improve run history filters</a></td>
+              <td data-label="Merge status"><span class="status clean">Clean</span></td>
+              <td data-label="Latest commit"><span class="commit">Dec 8, 2026 · <code>8a31c2f</code></span></td>
+              <td data-label="Commits behind dev">2</td>
+            </tr>
+            <tr>
+              <td data-label="PR"><a href="https://github.com/example/web-app/pull/476">#476 · Fix date picker</a></td>
+              <td data-label="Merge status"><span class="status conflict">Has conflicts</span></td>
+              <td data-label="Latest commit"><span class="commit">Dec 6, 2026 · <code>31d6ef0</code></span></td>
+              <td data-label="Commits behind dev">5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="core-title">
+      <h2 id="core-title">api-server · 1 open PR</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>PR</th><th>Merge status</th><th>Latest commit</th><th>Commits behind dev</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="PR"><a href="https://github.com/example/api-server/pull/209">#209 · Add run export endpoint</a></td>
+              <td data-label="Merge status"><span class="status clean">Clean</span></td>
+              <td data-label="Latest commit"><span class="commit">Dec 7, 2026 · <code>7c209ab</code></span></td>
+              <td data-label="Commits behind dev">Unknown</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The `dev` ref was unavailable for this repository, so its behind count could not be calculated.</p>
+    </section>
+
+    <footer>Behind count means commits present on the base branch (`dev` in this sample) and missing from the PR head. Sample data for layout only.</footer>
+  </main>
+</body>
+</html>

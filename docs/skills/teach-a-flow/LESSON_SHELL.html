@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Lesson — replace with the flow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  /* teach-a-flow lesson shell.
+     Light theme only, by decision — no dark mode, no theme button.
+     The chrome is writeup/SHELL.html; the additions below are the parts a
+     lesson needs and a plain writeup does not: rounds, diagrams, and the
+     questions block. Change nothing structural — fill the content in. */
+  :root{
+    --bg:#ffffff; --bg-elevated:#fafafa;
+    --line:#e5e5e5; --line-strong:#d4d4d4;
+    --ink:#171717; --ink-2:#525252; --ink-3:#a3a3a3; --mono-ink:#737373;
+    --blue:#1d4ed8; --blue-light:#eff6ff; --blue-dark:#1e40af;
+    --low:#b3392f; --low-soft:#fdf1f0;
+    --mid:#a36a1c; --mid-soft:#fdf6ea;
+    --high:#1f7a4d; --high-soft:#edf7f1;
+    --sans:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+       padding:0 2rem 6rem;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:64rem;margin:0 auto}
+  a{color:var(--blue)}
+  p{color:var(--ink-2)}
+  strong{color:var(--ink);font-weight:700}
+  ul,ol{color:var(--ink-2)}
+  li{margin:.3rem 0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--blue-light);
+       color:var(--blue-dark);padding:.1em .35em}
+  pre{background:var(--bg-elevated);border:1px solid var(--line);
+      padding:.85rem 1.1rem;overflow-x:auto;line-height:1.5}
+  pre code{background:none;color:var(--ink);padding:0;font-size:.82rem}
+
+  /* ---------- header ---------- */
+  header{padding:4.5rem 0 2.8rem;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+          text-transform:uppercase;color:var(--mono-ink);margin:0 0 1rem;
+          display:flex;align-items:center;gap:.75rem}
+  .kicker::before{content:"";width:2rem;height:3px;background:var(--blue)}
+  h1{font-weight:800;letter-spacing:-.03em;line-height:1.15;
+     font-size:clamp(1.5rem,2.8vw,2.2rem);margin:0;max-width:38ch;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--blue)}
+  .headmeta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+  .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line-strong);
+        background:var(--bg);padding:.3rem .75rem;color:var(--ink-2)}
+  .chip strong{color:var(--ink);font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:3rem 0 0}
+  h2.label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.4rem;
+     font-family:var(--mono);font-size:.72rem;font-weight:600;
+     letter-spacing:.08em;text-transform:uppercase;color:var(--mono-ink)}
+  h2.label::before{content:"";width:2rem;height:3px;background:var(--blue)}
+  h3{margin:1.6rem 0 .5rem;font-size:1.02rem;font-weight:700;letter-spacing:-.01em}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--bg);border:1px solid var(--line);
+        padding:1.2rem 1.4rem;margin:0 0 .8rem}
+  .card h3{margin:0 0 .35rem}
+  .card p{margin:.2rem 0;max-width:75ch;font-size:.94rem}
+  .card .file{font-family:var(--mono);font-size:.72rem;color:var(--mono-ink);
+        letter-spacing:.03em;margin:0 0 .4rem;display:block}
+
+  /* ---------- numbered walk (steps) ---------- */
+  ol.walk{margin:0;padding:0;list-style:none;counter-reset:st}
+  ol.walk li{counter-increment:st;display:flex;gap:1.1rem;align-items:baseline;
+             background:var(--bg);border:1px solid var(--line);
+             padding:.95rem 1.2rem;margin-bottom:.55rem;font-size:.95rem}
+  ol.walk li::before{content:counter(st,decimal-leading-zero);font-family:var(--mono);
+             font-weight:700;font-size:1.1rem;color:var(--blue);min-width:1.8rem}
+  ol.walk li>div{color:var(--ink-2)}
+  ol.walk li>div strong{color:var(--ink)}
+
+  /* ---------- status tags ---------- */
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;
+       text-transform:uppercase;padding:.22rem .6rem;flex-shrink:0}
+  .tag.built{background:var(--high-soft);color:var(--high)}
+  .tag.planned{background:var(--mid-soft);color:var(--mid)}
+  .tag.blue{background:var(--blue-light);color:var(--blue-dark)}
+  .tag.red{background:var(--low-soft);color:var(--low)}
+
+  /* ---------- aside ---------- */
+  .note{background:var(--mid-soft);border-left:3px solid var(--mid);
+        padding:.85rem 1.1rem;margin:1rem 0;font-size:.9rem;color:var(--ink)}
+  .note.blue{background:var(--blue-light);border-left-color:var(--blue)}
+
+  /* ---------- tables ---------- */
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);margin:.7rem 0}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--bg)}
+  th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;
+     text-transform:uppercase;color:var(--mono-ink);font-weight:600}
+  td:first-child code{background:none;color:var(--ink);padding:0}
+
+  /* ---------- accordion (past rounds live here) ---------- */
+  details.fold{background:var(--bg);border:1px solid var(--line);margin:0 0 .55rem}
+  details.fold summary{cursor:pointer;padding:.9rem 1.2rem;font-size:.95rem;
+        color:var(--ink);list-style:none;display:flex;gap:.8rem;align-items:baseline}
+  details.fold summary::-webkit-details-marker{display:none}
+  details.fold summary::before{content:"+";font-family:var(--mono);font-weight:700;
+        color:var(--blue);min-width:1rem}
+  details.fold[open] summary::before{content:"–"}
+  details.fold summary strong{color:var(--ink)}
+  details.fold .fold-body{padding:0 1.2rem 1rem 3rem;font-size:.92rem;color:var(--ink-2)}
+  details.fold .fold-body p{max-width:75ch}
+
+  /* ---------- anchor nav ---------- */
+  nav.anchornav{position:sticky;top:0;z-index:5;display:flex;gap:1.4rem;
+        overflow-x:auto;white-space:nowrap;background:var(--bg);
+        border-bottom:1px solid var(--line);padding:.85rem 0;margin:0}
+  nav.anchornav a{font-family:var(--mono);font-size:.7rem;font-weight:600;
+        letter-spacing:.06em;text-transform:uppercase;color:var(--mono-ink);
+        text-decoration:none;flex-shrink:0}
+  nav.anchornav a:hover{color:var(--blue)}
+
+  /* ---------- code reference footnotes ---------- */
+  .ref{font-family:var(--mono);font-size:.72rem;color:var(--mono-ink);
+       letter-spacing:.03em;margin:1.1rem 0 0;line-height:1.7}
+
+  /* ---------- diagrams ---------- */
+  .dgm{border:1px solid var(--line);background:var(--bg-elevated);
+       padding:1.1rem;margin:.9rem 0;overflow-x:auto}
+  .dgm .cap{font-family:var(--mono);font-size:.7rem;color:var(--mono-ink);
+       letter-spacing:.05em;text-transform:uppercase;margin-bottom:.7rem}
+  .dgm svg{display:block;width:100%;height:auto;min-width:540px}
+  svg .box{fill:var(--blue-light);stroke:var(--blue);stroke-width:1.2}
+  svg .box2{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.2}
+  svg .boxok{fill:var(--high-soft);stroke:var(--high);stroke-width:1.2}
+  svg .boxfail{fill:var(--low-soft);stroke:var(--low);stroke-width:1.2}
+  svg text{font-family:var(--mono);fill:var(--ink)}
+  svg .t{font-size:12px;font-weight:600}
+  svg .s{font-size:10.5px;fill:var(--ink-2)}
+  svg .sl{font-size:10px;fill:var(--mono-ink);letter-spacing:.06em;text-transform:uppercase}
+  svg .edge{stroke:var(--blue);stroke-width:1.3;fill:none}
+  svg .edge2{stroke:var(--ink-3);stroke-width:1.1;fill:none;stroke-dasharray:4 3}
+  svg .fail{stroke:var(--low);stroke-width:1.3;fill:none}
+  svg .life{stroke:var(--line-strong);stroke-width:1;stroke-dasharray:3 4}
+
+  /* ---------- rounds ---------- */
+  .round{padding-top:.5rem}
+  .round.current{border-top:0}
+  details.round-past{margin-top:1rem}
+
+  /* ---------- preserved answers inside a past round ---------- */
+  .answer{background:var(--bg);border:1px solid var(--line);padding:.8rem 1rem;
+        margin:0 0 .55rem}
+  .answer .qnum{font-family:var(--mono);font-weight:700;color:var(--blue);font-size:.8rem}
+  .answer .answer-text{margin:.25rem 0 0;color:var(--ink-2);font-size:.92rem;max-width:75ch}
+  .answer .answer-text.blank{font-family:var(--mono);color:var(--ink-3);font-size:.8rem}
+  .grading{background:var(--high-soft);border-left:3px solid var(--high);
+        padding:.7rem .95rem;margin:0 0 .8rem;font-size:.9rem;color:var(--ink)}
+  .grading.partial{background:var(--mid-soft);border-left-color:var(--mid)}
+
+  /* ---------- questions ---------- */
+  .qbox{background:var(--bg);border:1px solid var(--line);padding:1.1rem 1.3rem;margin:0 0 .8rem}
+  .qbox .qnum{font-family:var(--mono);font-weight:700;color:var(--blue);font-size:.85rem}
+  .qbox .qtext{margin:.35rem 0 .6rem;color:var(--ink);font-size:.95rem;max-width:75ch}
+  .qbox textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line-strong);
+       background:var(--bg-elevated);padding:.7rem .9rem;font:15px/1.55 var(--sans);
+       color:var(--ink);outline:none}
+  .qbox textarea:focus{border-color:var(--blue);background:var(--bg)}
+  .qbox .saved{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);
+       letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem;min-height:1em}
+  .copyrow{display:flex;gap:.8rem;align-items:center;margin:1.2rem 0;flex-wrap:wrap}
+  .btn{background:var(--bg);border:1px solid var(--line-strong);
+       padding:.55rem 1rem;cursor:pointer;font:600 .74rem var(--mono);
+       letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--blue-dark);color:#fff}
+  .copyhint{font-family:var(--mono);font-size:.72rem;color:var(--mono-ink)}
+
+  /* ---------- foot ---------- */
+  .foot{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:3.5rem;
+        font-size:.76rem;color:var(--ink-3);font-family:var(--mono);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ======================= HEADER (replace title/facts) ======================= -->
+<header>
+  <p class="kicker">teach-a-flow &middot; lesson</p>
+  <h1>Replace with the flow this lesson teaches</h1>
+  <div class="headmeta">
+    <span class="chip"><strong>Round 2</strong> of the lesson</span>
+    <span class="chip"><strong>1 part</strong> + questions</span>
+    <span class="chip"><strong>3 questions</strong> at the end</span>
+  </div>
+</header>
+
+<!-- ======================= ANCHOR NAV (ids must exist below) ======================= -->
+<nav class="anchornav">
+  <a href="#phase">This round</a>
+  <a href="#diagram">The picture</a>
+  <a href="#history">Earlier rounds</a>
+  <a href="#answers">Your answers</a>
+</nav>
+
+<!-- ======================= CURRENT ROUND (always first) =======================
+     Exactly one element with class "round current". data-round is the integer
+     round number. Every question block this round is data-round="2" too. -->
+<div class="round current" data-round="2">
+
+  <section id="phase">
+    <h2 class="label">Part 1 — what this round adds</h2>
+    <p>One layer of the flow, in the order it happens. Plain language; file names are
+       footnotes (<code>path/to/file.ts</code>), not the spine of a sentence.</p>
+    <ol class="walk">
+      <li><div><strong>Step one.</strong> What happens, in everyday words.</div></li>
+      <li><div><strong>Step two.</strong> The next thing, and who does it.</div></li>
+    </ol>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Setting</th><th>Normal value (dev value)</th><th>What it decides</th></tr></thead>
+        <tbody>
+          <tr><td><code>EXAMPLE_FLAG</code></td><td><code>on</code> (dev: <code>off</code>)</td><td>Replace with a real flag verified in the code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ref">if you want the code: path/to/service.ts &middot; path/to/other.ts</p>
+  </section>
+
+  <section id="diagram">
+    <h2 class="label">The picture</h2>
+    <div class="dgm">
+      <div class="cap">example diagram — every svg needs role="img" and aria-label</div>
+      <svg viewBox="0 0 640 90" role="img" aria-label="Example flow: step 01 leads to step 02">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+            <path d="M0,0 L7,3 L0,6 z" fill="#1d4ed8"/>
+          </marker>
+        </defs>
+        <rect class="box" x="10" y="25" width="180" height="40"/>
+        <text class="t" x="100" y="50" text-anchor="middle">01 does a thing</text>
+        <rect class="box" x="280" y="25" width="180" height="40"/>
+        <text class="t" x="370" y="50" text-anchor="middle">02 then the next</text>
+        <line class="edge" x1="190" y1="45" x2="278" y2="45" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ---------------- questions: one .qbox per question ----------------
+       Each textarea saves to localStorage as PAGE:r<round>:q<n> and restores on
+       load. The copy/download buttons collect only this round's boxes. -->
+  <section class="questions" data-round="2" id="answers">
+    <h2 class="label">Your answers — Round 2</h2>
+    <div class="note blue">
+      Answer in your own words. What you write stays in this browser across a reload.
+      When the boxes are done, press <strong>Copy answers</strong> and paste the text
+      into the chat — or <strong>Download answers</strong> and drop the file in the repo.
+    </div>
+
+    <div class="qbox" data-round="2" data-q="1">
+      <span class="qnum">Q1</span>
+      <p class="qtext">Explain in your own words what this round adds, and why it happens that way.</p>
+      <textarea placeholder="Type your answer here…"></textarea>
+      <div class="saved"></div>
+    </div>
+
+    <div class="qbox" data-round="2" data-q="2">
+      <span class="qnum">Q2</span>
+      <p class="qtext">What would break if this step happened in a different order, or not at all?</p>
+      <textarea placeholder="Type your answer here…"></textarea>
+      <div class="saved"></div>
+    </div>
+
+    <div class="qbox" data-round="2" data-q="3">
+      <span class="qnum">Q3</span>
+      <p class="qtext">Which part was unclear, or what do you want more detail on next round? ("Nothing, it all landed" is a fine answer.)</p>
+      <textarea placeholder="Type your answer here…"></textarea>
+      <div class="saved"></div>
+    </div>
+
+    <div class="copyrow">
+      <button class="btn primary" id="copyBtn" type="button" data-round="2">Copy answers</button>
+      <button class="btn" id="downloadBtn" type="button" data-round="2">Download answers</button>
+      <span class="copyhint" id="copyHint">Makes "1. … 2. …" text, ready to paste into the chat.</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ======================= PAST ROUNDS (folded, below) =======================
+     One <details class="fold round-past" data-round="N"> per finished round.
+     The summary is a complete sentence: what the round covered and how the
+     answers went. The body holds the grading line and the learner's answers
+     verbatim as read-only .answer blocks — never a textarea, so Copy never
+     picks up an old answer. Remove this example when Round 1 is first built. -->
+<details class="fold round-past" data-round="1" id="history">
+  <summary><strong>Round 1 — the spine.</strong> Covered the players and the order. Answers: 2 solid, 1 partial (the scheduler).</summary>
+  <div class="fold-body">
+    <p class="grading partial"><strong>Grading:</strong> Q1 solid. Q2 partial — the states were right, the owner of each was missing. Q3 missing — re-taught this round.</p>
+    <div class="answer" data-q="1">
+      <span class="qnum">Q1</span>
+      <p class="answer-text">The learner's answer, kept as written.</p>
+    </div>
+    <div class="answer" data-q="2">
+      <span class="qnum">Q2</span>
+      <p class="answer-text">The learner's answer, kept as written.</p>
+    </div>
+    <div class="answer" data-q="3">
+      <span class="qnum">Q3</span>
+      <p class="answer-text blank">(not answered)</p>
+    </div>
+  </div>
+</details>
+
+<!-- ======================= FOOT ======================= -->
+<div class="foot">
+  Round 2 of a teach-a-flow lesson. Built from docs/breadcrumb_analysis/&lt;flow&gt;/.
+  Your answers stay in this browser; Copy or Download puts them where the next round can read them.
+</div>
+
+</div>
+
+<script>
+(function () {
+  // SKILL: set PAGE to the lesson slug so saved answers never collide across lessons.
+  var PAGE = 'lesson';
+  var root = document.querySelector('.round.current');
+  var ROUND = root ? parseInt(root.getAttribute('data-round'), 10) : 1;
+
+  // Scope to the current round only. Past rounds keep read-only .answer blocks,
+  // so there is nothing here to accidentally re-collect.
+  var boxes = Array.prototype.slice.call(
+    document.querySelectorAll('.questions[data-round="' + ROUND + '"] .qbox[data-round="' + ROUND + '"]')
+  );
+
+  boxes.forEach(function (box) {
+    var n = box.getAttribute('data-q');
+    var ta = box.querySelector('textarea');
+    var saved = box.querySelector('.saved');
+    if (!ta) return;
+    var key = PAGE + ':r' + ROUND + ':q' + n;
+    var timer = null;
+
+    try {
+      var stored = localStorage.getItem(key);
+      if (stored !== null && stored !== '') ta.value = stored;
+    } catch (e) { /* storage unavailable — answers just won't persist */ }
+
+    ta.addEventListener('input', function () {
+      try { localStorage.setItem(key, ta.value); } catch (e) {}
+      if (!saved) return;
+      saved.textContent = 'saving…';
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        saved.textContent = ta.value.trim() ? 'saved' : '';
+      }, 600);
+    });
+
+    if (saved && ta.value.trim()) saved.textContent = 'saved';
+  });
+
+  function collect() {
+    return boxes.map(function (box, i) {
+      var ta = box.querySelector('textarea');
+      var v = (ta && ta.value ? ta.value : '').trim().replace(/\s+/g, ' ');
+      return (i + 1) + '. ' + (v === '' ? '(not answered)' : v);
+    }).join('\n');
+  }
+
+  var btn = document.getElementById('copyBtn');
+  var dl = document.getElementById('downloadBtn');
+  var hint = document.getElementById('copyHint');
+  var defaultHint = hint ? hint.textContent : '';
+  var filename = PAGE + '-answers-r' + ROUND + '.txt';
+
+  function done(ok) {
+    if (!btn) return;
+    btn.textContent = ok ? 'Copied' : 'Select and copy manually';
+    if (hint) hint.textContent = ok
+      ? 'Paste it into the chat — the next round is built from it.'
+      : 'Your browser blocked the copy. A box with the text opened below — select it and press Ctrl/Cmd-C.';
+    setTimeout(function () {
+      btn.textContent = 'Copy answers';
+      if (hint) hint.textContent = defaultHint;
+    }, 6000);
+  }
+
+  function fallback(text) {
+    var t = document.createElement('textarea');
+    t.value = text;
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.focus();
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+    done(ok);
+    if (!ok) {
+      var pre = document.createElement('pre');
+      pre.appendChild(document.createTextNode(text));
+      pre.setAttribute('tabindex', '0');
+      var row = document.querySelector('.copyrow');
+      if (row) { row.appendChild(pre); pre.focus(); }
+    }
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var text = collect();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { done(true); },
+          function () { fallback(text); }
+        );
+      } else {
+        fallback(text);
+      }
+    });
+  }
+
+  if (dl) {
+    dl.addEventListener('click', function () {
+      var blob = new Blob([collect()], { type: 'text/plain' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  }
+})();
+</script>
+</body>
+</html>

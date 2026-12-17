@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Native readiness audit — {{REPO_NAME}}</title>
+<!--
+  HOW TO USE THIS TEMPLATE (for the auditing agent):
+  1. DO NOT rebuild or retype this file — it embeds ~60KB of base64 fonts and
+     hand-assembling it in shell heredocs breaks on escaping. Work with files:
+       a. cp this template to pattern-engineering-audit/report.html
+       b. Write your filled-in body (everything that goes between the
+          BODY:BEGIN / BODY:END markers, starting <div class="wrap"> and ending
+          </div>) to pattern-engineering-audit/report-body.html using your
+          normal file-writing tool — never a shell heredoc.
+       c. Splice it in with the python one-liner given in Quickstart step 2
+          (it swaps everything between the two BODY marker comments for your
+          body file; the markers sit just inside <body> at the end of this file).
+       d. Delete report-body.html. Open report.html and confirm no {{TOKEN}} is left.
+  2. In your body, replace every {{TOKEN}} with real content from report.md.
+  3. The body between the markers below is a worked example of the structure
+     (header, score rows, findings, areas, top 5, decisions, footer) — mirror
+     its classes and layout for all 11 areas.
+  4. Score classes: score-low (0-3), score-mid (4-6), score-high (7-10).
+     Set both the class and the CSS var --v (0-10) on each meter.
+  4b. Area cards ALWAYS appear in checklist order (1..11) — the order is the
+      impact order of the areas. Never re-sort by score.
+  4c. The overall {{N}} is the AVERAGE of the area scores, rounded to the
+      nearest whole number, leaving out area 10 (git workflows & CI) and any
+      N/A area. Area 10 stays in its own lane: not in the average, not in
+      "What's broken", not in the top 5.
+  5. Keep it self-contained: no CDN links, no external images, no added fonts.
+  6. Delete every comment like this one before handing the report over.
+  7. DO NOT LET THE EXAMPLES BIAS YOU. The sample scores (6, 2, 9), the red
+     placeholder classes, and the failure-flavored sample sentences are
+     illustration only — they are not the expected shape of a report. Score
+     from your own evidence. A strong repo produces a mostly green page with
+     a high overall and few findings; if that's what you found, that's what
+     you write. Every grade-* and score-* class comes from the actual number,
+     never from what the placeholder happened to say.
+-->
+<style>
+  /* System font stacks — no embedded fonts */
+  :root{
+    --bg:#ffffff; --bg-elevated:#fafafa;
+    --line:#e5e5e5; --line-strong:#d4d4d4;
+    --ink:#171717; --ink-2:#525252; --ink-3:#a3a3a3; --mono-ink:#737373;
+    --blue:#1d4ed8; --blue-light:#eff6ff; --blue-dark:#1e40af;
+    --low:#b3392f; --low-soft:#fdf1f0;
+    --mid:#a36a1c; --mid-soft:#fdf6ea;
+    --high:#1f7a4d; --high-soft:#edf7f1;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+       padding:0 2rem 6rem;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:64rem;margin:0 auto}
+  a{color:var(--blue)}
+  p{color:var(--ink-2)}
+  code{font-family:var(--mono);font-size:.85em;background:var(--blue-light);
+       color:var(--blue-dark);padding:.1em .35em}
+  pre{background:var(--bg-elevated);border:1px solid var(--line);
+      padding:.85rem 1.1rem;overflow-x:auto}
+  pre code{background:none;color:var(--ink);padding:0;font-size:.82rem}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- section labels: the DK signature ---------- */
+  h2.label{display:flex;align-items:center;gap:.75rem;margin:0 0 1.4rem;
+     font-family:var(--mono);font-size:.72rem;font-weight:600;
+     letter-spacing:.08em;text-transform:uppercase;color:var(--mono-ink)}
+  h2.label::before{content:"";width:2rem;height:3px;background:var(--blue)}
+
+  /* ---------- verdict band ---------- */
+  header{padding:4.5rem 0 2.8rem;border-bottom:1px solid var(--line);
+         display:flex;gap:3rem;align-items:flex-start;flex-wrap:wrap}
+  .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+          text-transform:uppercase;color:var(--mono-ink);margin:0 0 1rem;
+          display:flex;align-items:center;gap:.75rem}
+  .kicker::before{content:"";width:2rem;height:3px;background:var(--blue)}
+  h1.verdict{font-weight:800;letter-spacing:-.03em;line-height:1.15;
+             font-size:clamp(1.4rem,2.6vw,2.1rem);margin:0;max-width:38ch;
+             text-wrap:balance}
+  h1.verdict em{font-style:normal;color:var(--blue)}
+  .headmeta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+  .chip{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line-strong);
+        background:var(--bg);padding:.3rem .75rem;color:var(--ink-2)}
+  .chip strong{color:var(--ink);font-weight:600}
+  .overall{margin-left:auto;text-align:right;flex-shrink:0;background:var(--bg);
+           border:1px solid var(--line);padding:1.4rem 1.6rem}
+  .overall .big{font-family:var(--mono);font-size:4.2rem;line-height:1;
+                font-weight:700;letter-spacing:-.04em}
+  .overall .of{font-size:1.3rem;color:var(--ink-3);font-weight:400}
+  .overall .rule-note{font-size:.76rem;color:var(--mono-ink);max-width:15rem;
+                margin:.5rem 0 0;font-family:var(--mono)}
+  .overall.grade-low .big{color:var(--low)}
+  .overall.grade-mid .big{color:var(--mid)}
+  .overall.grade-high .big{color:var(--high)}
+
+  section{padding:3rem 0 0}
+
+  /* ---------- score grid ---------- */
+  .grid{border:1px solid var(--line);border-bottom:none}
+  .cell{display:grid;grid-template-columns:minmax(11rem,15rem) 1fr minmax(2.6rem,auto) minmax(14rem,1.4fr);
+        gap:1.2rem;align-items:center;background:var(--bg);
+        border-bottom:1px solid var(--line);padding:.85rem 1.2rem;
+        transition:background .15s ease}
+  .cell:hover{background:var(--bg-elevated)}
+  .cell .name{font-size:.9rem;font-weight:700;letter-spacing:-.01em}
+  .cell .sc{font-family:var(--mono);font-weight:700;font-size:1.15rem;text-align:right}
+  .meter{height:5px;background:var(--line);overflow:hidden;min-width:6rem}
+  .meter i{display:block;height:100%;width:calc(var(--v)/10*100%)}
+  .score-low  .sc{color:var(--low)}  .score-low  .meter i{background:var(--low)}
+  .score-mid  .sc{color:var(--mid)}  .score-mid  .meter i{background:var(--mid)}
+  .score-high .sc{color:var(--high)} .score-high .meter i{background:var(--high)}
+  .cell .why{font-size:.82rem;color:var(--ink-2);line-height:1.45;margin:0}
+  @media (max-width:44rem){.cell{grid-template-columns:1fr auto;gap:.4rem 1rem}
+    .cell .meter{grid-column:1/-1}.cell .why{grid-column:1/-1}}
+
+  /* ---------- findings ---------- */
+  .finding{background:var(--bg);border:1px solid var(--line);
+           border-left:3px solid var(--low);padding:1.2rem 1.4rem;margin:0 0 .8rem}
+  .finding h3{margin:0 0 .35rem;font-size:1.02rem;font-weight:700;letter-spacing:-.01em}
+  .finding p{margin:.2rem 0;max-width:70ch;font-size:.94rem}
+  details{margin-top:.6rem}
+  summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;color:var(--blue);
+          letter-spacing:.05em;text-transform:uppercase}
+  summary:hover{color:var(--blue-dark)}
+  summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  details pre{margin:.6rem 0 0}
+
+  /* ---------- not verified ---------- */
+  .nv{display:flex;gap:1.2rem;align-items:baseline;background:var(--bg);
+      border:1px solid var(--line);padding:.85rem 1.1rem;margin-bottom:.6rem;flex-wrap:wrap}
+  .nv .what{min-width:14rem;flex:1;font-size:.92rem;color:var(--ink)}
+  .nv pre{margin:0;flex:2;min-width:16rem;padding:.55rem .85rem}
+
+  /* ---------- per-area detail ---------- */
+  .area{background:var(--bg);border:1px solid var(--line);
+        padding:1.3rem 1.5rem;margin-bottom:.8rem}
+  .area .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+  .area h3{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em}
+  .area .sc{font-family:var(--mono);font-weight:700;font-size:1.35rem}
+  .area.score-low .sc{color:var(--low)} .area.score-mid .sc{color:var(--mid)}
+  .area.score-high .sc{color:var(--high)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));
+        gap:1.5rem;margin-top:1rem}
+  .cols h4{margin:0 0 .5rem;font-family:var(--mono);font-size:.68rem;
+           letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+           display:flex;align-items:center;gap:.5rem}
+  .cols h4::before{content:"";width:1.1rem;height:3px}
+  .good h4{color:var(--high)} .good h4::before{background:var(--high)}
+  .fix h4{color:var(--blue)}  .fix h4::before{background:var(--blue)}
+  .cols ul{margin:0;padding-left:1.15rem}
+  .cols li{margin:.35rem 0;font-size:.9rem;color:var(--ink-2)}
+
+  /* ---------- top 5 ---------- */
+  ol.top5{margin:0;padding:0;list-style:none;counter-reset:t5}
+  ol.top5 li{counter-increment:t5;display:flex;gap:1.1rem;align-items:baseline;
+             background:var(--bg);border:1px solid var(--line);
+             padding:.95rem 1.2rem;margin-bottom:.55rem;font-size:.95rem;
+             transition:transform .18s ease}
+  ol.top5 li:hover{transform:translateY(-2px)}
+  ol.top5 li::before{content:counter(t5,decimal-leading-zero);font-family:var(--mono);
+             font-weight:700;font-size:1.1rem;color:var(--blue);min-width:1.8rem}
+  ol.top5 .impact{margin-left:auto;flex-shrink:0}
+  .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;
+       text-transform:uppercase;padding:.22rem .6rem}
+  .tag.hi{background:var(--blue);color:#fff}
+  .tag.md{background:var(--blue-light);color:var(--blue-dark)}
+  .tag.sm{background:var(--high-soft);color:var(--high)}
+
+  /* ---------- decisions / CTA ---------- */
+  .cta{background:var(--blue-light);border:1px solid var(--blue);
+       padding:1.2rem 1.4rem;margin-bottom:1.1rem}
+  .cta p{margin:.25rem 0;max-width:75ch;color:var(--ink);font-size:.95rem}
+  .cta .go{display:inline-block;margin-top:.6rem;font-family:var(--mono);
+       font-size:.78rem;font-weight:600;background:var(--blue);color:#fff;
+       padding:.55rem 1.1rem;letter-spacing:.03em}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--bg)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line)}
+  th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;
+     text-transform:uppercase;color:var(--mono-ink);font-weight:600;
+     background:var(--bg-elevated)}
+  .rec-yes{color:var(--high);font-weight:700}
+  .rec-later{color:var(--mid);font-weight:700}
+
+  footer{margin-top:3.5rem;padding-top:1.3rem;border-top:1px solid var(--line);
+         font-size:.78rem;color:var(--mono-ink);font-family:var(--mono)}
+  footer p{max-width:80ch;margin:.3rem 0;color:var(--mono-ink)}
+  @media (prefers-reduced-motion: reduce){
+    .cell,ol.top5 li{transition:none}
+  }
+</style>
+</head>
+<body>
+<!-- BODY:BEGIN -->
+<div class="wrap">
+
+<header>
+  <div>
+    <p class="kicker">AI-Native readiness audit · from Pattern Engineering to HITL (human-in-the-loop) · {{REPO_NAME}} · {{DATE}}</p>
+    <!-- Verdict: ONE short sentence, 15 words or fewer — it's set large, so a
+         paragraph looks broken. Detail belongs in the findings, not here.
+         Optionally wrap one word in <em> (renders brand blue) — only if that
+         word genuinely carries the verdict's meaning ("nothing can <em>prove</em>
+         it works", "ready to <em>build</em> in"). Never highlight an incidental
+         word; when in doubt, use no <em> at all. -->
+    <h1 class="verdict">{{VERDICT — one sentence, the single most important thing, with the key word in <em>…</em>. Plain words.}}</h1>
+    <div class="headmeta">
+      <span class="chip">audit cost <strong>{{COST_ESTIMATE}}</strong> ({{COST_METHOD}})</span>
+      <span class="chip">scope <strong>{{SCOPE — repos/dirs audited}}</strong></span>
+      <span class="chip">read-only · nothing executed or modified</span>
+    </div>
+  </div>
+  <!-- {{N}} = average of area scores, rounded (area 10 and N/A areas left
+       out). Set the class from that number: grade-low (0-3), grade-mid (4-6),
+       grade-high (7-10). Don't inherit the placeholder. -->
+  <div class="overall grade-{{low|mid|high}}">
+    <div class="big num">{{N}}<span class="of">/10</span></div>
+    <p class="rule-note">average of the area scores · CI not counted</p>
+  </div>
+  <!-- AI adoption level (0-4), per CHECKLIST.md "The AI adoption level".
+       Grade class from the level: 0-1 grade-low, 2 grade-mid, 3-4 grade-high.
+       The rule-note names the level and the single bottleneck to the next one. -->
+  <div class="overall grade-{{low|mid|high}}" style="margin-left:1.2rem">
+    <div class="big num">{{L}}<span class="of">/4</span></div>
+    <p class="rule-note">AI adoption level — {{level name}} · next unlock: {{bottleneck, a few plain words}} ·
+      <a href="https://claude.ai/code/artifact/bfdfaef9-bc62-4dfe-ba9e-c58a26c9accf">steps of AI adoption</a></p>
+  </div>
+</header>
+
+<section>
+  <h2 class="label">Scores at a glance</h2>
+  <div class="grid">
+    <!-- One .cell per area, all 11, ALWAYS in checklist order 1..11 (impact
+         order) — never re-sorted by score.
+         class: score-low | score-mid | score-high. --v: the score. -->
+    <div class="cell score-mid" style="--v:6">
+      <span class="name">1 · Agent entrypoints</span>
+      <div class="meter"><i></i></div><span class="sc num">6</span>
+      <p class="why">{{why}}</p>
+    </div>
+    <div class="cell score-low" style="--v:2">
+      <span class="name">2 · Proof &amp; verification</span>
+      <div class="meter"><i></i></div><span class="sc num">2</span>
+      <p class="why">{{One plain sentence why — e.g. "Both documented test commands look broken; no verify gate."}}</p>
+    </div>
+    <div class="cell score-high" style="--v:9">
+      <span class="name">4 · Knowledge compounding</span>
+      <div class="meter"><i></i></div><span class="sc num">9</span>
+      <p class="why">{{why}}</p>
+    </div>
+    <!-- …repeat for all 11 areas in order: 3 debugging, 5 disk-anchored,
+         6 hygiene, 7 cost & delegation, 8 legibility, 9 skills & presets,
+         10 git workflows & CI, 11 local development -->
+  </div>
+</section>
+
+<section>
+  <h2 class="label">What's broken or missing — worst first</h2>
+  <!-- One .finding per item. Evidence collapsed under it, one click away.
+       Area 10 (CI) findings never appear here — they stay in area 10's card.
+       Nothing genuinely broken? Say exactly that in one plain sentence and
+       move on — never invent a finding to fill the section. -->
+  <div class="finding">
+    <h3>{{Finding title, e.g. "Both documented test commands fail"}}</h3>
+    <p>{{2–3 plain sentences. Real file names, real numbers. A person who wasn't
+       there understands the failure from the sentence itself.}}</p>
+    <details>
+      <summary>evidence — {{evidence/file.txt}}</summary>
+      <pre><code>{{relevant excerpt, trimmed to what proves the point}}</code></pre>
+    </details>
+  </div>
+</section>
+
+<section>
+  <h2 class="label">Not verified — run these yourself</h2>
+  <p style="max-width:70ch">The audit is read-only, so it saw these things exist but
+  couldn't prove they work — that takes running them. Run each command yourself.
+  Until then, the affected area is scored as if the thing is present but unproven,
+  so its score stays modest no matter how good it looks on disk.</p>
+  <div class="nv">
+    <span class="what">{{What this would prove, e.g. "backend test suite passes"}}</span>
+    <pre><code>{{cd backend && exact command to run}}</code></pre>
+  </div>
+</section>
+
+<section>
+  <h2 class="label">Per area — strengths and what to improve</h2>
+
+  <!-- FULLY WORKED EXAMPLE (area 1). Duplicate this block for all 11 areas,
+       in checklist order, fill with real content, then delete this example. -->
+  <article class="area score-mid">
+    <div class="row"><h3>1 · Agent entrypoints</h3><span class="sc num">6<span style="font-size:.85rem;color:var(--ink-3)">/10</span></span></div>
+    <div class="cols">
+      <div class="good">
+        <h4>Strengths</h4>
+        <ul>
+          <li>Root <code>CLAUDE.md</code> covers build, run, and architecture in detail</li>
+          <li><code>document-extraction/CLAUDE.md</code> documents its own conventions</li>
+          <li>Sub-project layout is described accurately — spot-checked three claims</li>
+        </ul>
+      </div>
+      <div class="fix">
+        <h4>To improve</h4>
+        <ul>
+          <li>Give the app repo its own entrypoint file — an agent lands blind today</li>
+          <li>Update the testing section — it names a command that doesn't work (finding 1)</li>
+          <li>Add guidance for agents beyond the one CLI the team uses</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  <!-- END EXAMPLE -->
+
+</section>
+
+<section>
+  <h2 class="label">Top 5 to work on</h2>
+  <!-- Ranked by impact across areas 1-9 and 11. CI items never rank here. -->
+  <ol class="top5">
+    <li><span>{{Highest-impact item, one sentence, starts with an action verb}}</span><span class="impact tag hi">high impact</span></li>
+    <li><span>{{…}}</span><span class="impact tag hi">high impact</span></li>
+    <li><span>{{…}}</span><span class="impact tag md">medium</span></li>
+    <li><span>{{…}}</span><span class="impact tag md">medium</span></li>
+    <li><span>{{…}}</span><span class="impact tag sm">quick win</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="label">Decisions for you</h2>
+  <div class="cta">
+    <p><strong>How to act on this report:</strong> open
+    <code>pattern-engineering-audit/action-items.md</code>, check the boxes you want,
+    write notes inline (scope limits, preferences, questions), then tell your agent
+    to continue. Nothing changes in this repo until you do.</p>
+    <span class="go">action-items.md → check · note · continue</span>
+  </div>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Decision</th><th>Why it matters here</th><th>Effort</th><th>Recommendation</th></tr>
+    <tr><td class="num">1</td><td>{{what}}</td><td>{{why, for THIS repo}}</td><td>{{small}}</td><td class="rec-yes">yes, first</td></tr>
+    <tr><td class="num">2</td><td>{{what}}</td><td>{{why}}</td><td>{{small}}</td><td class="rec-yes">yes</td></tr>
+    <tr><td class="num">3</td><td>{{what}}</td><td>{{why}}</td><td>{{medium}}</td><td class="rec-later">later</td></tr>
+  </table></div>
+</section>
+
+<footer>
+  <p>Produced by the harness-kit AI-Native readiness audit — from Pattern
+  Engineering to HITL (human-in-the-loop). The AI adoption level (0–4) follows
+  Boris Cherny's <a href="https://claude.ai/code/artifact/bfdfaef9-bc62-4dfe-ba9e-c58a26c9accf">Steps
+  of AI Adoption</a>.
+  Audit toolkit:
+  (<a href="https://github.com/deepklarity/harness-kit">github.com/deepklarity/harness-kit</a>).
+  Read-only: evidence comes from reading files and listing directories; nothing was
+  executed; secret files were never opened. Source of truth:
+  <code>pattern-engineering-audit/report.md</code>. Raw evidence:
+  <code>pattern-engineering-audit/evidence/</code>.</p>
+</footer>
+
+<!-- BODY:END -->
+</body>
+</html>

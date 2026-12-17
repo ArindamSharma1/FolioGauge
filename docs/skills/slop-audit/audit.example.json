@@ -1,0 +1,657 @@
+{
+  "audited": "Read the four codebases and ran analysis tools from a read-only checkout. jscpd and ts-prune ran via npx and saved nothing; vulture ran on the SDK in a throwaway venv. Nothing was changed. This is the worked example — a real run replaces it.",
+  "ran": "2026-08-09",
+  "cost": {
+    "tokens": "~210k",
+    "tool_calls": 268,
+    "note": "Estimates, not billed figures."
+  },
+  "honesty": [
+    "The codebases were read and analysis tools were run, but nothing was changed. No file written, no dependency installed, no config touched.",
+    "jscpd and ts-prune ran on the three Node repos via npx. The Python SDK got vulture in a throwaway venv; knip and ts-prune do not apply to it.",
+    "Missing tests are the testing audit's job and schema drift is the db audit's. Neither is reported here."
+  ],
+  "headline": {
+    "score": 2.2,
+    "verdict": "Two backends are clean; the frontend carries most of the copied code and a backend doc points at a route that is <em>gone</em>.",
+    "dimensions": [
+      {
+        "id": "duplication",
+        "label": "Duplication",
+        "score": 2,
+        "worst_repo": "inventory-web",
+        "note": "One date format in 14 files."
+      },
+      {
+        "id": "template_repetition",
+        "label": "Template repetition",
+        "score": 3,
+        "worst_repo": "inventory-api",
+        "note": "Controllers share boilerplate."
+      },
+      {
+        "id": "dead_weight",
+        "label": "Dead weight",
+        "score": 3,
+        "worst_repo": "inventory-web",
+        "note": "Exports nothing imports."
+      },
+      {
+        "id": "suppressed",
+        "label": "Suppressed",
+        "score": 2,
+        "worst_repo": "inventory-web",
+        "note": "31 disables, one hides a type."
+      },
+      {
+        "id": "cargo_cult",
+        "label": "Cargo cult",
+        "score": 2,
+        "worst_repo": "auth-api",
+        "note": "Try/catch that swallows."
+      },
+      {
+        "id": "noise_comments",
+        "label": "Noise comments",
+        "score": 2,
+        "worst_repo": "auth-api",
+        "note": "Comments restate the line."
+      },
+      {
+        "id": "inconsistency",
+        "label": "Inconsistency",
+        "score": 3,
+        "worst_repo": "inventory-web",
+        "note": "Three fetch styles."
+      },
+      {
+        "id": "untrue_docs",
+        "label": "Untrue docs",
+        "score": 1,
+        "worst_repo": "inventory-api",
+        "note": "Documented route not in src."
+      },
+      {
+        "id": "debris",
+        "label": "Debris",
+        "score": 2,
+        "worst_repo": "inventory-sdk",
+        "note": "Committed build wheel."
+      }
+    ]
+  },
+  "repos": [
+    {
+      "id": "inventory-api",
+      "name": "inventory-api",
+      "stack": "NestJS · TypeScript",
+      "tools": "jscpd + ts-prune via npx; eslint config read, not run",
+      "score": 1.0,
+      "fix_first": "untrue_docs",
+      "verdict": "Clean code, but a documented route does not exist and sends an agent into a wall.",
+      "strengths": [
+        "One error shape across every controller — easy to copy.",
+        "No committed build output; the tree is what runs."
+      ],
+      "dimensions": [
+        {
+          "id": "duplication",
+          "label": "Duplication",
+          "score": 3,
+          "why": "A few repeated guards."
+        },
+        {
+          "id": "template_repetition",
+          "label": "Template repetition",
+          "score": 3,
+          "why": "Controllers share boilerplate."
+        },
+        {
+          "id": "dead_weight",
+          "label": "Dead weight",
+          "score": 4,
+          "why": "ts-prune near-empty."
+        },
+        {
+          "id": "suppressed",
+          "label": "Suppressed",
+          "score": 4,
+          "why": "Few disables, each reasoned."
+        },
+        {
+          "id": "cargo_cult",
+          "label": "Cargo cult",
+          "score": 4,
+          "why": "Little empty ceremony."
+        },
+        {
+          "id": "noise_comments",
+          "label": "Noise comments",
+          "score": 4,
+          "why": "A handful restate code."
+        },
+        {
+          "id": "inconsistency",
+          "label": "Inconsistency",
+          "score": 4,
+          "why": "One clear pattern."
+        },
+        {
+          "id": "untrue_docs",
+          "label": "Untrue docs",
+          "score": 1,
+          "why": "Documented route not in src."
+        },
+        {
+          "id": "debris",
+          "label": "Debris",
+          "score": 5,
+          "why": "Clean tree."
+        }
+      ]
+    },
+    {
+      "id": "auth-api",
+      "name": "auth-api",
+      "stack": "NestJS · TypeScript",
+      "tools": "jscpd + ts-prune via npx; eslint config read, not run",
+      "score": 3.4,
+      "fix_first": "cargo_cult",
+      "verdict": "Mostly tidy, with a swallowed error and some comments that just restate code.",
+      "strengths": [
+        "Entities and migrations sit where the docs say they do.",
+        "One config-reading pattern used everywhere."
+      ],
+      "dimensions": [
+        {
+          "id": "duplication",
+          "label": "Duplication",
+          "score": 4,
+          "why": "Low duplicated fraction."
+        },
+        {
+          "id": "template_repetition",
+          "label": "Template repetition",
+          "score": 4,
+          "why": "Base class carries boilerplate."
+        },
+        {
+          "id": "dead_weight",
+          "label": "Dead weight",
+          "score": 3,
+          "why": "A few unused exports."
+        },
+        {
+          "id": "suppressed",
+          "label": "Suppressed",
+          "score": 4,
+          "why": "Rare, each reasoned."
+        },
+        {
+          "id": "cargo_cult",
+          "label": "Cargo cult",
+          "score": 2,
+          "why": "A try/catch swallows."
+        },
+        {
+          "id": "noise_comments",
+          "label": "Noise comments",
+          "score": 2,
+          "why": "Comments restate the line."
+        },
+        {
+          "id": "inconsistency",
+          "label": "Inconsistency",
+          "score": 4,
+          "why": "One clear pattern."
+        },
+        {
+          "id": "untrue_docs",
+          "label": "Untrue docs",
+          "score": 4,
+          "why": "Docs mostly match."
+        },
+        {
+          "id": "debris",
+          "label": "Debris",
+          "score": 4,
+          "why": "One stray dump file."
+        }
+      ]
+    },
+    {
+      "id": "inventory-web",
+      "name": "inventory-web",
+      "stack": "React · Vite · TypeScript",
+      "tools": "jscpd via npx; ts-prune could not run — see not-verified",
+      "score": 3.4,
+      "fix_first": "duplication",
+      "verdict": "Real copied logic across pages and a silenced type check over the run list.",
+      "strengths": [
+        "Components read cleanly and are named well.",
+        "No committed build output or empty scaffolds."
+      ],
+      "dimensions": [
+        {
+          "id": "duplication",
+          "label": "Duplication",
+          "score": 2,
+          "why": "One date format, 14 files."
+        },
+        {
+          "id": "template_repetition",
+          "label": "Template repetition",
+          "score": 4,
+          "why": "Little copied structure."
+        },
+        {
+          "id": "dead_weight",
+          "label": "Dead weight",
+          "score": 3,
+          "why": "Suspected unused exports."
+        },
+        {
+          "id": "suppressed",
+          "label": "Suppressed",
+          "score": 2,
+          "why": "31 disables, one hides a type."
+        },
+        {
+          "id": "cargo_cult",
+          "label": "Cargo cult",
+          "score": 4,
+          "why": "Patterns used where they pay."
+        },
+        {
+          "id": "noise_comments",
+          "label": "Noise comments",
+          "score": 4,
+          "why": "A few restate code."
+        },
+        {
+          "id": "inconsistency",
+          "label": "Inconsistency",
+          "score": 3,
+          "why": "Three fetch styles."
+        },
+        {
+          "id": "untrue_docs",
+          "label": "Untrue docs",
+          "score": 5,
+          "why": "Docs match code."
+        },
+        {
+          "id": "debris",
+          "label": "Debris",
+          "score": 4,
+          "why": "One stray fixture."
+        }
+      ]
+    },
+    {
+      "id": "inventory-sdk",
+      "name": "inventory-sdk",
+      "stack": "Python SDK",
+      "tools": "vulture in a throwaway venv; ruff config read, not run",
+      "score": 3.6,
+      "fix_first": "debris",
+      "verdict": "The code reads fine, but a built wheel and empty scaffolds are committed to the tree.",
+      "strengths": [
+        "One clear client class; no copied request logic.",
+        "Type hints on every public method."
+      ],
+      "dimensions": [
+        {
+          "id": "duplication",
+          "label": "Duplication",
+          "score": 4,
+          "why": "No copied request logic."
+        },
+        {
+          "id": "template_repetition",
+          "label": "Template repetition",
+          "score": 4,
+          "why": "No copied modules."
+        },
+        {
+          "id": "dead_weight",
+          "label": "Dead weight",
+          "score": 3,
+          "why": "vulture found a dead helper."
+        },
+        {
+          "id": "suppressed",
+          "label": "Suppressed",
+          "score": 4,
+          "why": "Two type: ignore lines."
+        },
+        {
+          "id": "cargo_cult",
+          "label": "Cargo cult",
+          "score": 4,
+          "why": "No empty ceremony."
+        },
+        {
+          "id": "noise_comments",
+          "label": "Noise comments",
+          "score": 4,
+          "why": "Comments say why."
+        },
+        {
+          "id": "inconsistency",
+          "label": "Inconsistency",
+          "score": null,
+          "why": "Too small to diverge."
+        },
+        {
+          "id": "untrue_docs",
+          "label": "Untrue docs",
+          "score": 4,
+          "why": "README matches."
+        },
+        {
+          "id": "debris",
+          "label": "Debris",
+          "score": 2,
+          "why": "Committed .whl and empty files."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "nestcustom-untrue-ping",
+      "rank": 1,
+      "sev": 5,
+      "kind": "untrue_docs",
+      "dimension": "untrue_docs",
+      "confidence": "traced",
+      "repo": "inventory-api",
+      "location": "CLAUDE.md:40-42",
+      "worst_instances": null,
+      "likelihood": "high",
+      "risk": "high",
+      "count": null,
+      "evidence_source": "grep for the route in src, no handler found",
+      "title": "Documented route does not exist",
+      "code": "The service exposes GET /ping for a health check.\nAgents can use it to confirm the server is up.",
+      "evidence": "CLAUDE.md names GET /ping; grep -rn 'ping' src returns no route handler",
+      "what": "The docs tell an agent to call GET /ping, and no such route exists in src.",
+      "why": "An agent or a new hire follows the doc and hits a 404. [Assumption] They lose time deciding whether the docs or their own setup is wrong before finding the route was removed.",
+      "fix": "Remove the /ping line from CLAUDE.md, or add the route back if a health check is wanted. Confirm against src first."
+    },
+    {
+      "id": "react-date-format-dup",
+      "rank": 2,
+      "sev": 4,
+      "kind": "duplication",
+      "dimension": "duplication",
+      "confidence": "traced",
+      "repo": "inventory-web",
+      "location": "src/utils/date.ts:4-6",
+      "worst_instances": [
+        "src/pages/Runs.tsx:52-58",
+        "src/pages/Experiments.tsx:88-94",
+        "src/components/RunCard.tsx:31-37"
+      ],
+      "likelihood": "high",
+      "risk": "medium",
+      "count": 14,
+      "evidence_source": "jscpd --min-lines 8, 14 clones, src/",
+      "title": "One date format, copied 14 times",
+      "code": "const fmt = (d: string): string =>\n  new Date(d).toLocaleString('en-US', { hour12: false });",
+      "evidence": "jscpd: 14 clones of this block across 11 files, 3.1% of src",
+      "what": "The same date-formatting block appears in 14 files with no shared helper.",
+      "why": "A timezone or locale change has to be made in 14 places. [Assumption] One gets missed and two screens show different times for the same run.",
+      "fix": "Move the formatter into src/utils/date.ts and import it in the 14 call sites. No behaviour change."
+    },
+    {
+      "id": "react-suppressed-any",
+      "rank": 3,
+      "sev": 4,
+      "kind": "suppressed",
+      "dimension": "suppressed",
+      "confidence": "traced",
+      "repo": "inventory-web",
+      "location": "src/pages/Runs.tsx:41-43",
+      "worst_instances": null,
+      "likelihood": "high",
+      "risk": "medium",
+      "count": null,
+      "evidence_source": "grep for @ts-ignore and as any in src",
+      "title": "A type check silenced over the run list",
+      "code": "// @ts-ignore — run shape changed\nconst rows = (data as any).runs.map((r: any) => r.id);",
+      "evidence": "grep: 31 eslint-disable and 6 as any in src; this one over the run list",
+      "what": "The run list reads data.runs through as any with the type check turned off.",
+      "why": "If the API renames the field the check would have caught it; here it fails at runtime instead. [Assumption] The list renders empty in production and every type test still passes.",
+      "fix": "Type the API response for runs and drop the as any and the ts-ignore in src/pages/Runs.tsx."
+    },
+    {
+      "id": "core-swallow-catch",
+      "rank": 4,
+      "sev": 3,
+      "kind": "cargo_cult",
+      "dimension": "cargo_cult",
+      "confidence": "traced",
+      "repo": "auth-api",
+      "location": "src/auth/sso.service.ts:88-94",
+      "worst_instances": null,
+      "likelihood": "medium",
+      "risk": "medium",
+      "count": null,
+      "evidence_source": "reading src/auth/sso.service.ts",
+      "title": "A catch that swallows the error",
+      "code": "try {\n  await this.verify(token);\n} catch (e) {\n  // ignore\n}",
+      "evidence": "src/auth/sso.service.ts:88-94, empty catch with no log or rethrow",
+      "what": "The SSO verify call is wrapped in a try/catch that ignores any error.",
+      "why": "A failed verify looks like a success and the request continues. [Assumption] A bad token slips through and nobody sees a log line to explain why a session started it should not have.",
+      "fix": "Log the error and rethrow, or handle the failure explicitly in src/auth/sso.service.ts. Do not swallow it."
+    },
+    {
+      "id": "react-dead-legacy",
+      "rank": 5,
+      "sev": 3,
+      "kind": "dead_weight",
+      "dimension": "dead_weight",
+      "confidence": "suspected",
+      "repo": "inventory-web",
+      "location": "src/lib/legacy.ts:1-40",
+      "worst_instances": null,
+      "likelihood": "medium",
+      "risk": "medium",
+      "count": null,
+      "evidence_source": "reading; ts-prune could not run",
+      "title": "A file nothing seems to import",
+      "code": "export function formatLegacyRun(run: Run): Promise\u003cstring> {\n  return Promise.resolve(`${run.id} — ${run.state}`);\n}",
+      "evidence": "No import of src/lib/legacy.ts found by grep; ts-prune not run to confirm",
+      "what": "src/lib/legacy.ts exports helpers no other file appears to import.",
+      "why": "Reading suggests it is dead, but grep can miss a dynamic import. [Assumption] If it is dead, it is code every reader has to understand for nothing.",
+      "fix": "Run ts-prune to confirm, then delete the file if it is truly unimported. Command is in the not-verified section."
+    },
+    {
+      "id": "sdk-committed-wheel",
+      "rank": 6,
+      "sev": 3,
+      "kind": "debris",
+      "dimension": "debris",
+      "confidence": "traced",
+      "repo": "inventory-sdk",
+      "location": "dist/inventory_sdk-0.4.1-py3-none-any.whl:1-1",
+      "worst_instances": [
+        "CHANGELOG.md:1-1"
+      ],
+      "likelihood": "high",
+      "risk": "low",
+      "count": null,
+      "evidence_source": "git ls-files, find -type f -empty",
+      "title": "A built wheel is committed",
+      "code": "dist/inventory_sdk-0.4.1-py3-none-any.whl   (18 KB, tracked)\nCHANGELOG.md                          (0 bytes)",
+      "evidence": "git ls-files lists a .whl under dist/; CHANGELOG.md is 0 bytes",
+      "what": "A built wheel and an empty CHANGELOG.md are committed to the repo.",
+      "why": "The wheel goes stale the next release and can be installed by mistake. [Assumption] An empty changelog reads as a promise the project does not keep, and both make a reader trust the tree a little less.",
+      "fix": "Add dist/ to .gitignore and git rm the wheel; either write the changelog or delete it. No code change."
+    },
+    {
+      "id": "core-noise-comments",
+      "rank": 7,
+      "sev": 2,
+      "kind": "noise_comments",
+      "dimension": "noise_comments",
+      "confidence": "traced",
+      "repo": "auth-api",
+      "location": "src/auth/token.service.ts:22-27",
+      "worst_instances": null,
+      "likelihood": "medium",
+      "risk": "low",
+      "count": 9,
+      "evidence_source": "reading src/auth",
+      "title": "Comments that restate the line",
+      "code": "// increment the counter\ncounter++;\n// return the result\nreturn result;",
+      "evidence": "9 such comments across src/auth; each restates the line below it",
+      "what": "Several comments say exactly what the next line already says.",
+      "why": "They add nothing and go stale when the line changes. [Assumption] A reader learns to skip comments here, and the one comment that matters gets skipped too.",
+      "fix": "Delete the restating comments in src/auth. Keep only the ones that say why, not what."
+    },
+    {
+      "id": "react-fetch-inconsistency",
+      "rank": 8,
+      "sev": 2,
+      "kind": "inconsistency",
+      "dimension": "inconsistency",
+      "confidence": "traced",
+      "repo": "inventory-web",
+      "location": "src/pages/Runs.tsx:12-14",
+      "worst_instances": [
+        "src/pages/Experiments.tsx:18-22",
+        "src/lib/api.ts:30-40"
+      ],
+      "likelihood": "medium",
+      "risk": "low",
+      "count": 3,
+      "evidence_source": "reading the page components",
+      "title": "Three ways to fetch",
+      "code": "// Runs.tsx uses fetch(); Experiments.tsx uses axios;\n// api.ts wraps a custom client. Same job, three shapes.",
+      "evidence": "grep: fetch(, axios., and apiClient. all used for the same kind of call",
+      "what": "Sibling pages fetch data three different ways for no clear reason.",
+      "why": "The next person cannot tell which is the pattern to copy. [Assumption] A fourth style gets added and error handling drifts apart across pages.",
+      "fix": "Pick one fetch approach — likely src/lib/api.ts — and move the two pages onto it."
+    },
+    {
+      "id": "nestcustom-controller-boiler",
+      "rank": 9,
+      "sev": 1,
+      "kind": "template_repetition",
+      "dimension": "template_repetition",
+      "confidence": "traced",
+      "repo": "inventory-api",
+      "location": "src/instrument/instrument.controller.ts:1-18",
+      "worst_instances": [
+        "src/material/material.controller.ts:1-18"
+      ],
+      "likelihood": "low",
+      "risk": "low",
+      "count": 6,
+      "evidence_source": "jscpd --min-lines 8 across controllers",
+      "title": "Controllers share a header block",
+      "code": "@Controller('instrument')\n@UseGuards(AdminAccessGuard)\nexport class InstrumentController {\n  constructor(private readonly svc: InstrumentService) {}",
+      "evidence": "jscpd: 6 controllers share a near-identical 8-line header, low token count",
+      "what": "Six controllers open with the same guard-and-constructor boilerplate.",
+      "why": "It is small and consistent, so the cost is low. [Assumption] It is worth noting only because a base controller would remove it, not because it bites today.",
+      "fix": "Optional: a base controller could carry the shared decorators. Low priority; the repetition is harmless."
+    }
+  ],
+  "not_verified": [
+    {
+      "what": "Whether the frontend's unused exports are truly dead.",
+      "cmd": "cd inventory-web && npx --yes ts-prune -p tsconfig.json",
+      "why": "ts-prune could not run in this pass; knip is not installed. The dead-weight finding is marked suspected until it runs."
+    },
+    {
+      "what": "The full duplication percentage across the two backends together.",
+      "cmd": "npx --yes jscpd --min-lines 8 --reporters console auth-api/src inventory-api/src",
+      "why": "jscpd ran per repo, not across both, so cross-repo clones are not counted here."
+    }
+  ],
+  "top_five": [
+    {
+      "text": "Fix or remove the /ping line in the backend docs.",
+      "effort": "small",
+      "ids": [
+        "nestcustom-untrue-ping"
+      ]
+    },
+    {
+      "text": "Type the run list and drop the silenced any in the frontend.",
+      "effort": "small",
+      "ids": [
+        "react-suppressed-any"
+      ]
+    },
+    {
+      "text": "Pull the date formatter into one helper, import it in 14 places.",
+      "effort": "medium",
+      "ids": [
+        "react-date-format-dup"
+      ]
+    },
+    {
+      "text": "Log and rethrow the swallowed SSO error in core.",
+      "effort": "small",
+      "ids": [
+        "core-swallow-catch"
+      ]
+    },
+    {
+      "text": "Gitignore dist/ and remove the committed wheel from the SDK.",
+      "effort": "small",
+      "ids": [
+        "sdk-committed-wheel"
+      ]
+    }
+  ],
+  "decisions": {
+    "intro": "Decide what you want done and hand this back to an agent. Nothing changes in any repo until you do.",
+    "rows": [
+      {
+        "n": 1,
+        "what": "Fix the untrue /ping route in the docs.",
+        "why": "An agent follows it into a wall.",
+        "effort": "small",
+        "rec": "yes, first"
+      },
+      {
+        "n": 2,
+        "what": "Type the run list, drop the any.",
+        "why": "It fails at runtime instead of compile.",
+        "effort": "small",
+        "rec": "yes"
+      },
+      {
+        "n": 3,
+        "what": "Extract the shared date formatter.",
+        "why": "A timezone fix now means 14 edits.",
+        "effort": "medium",
+        "rec": "yes"
+      },
+      {
+        "n": 4,
+        "what": "Log and rethrow the swallowed SSO error.",
+        "why": "A bad token can slip through quietly.",
+        "effort": "small",
+        "rec": "yes"
+      },
+      {
+        "n": 5,
+        "what": "Gitignore dist/ and remove the wheel.",
+        "why": "It goes stale and can be installed by mistake.",
+        "effort": "small",
+        "rec": "later"
+      }
+    ]
+  },
+  "checked": {
+    "raised": 41,
+    "kept": 9,
+    "dropped": 32
+  }
+}

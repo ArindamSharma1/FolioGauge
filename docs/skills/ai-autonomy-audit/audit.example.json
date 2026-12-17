@@ -1,0 +1,242 @@
+{
+  "audited": "Read all four repos and ran the cheap checks that exist — lint, typecheck, and the unit test suites that need no external service. Nothing was fixed, installed, or configured in any of them.",
+  "ran": "2026-08-09",
+  "cost": { "tokens": "~160k", "tool_calls": 110, "note": "Estimates." },
+  "honesty": [
+    "The workspace was read and cheap checks were run. Nothing was fixed, installed, or configured in any audited repo.",
+    "test:e2e in both NestJS backends needs a live MySQL test database and was listed, not run.",
+    "This measures whether an agent can work here alone. It is not a code-quality or security audit — see slop-audit and db-audit for those."
+  ],
+
+  "level": {
+    "value": "L1",
+    "sentence": "An agent can find its way around three of the four repos, but auth-api names no log path anywhere, so the workspace has not reached L2.",
+    "blocked_by_gate": "discover",
+    "blocked_by_reason": "auth-api has no CLAUDE.md or AGENTS.md naming where its logs live, so an agent cannot tell the service is broken without already knowing the convention.",
+    "ladder": [
+      { "id": "L0", "title": "An agent cannot work here alone.", "detail": "No entrypoint file, or one that misinforms. Commands live in someone's head." },
+      { "id": "L1", "title": "It can find its way around and change things.", "detail": "A true entrypoint per repo, a documented install-and-run path, a bounded change surface. A human still says whether the change worked." },
+      { "id": "L2", "title": "It can find and diagnose a problem.", "detail": "Reachable logs, error messages that name what failed, a documented symptom-to-cause path. Still cannot confirm its own fix." },
+      { "id": "L3", "title": "It closes the loop on known problems.", "detail": "One command per repo that runs everything, exits non-zero on red, and actually passes. Written success criteria." },
+      { "id": "L4", "title": "It closes the loop on novel problems, and the learning survives.", "detail": "Patterns accumulate, an error ledger gets appended to, entrypoints stay true as code moves." },
+      { "id": "L5", "title": "The workspace improves without being asked.", "detail": "Docs verified against code automatically, patterns applied without prompting, the audit runs on a cadence." }
+    ]
+  },
+
+  "headline": {
+    "score": 1.6,
+    "dimensions": [
+      { "id": "discover",     "label": "Discover",     "score": 1, "worst_repo": "auth-api", "note": "No doc names the log path." },
+      { "id": "diagnose",     "label": "Diagnose",     "score": 2, "worst_repo": "auth-api", "note": "No diagnostic command exists." },
+      { "id": "hypothesize",  "label": "Hypothesize",  "score": 2, "worst_repo": "inventory-sdk",  "note": "Little design reasoning written down." },
+      { "id": "fix",          "label": "Fix",          "score": 2, "worst_repo": "auth-api", "note": "src/ has no bounded module map." },
+      { "id": "verify",       "label": "Verify",       "score": 1, "worst_repo": "auth-api", "note": "No pass/fail command anywhere." },
+      { "id": "document",     "label": "Document",     "score": 2, "worst_repo": "inventory-sdk",  "note": "No place to record a fix." },
+      { "id": "patterns",     "label": "Patterns",     "score": 1, "worst_repo": "auth-api", "note": "Nothing accumulates across runs." },
+      { "id": "truth",        "label": "Truth",        "score": 2, "worst_repo": "inventory-api","note": "One documented script no longer exists." },
+      { "id": "reuse",        "label": "Reuse",        "score": 1, "worst_repo": "auth-api", "note": "The next agent starts from zero." }
+    ]
+  },
+
+  "repos": [
+    {
+      "id": "auth-api", "name": "auth-api", "stack": "NestJS · TypeScript",
+      "score": 1.0, "fix_first": "discover",
+      "verdict": "No entrypoint doc at all — an agent lands here and has to guess.",
+      "strengths": [
+        "A real jest suite with an e2e config already wired in."
+      ],
+      "dimensions": [
+        { "id": "discover",    "label": "Discover",    "score": 1, "why": "No CLAUDE.md or AGENTS.md; log path is unnamed." },
+        { "id": "diagnose",    "label": "Diagnose",    "score": 2, "why": "No diagnostic script beyond reading source." },
+        { "id": "hypothesize", "label": "Hypothesize", "score": 2, "why": "No design-reasoning docs in the repo." },
+        { "id": "fix",         "label": "Fix",         "score": 2, "why": "src/ is large with no bounded module map." },
+        { "id": "verify",      "label": "Verify",      "score": 1, "why": "No single pass/fail command exists." },
+        { "id": "document",    "label": "Document",    "score": 2, "why": "No habit or place to record a fix." },
+        { "id": "patterns",    "label": "Patterns",    "score": 1, "why": "No directory of past fixes." },
+        { "id": "truth",       "label": "Truth",       "score": 3, "why": "README is thin but does not lie." },
+        { "id": "reuse",       "label": "Reuse",       "score": 1, "why": "Nothing written for the next agent." }
+      ]
+    },
+    {
+      "id": "inventory-api", "name": "inventory-api", "stack": "NestJS · TypeScript",
+      "score": 2.8, "fix_first": "verify",
+      "verdict": "CLAUDE.md orients an agent well, but nothing confirms a fix worked.",
+      "strengths": [
+        "CLAUDE.md gives a true, current entrypoint.",
+        "Logs at logs/inventory-api-{out,error}.log are named and reachable."
+      ],
+      "dimensions": [
+        { "id": "discover",    "label": "Discover",    "score": 4, "why": "Named logs, CLAUDE.md points at them." },
+        { "id": "diagnose",    "label": "Diagnose",    "score": 3, "why": "Stack traces exist, no narrowing script." },
+        { "id": "hypothesize", "label": "Hypothesize", "score": 4, "why": "Breadcrumb docs carry real design reasoning." },
+        { "id": "fix",         "label": "Fix",         "score": 3, "why": "Bounded by module, no lint-on-save gate." },
+        { "id": "verify",      "label": "Verify",      "score": 1, "why": "test:e2e needs a live MySQL DB, not one command." },
+        { "id": "document",    "label": "Document",    "score": 3, "why": "Breadcrumb habit exists, not enforced." },
+        { "id": "patterns",    "label": "Patterns",    "score": 2, "why": "Breadcrumbs exist; nothing else accumulates." },
+        { "id": "truth",       "label": "Truth",       "score": 2, "why": "CLAUDE.md names a script package.json drops." },
+        { "id": "reuse",       "label": "Reuse",       "score": 3, "why": "Breadcrumbs give the next agent a head start." }
+      ]
+    },
+    {
+      "id": "inventory-web", "name": "inventory-web", "stack": "React · Vite · TypeScript",
+      "score": 3.1, "fix_first": "verify",
+      "verdict": "Good entrypoint and lint, but no single pass/fail command either.",
+      "strengths": [
+        "CLAUDE.md and TROUBLESHOOTING.md both exist and agree with the code.",
+        "check-types and lint both run clean in under a minute."
+      ],
+      "dimensions": [
+        { "id": "discover",    "label": "Discover",    "score": 4, "why": "Named logs, a troubleshooting doc exists." },
+        { "id": "diagnose",    "label": "Diagnose",    "score": 3, "why": "No narrowing script, but errors are readable." },
+        { "id": "hypothesize", "label": "Hypothesize", "score": 4, "why": "Breadcrumb docs cover most flows." },
+        { "id": "fix",         "label": "Fix",         "score": 3, "why": "Wide src/, lint runs but is not required." },
+        { "id": "verify",      "label": "Verify",      "score": 2, "why": "react-scripts test exists, no pass/fail wrapper." },
+        { "id": "document",    "label": "Document",    "score": 3, "why": "Breadcrumb habit exists, not enforced." },
+        { "id": "patterns",    "label": "Patterns",    "score": 2, "why": "Nothing purpose-built accumulates." },
+        { "id": "truth",       "label": "Truth",       "score": 4, "why": "Spot-checked doc claims held." },
+        { "id": "reuse",       "label": "Reuse",       "score": 3, "why": "Breadcrumbs give the next agent a head start." }
+      ]
+    },
+    {
+      "id": "inventory-sdk", "name": "inventory-sdk", "stack": "Python SDK",
+      "score": 2.8, "fix_first": "document",
+      "verdict": "A package, not a service — verify does not apply, but nothing records a fix.",
+      "strengths": [
+        "CLAUDE.md and AGENTS.md both exist and are short enough to actually read."
+      ],
+      "dimensions": [
+        { "id": "discover",    "label": "Discover",    "score": 3, "why": "No running service; import errors are the signal." },
+        { "id": "diagnose",    "label": "Diagnose",    "score": 3, "why": "Small package, a traceback usually finds it." },
+        { "id": "hypothesize", "label": "Hypothesize", "score": 2, "why": "Little written reasoning behind choices." },
+        { "id": "fix",         "label": "Fix",         "score": 4, "why": "Small, bounded package surface." },
+        { "id": "verify",      "label": "Verify",      "score": null, "why": "No test suite found to run." },
+        { "id": "document",    "label": "Document",    "score": 2, "why": "No place a fix gets written down." },
+        { "id": "patterns",    "label": "Patterns",    "score": 2, "why": "Nothing accumulates across runs." },
+        { "id": "truth",       "label": "Truth",       "score": 4, "why": "README matches the package layout." },
+        { "id": "reuse",       "label": "Reuse",       "score": 2, "why": "Next agent starts close to from scratch." }
+      ]
+    }
+  ],
+
+  "findings": [
+    {
+      "id": "workspace-no-verify-gate", "rank": 1, "sev": 5,
+      "dimension": "verify", "blocks_level": "L3",
+      "repo": "workspace", "location": null,
+      "likelihood": "high", "risk": "high", "count": 4,
+      "confidence": "traced", "proven": "not_run", "command": null,
+      "title": "No repo has one pass/fail command",
+      "what": "None of the four repos has a single command that runs everything and exits non-zero on red.",
+      "why": "An agent that just made a change has no way to confirm it worked without a person reading output by eye. [Assumption] Every fix in this workspace ends with someone eyeballing a terminal.",
+      "fix": "Add a verify.sh per repo chaining lint, typecheck, and unit tests, exiting non-zero on any failure."
+    },
+    {
+      "id": "core-no-entrypoint", "rank": 2, "sev": 5,
+      "dimension": "discover", "blocks_level": "L1",
+      "repo": "auth-api", "location": "auth-api/README.md:1-20",
+      "likelihood": "high", "risk": "high", "count": null,
+      "confidence": "traced", "proven": "ran", "command": null,
+      "title": "No CLAUDE.md or AGENTS.md at all",
+      "what": "auth-api has README.md and CUSTOM.README.md but no CLAUDE.md or AGENTS.md.",
+      "why": "An agent has no true entrypoint naming the log path, the run command, or the change surface, and has to reconstruct all three from source. [Assumption] That reconstruction is where most of an agent's time in this repo goes.",
+      "fix": "Write a CLAUDE.md naming the start command, the log path (logs/auth-api-{out,error}.log), and where source changes belong."
+    },
+    {
+      "id": "core-test-script-unproven", "rank": 3, "sev": 3,
+      "dimension": "verify", "blocks_level": "L3",
+      "repo": "auth-api", "location": "auth-api/package.json:20-22",
+      "likelihood": "medium", "risk": "medium", "count": null,
+      "confidence": "suspected", "proven": "present_but_unproven",
+      "command": "cd auth-api && npm test",
+      "title": "A jest script exists, never run this pass",
+      "what": "package.json defines \"test\": \"jest\", but it was not run in this audit.",
+      "why": "[Assumption] Whether it passes on a clean checkout is unknown, so it cannot count as working proof the loop closes.",
+      "fix": "Run npm test in auth-api and record pass or fail before counting it toward L3."
+    },
+    {
+      "id": "custom-e2e-needs-live-db", "rank": 4, "sev": 4,
+      "dimension": "verify", "blocks_level": "L3",
+      "repo": "inventory-api", "location": "inventory-api/package.json:24-26",
+      "likelihood": "high", "risk": "medium", "count": 2,
+      "confidence": "traced", "proven": "not_run",
+      "command": "cd inventory-api && npm run test:e2e",
+      "title": "The e2e suite needs a live MySQL database",
+      "what": "test:e2e in both NestJS backends requires a running MySQL test database that this audit did not boot.",
+      "why": "An agent cannot verify a backend change end to end without first standing up infrastructure nobody scripted for it. [Assumption] Most fixes to these two repos ship on unit tests alone as a result.",
+      "fix": "Add a docker-compose test database and a documented one-line command to boot it before test:e2e runs."
+    },
+    {
+      "id": "custom-doc-script-gone", "rank": 5, "sev": 3,
+      "dimension": "truth", "blocks_level": "L4",
+      "repo": "inventory-api", "location": "inventory-api/CLAUDE.md:12-14",
+      "likelihood": "medium", "risk": "medium", "count": null,
+      "confidence": "traced", "proven": "ran", "command": null,
+      "title": "A documented script no longer exists",
+      "what": "CLAUDE.md names npm run verify as the check command; package.json has no verify script.",
+      "why": "An agent follows the doc, gets \"missing script\", and has to guess the real command from package.json instead. [Assumption] That guess is where trust in the rest of the doc starts to erode.",
+      "fix": "Remove the npm run verify line from CLAUDE.md, or add the script if one was intended."
+    },
+    {
+      "id": "workspace-no-patterns-dir", "rank": 6, "sev": 4,
+      "dimension": "patterns", "blocks_level": "L4",
+      "repo": "workspace", "location": null,
+      "likelihood": "high", "risk": "medium", "count": 4,
+      "confidence": "traced", "proven": "not_run", "command": null,
+      "title": "No directory where fixes accumulate",
+      "what": "None of the four repos has a patterns directory, a solved-problems log, or an error ledger an agent is told to check first.",
+      "why": "Every agent that fixes the same class of bug starts from zero, because nothing keeps what the last one learned. [Assumption] The breadcrumb docs in the workspace root repo cover flows, not fixes, so they do not close this gap by themselves.",
+      "fix": "Create docs/patterns/ with one file per recurring fix, and point CLAUDE.md at it as the first thing to check."
+    },
+    {
+      "id": "react-check-types-clean", "rank": 7, "sev": 2,
+      "dimension": "fix", "blocks_level": null,
+      "repo": "inventory-web", "location": "inventory-web/package.json:12-13",
+      "likelihood": "low", "risk": "low", "count": null,
+      "confidence": "traced", "proven": "ran", "command": null,
+      "title": "check-types runs but is not required anywhere",
+      "what": "npm run check-types passes clean, but nothing runs it automatically before a commit or a merge.",
+      "why": "[Assumption] A type error can land and sit until someone runs the command by hand.",
+      "fix": "Wire check-types into a pre-commit hook or the CI gate that already exists for this repo."
+    }
+  ],
+
+  "not_verified": [
+    {
+      "what": "Whether auth-api's jest suite passes on this checkout.",
+      "cmd": "cd auth-api && npm test",
+      "why": "Time-boxed this pass; the script exists but was not exercised."
+    },
+    {
+      "what": "Whether the two NestJS backends' e2e suites pass end to end.",
+      "cmd": "cd inventory-api && npm run test:e2e",
+      "why": "Needs a live MySQL test database. Booting the stack is not this audit's job."
+    }
+  ],
+
+  "path_to_next_level": {
+    "gate": "discover",
+    "items": [
+      { "item": "Write auth-api/CLAUDE.md naming the run command and the log path.", "effort": "small", "ids": ["core-no-entrypoint"] },
+      { "item": "Add a verify.sh per repo chaining lint, typecheck and unit tests.", "effort": "medium", "ids": ["workspace-no-verify-gate"] },
+      { "item": "Run npm test in auth-api once and record the result.", "effort": "small", "ids": ["core-test-script-unproven"] },
+      { "item": "Fix or remove the npm run verify line in inventory-api's CLAUDE.md.", "effort": "small", "ids": ["custom-doc-script-gone"] },
+      { "item": "Script a disposable MySQL test database so test:e2e is one command.", "effort": "large", "ids": ["custom-e2e-needs-live-db"] }
+    ],
+    "reachable_soon": "L2 is close for three of the four repos already. L3 workspace-wide is mechanical — a verify script per repo and a scripted test database — and fits in a sprint if the e2e database work is scoped down first.",
+    "not_soon": "L4 needs a patterns directory that people actually write to for months before it is real reuse, not a folder created this week. Do not schedule it inside the same sprint as L3."
+  },
+
+  "decisions": {
+    "intro": "Decide what you want done and hand this back to an agent. Nothing changes in any repo until you do.",
+    "rows": [
+      { "n": 1, "what": "Write a CLAUDE.md for auth-api.", "why": "It is the only repo with no entrypoint at all.", "effort": "small", "rec": "yes, first" },
+      { "n": 2, "what": "Add a verify.sh to each of the four repos.", "why": "Nothing today confirms a fix worked without a person.", "effort": "medium", "rec": "yes" },
+      { "n": 3, "what": "Fix the stale npm run verify line in inventory-api's CLAUDE.md.", "why": "It sends an agent into a missing-script error.", "effort": "small", "rec": "yes" },
+      { "n": 4, "what": "Script a disposable MySQL database for the e2e suites.", "why": "Backend changes cannot be verified end to end without it.", "effort": "large", "rec": "later" },
+      { "n": 5, "what": "Start a docs/patterns/ directory for recurring fixes.", "why": "Every agent currently starts from zero on repeat problems.", "effort": "medium", "rec": "later" }
+    ]
+  },
+
+  "checked": { "raised": 22, "kept": 7, "dropped": 15 }
+}

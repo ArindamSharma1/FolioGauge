@@ -1,0 +1,230 @@
+{
+  "audited": "Read the test files and ran the suites from a read-only checkout. Nothing was fixed. This is the worked example — a real run replaces it.",
+  "ran": "2026-08-09",
+  "honesty": [
+    "The suites were run, but nothing was fixed. No test written, no snapshot updated, no source changed.",
+    "Coverage was not measured — jest --coverage did not finish inside three minutes. No coverage number is claimed.",
+    "One backend was audited and scored. The React app was set aside as unscored. The Python SDK was out of scope."
+  ],
+  "repos": [
+    {
+      "id": "backend",
+      "name": "inventory-api",
+      "scored": true,
+      "runner": "Jest 29 + ts-jest",
+      "score": 1.0,
+      "verdict": "The suite asserts well, but two tests are red and nobody has fixed them.",
+      "fix_first": "honesty",
+      "run": {
+        "tests": 249,
+        "passed": 246,
+        "failed": 3,
+        "skipped": 0,
+        "wall": "24.5s",
+        "cmd": "npx jest --ci",
+        "note": "Same three failures in both runs — deterministic, not flaky."
+      },
+      "dimensions": [
+        {
+          "id": "untested",
+          "label": "Untested surface",
+          "score": 3,
+          "why": "Most guards and injectables have no test."
+        },
+        {
+          "id": "assertion",
+          "label": "Assertion strength",
+          "score": 4,
+          "why": "Mocks are checked on their arguments."
+        },
+        {
+          "id": "failure_coverage",
+          "label": "Failure coverage",
+          "score": 3,
+          "why": "Some error paths, but not the guards."
+        },
+        {
+          "id": "honesty",
+          "label": "Honesty",
+          "score": 1,
+          "why": "Two tests are failing."
+        },
+        {
+          "id": "isolation",
+          "label": "Isolation",
+          "score": 4,
+          "why": "No real db or network."
+        },
+        {
+          "id": "speed",
+          "label": "Speed",
+          "score": 2,
+          "why": "Fixed compile cost per file."
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "name": "inventory-web",
+      "scored": false,
+      "runner": "react-scripts (not installed); app is Vite 6",
+      "notes": [
+        "npm test runs react-scripts test, and react-scripts is not in node_modules, so it cannot run.",
+        "The only real tests are three hand-rolled .mjs files covering Blockly helpers.",
+        "Two of those three fail when run with node; one passes.",
+        "A real runner and tests on the components would have to exist before a score would mean anything."
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "nest-migration-registry-red",
+      "rank": 1,
+      "sev": 5,
+      "kind": "honesty",
+      "dimension": "honesty",
+      "confidence": "traced",
+      "repo": "backend",
+      "test_file": "test/migration-registry.spec.ts",
+      "location": "test/migration-registry.spec.ts:40-44",
+      "likelihood": "high",
+      "risk": "high",
+      "count": null,
+      "title": "A test has been red for a while",
+      "code": "expect(derived).toEqual([]);\n// the real migration-rules.json now yields [\"load\"]",
+      "evidence": "1 of 249 fails both runs, npx jest --ci, migration-registry.spec.ts",
+      "what": "The test expects an empty array; the real migration-rules.json now yields one entry.",
+      "why": "The rules file changed and the hardcoded expectation did not. [Assumption] Nobody has run this suite green in a while, so it no longer guards the registry.",
+      "fix": "Update the expected constant in migration-registry.spec.ts to match the current migration-rules.json, then confirm the suite is green."
+    },
+    {
+      "id": "nest-instrument-routing-red",
+      "rank": 2,
+      "sev": 5,
+      "kind": "honesty",
+      "dimension": "honesty",
+      "confidence": "traced",
+      "repo": "backend",
+      "test_file": "test/instrument-routing.spec.ts",
+      "location": "test/instrument-routing.spec.ts:88-92",
+      "likelihood": "high",
+      "risk": "high",
+      "count": null,
+      "title": "Two routing cases are red",
+      "code": "expect(vendor.send).toHaveBeenCalledWith(payload, undefined);\n// the service no longer passes the trailing arg",
+      "evidence": "2 of 249 fail both runs, npx jest --ci, instrument-routing.spec.ts",
+      "what": "Two AFM cases expect a trailing undefined argument the service stopped sending.",
+      "why": "The test caught a real signature change and stayed red. [Assumption] It is doing its job, but a red suite means the next regression hides in the noise.",
+      "fix": "Update the two AFM expectations in instrument-routing.spec.ts to the current call signature, then confirm green."
+    },
+    {
+      "id": "nest-injectables-untested",
+      "rank": 3,
+      "sev": 4,
+      "kind": "untested",
+      "dimension": "untested",
+      "confidence": "traced",
+      "repo": "backend",
+      "source_file": "src/auth/admin-access.guard.ts",
+      "location": "src/auth/admin-access.guard.ts:12-18",
+      "likelihood": "low",
+      "risk": "high",
+      "count": 85,
+      "title": "Most services have no test",
+      "code": "@Injectable()\nexport class AdminAccessGuard implements CanActivate {\n  canActivate(ctx: ExecutionContext): Promise\u003cboolean> { /* no spec */ }\n}",
+      "evidence": "101 @Injectable via grep -rl, 16 spec files; 4 of 5 guards untested",
+      "what": "Of 101 injectable classes and five guards, most have no matching test file.",
+      "why": "The admin guards decide who sees another tenant's data. [Assumption] A refactor drops the check and every suite still passes, so nothing catches it.",
+      "fix": "Add admin-access.guard.spec.ts asserting it denies a non-admin and allows an admin, then the other three guards."
+    },
+    {
+      "id": "nest-experiment-abort-untested",
+      "rank": 4,
+      "sev": 3,
+      "kind": "failure_coverage",
+      "dimension": "failure_coverage",
+      "confidence": "traced",
+      "repo": "backend",
+      "test_file": "test/experiment.service.spec.ts",
+      "location": "test/experiment.service.spec.ts:120-134",
+      "likelihood": "medium",
+      "risk": "medium",
+      "count": null,
+      "title": "Only the happy run is tested",
+      "code": "it('runs an experiment', async () => {\n  const out = await svc.run(dto);\n  expect(out.state).toBe('done');\n});",
+      "evidence": "experiment.service.spec.ts: 0 of 14 expects assert an abort or error state",
+      "what": "The experiment service is tested only on the path where every step succeeds.",
+      "why": "An aborted run is the case operators actually debug. [Assumption] The abort branch could stop persisting error_message and no test would notice.",
+      "fix": "Add a case to experiment.service.spec.ts that forces a job failure and asserts the run state is aborted and error_message is set."
+    },
+    {
+      "id": "nest-wallet-assert-mock",
+      "rank": 5,
+      "sev": 2,
+      "kind": "assertion",
+      "dimension": "assertion",
+      "confidence": "traced",
+      "repo": "backend",
+      "test_file": "test/wallet.service.spec.ts",
+      "location": "test/wallet.service.spec.ts:56-60",
+      "likelihood": "medium",
+      "risk": "low",
+      "count": null,
+      "title": "A test asserts the call, not the row",
+      "code": "await svc.debit(walletId, 5);\nexpect(repo.save).toHaveBeenCalled();",
+      "evidence": "wallet.service.spec.ts:56-60, toHaveBeenCalled with no argument check",
+      "what": "The debit test checks that save was called, never the balance it wrote.",
+      "why": "A wrong new balance passes this test. [Assumption] It is a receipt that the write happened, not a check that the written thing is right.",
+      "fix": "Assert the saved transaction amount and the resulting balance in wallet.service.spec.ts, not just that save ran."
+    },
+    {
+      "id": "nest-compile-floor-speed",
+      "rank": 6,
+      "sev": 2,
+      "kind": "speed",
+      "dimension": "speed",
+      "confidence": "traced",
+      "repo": "backend",
+      "source_file": "jest.config.js",
+      "location": "jest.config.js:1-14",
+      "likelihood": "low",
+      "risk": "medium",
+      "count": null,
+      "title": "Every file pays a compile floor",
+      "code": "transform: { '^.+\\\\.ts$': 'ts-jest' }\n// no isolatedModules, no swc — each file recompiles",
+      "evidence": "16 files, ~1.4s floor each under ts-jest; 24.5s total, npx jest --ci",
+      "what": "Every spec file carries a fixed ts-jest compile cost before a single test runs.",
+      "why": "The floor grows with file count, not test count. [Assumption] As the suite grows it gets slow enough that people stop running it locally.",
+      "fix": "This is a config fix, not a test: enable isolatedModules or swc in jest.config.js. Noted here because it feeds the speed meter."
+    },
+    {
+      "id": "nest-seed-clock-isolation",
+      "rank": 7,
+      "sev": 1,
+      "kind": "isolation",
+      "dimension": "isolation",
+      "confidence": "traced",
+      "repo": "backend",
+      "test_file": "test/otp.service.spec.ts",
+      "location": "test/otp.service.spec.ts:22-27",
+      "likelihood": "low",
+      "risk": "low",
+      "count": null,
+      "title": "One test reads the real clock",
+      "code": "const otp = svc.generate();\nexpect(otp.expiresAt.getTime()).toBeGreaterThan(Date.now());",
+      "evidence": "otp.service.spec.ts:22-27, real Date.now(), no fake timers",
+      "what": "The OTP expiry test compares against the real clock instead of a controlled one.",
+      "why": "It passes today and will keep passing. [Assumption] If expiry ever narrows to sub-second it could flake, but the blast radius is one test.",
+      "fix": "Wrap the expiry assertion in jest.useFakeTimers() in otp.service.spec.ts so the window is exact and deterministic."
+    }
+  ],
+  "remediation": {
+    "intro": "Paste this to a coding agent. It is keyed to the finding ids above.",
+    "prompt": "Write the missing tests below. Do not change source to make them pass; if a test cannot pass against current source, stop and say so.\n\n[nest-migration-registry-red] test/migration-registry.spec.ts — update the expected constant to match the current migration-rules.json, do not edit the source rules.\n\n[nest-instrument-routing-red] test/instrument-routing.spec.ts — update the two AFM expectations to the current call signature.\n\n[nest-injectables-untested] add test/admin-access.guard.spec.ts — assert it denies a non-admin and allows an admin. Then the other three untested guards.\n\n[nest-experiment-abort-untested] test/experiment.service.spec.ts — add a case that forces a job failure and asserts the run aborts and error_message is set.\n\n[nest-wallet-assert-mock] test/wallet.service.spec.ts — assert the saved amount and resulting balance, not just that save was called."
+  },
+  "checked": {
+    "raised": 22,
+    "kept": 7,
+    "dropped": 15
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "audited": "Read from auth_db and inventory_db over a read-only connection, plus the entity files on disk. Nothing was run. Column names came off each @Column, never inferred.",
+  "declared_base_version": "^3.1.36 (core) / ^3.1.30 (custom)",
+  "installed_base_version": "3.1.43",
+  "honesty": [
+    "Every row count is from a local database with light data, not production. Growth findings are about shape, not measured pain.",
+    "node-common is declared at ^3.1.36 / ^3.1.30 but 3.1.43 is installed. The base columns read here may not be the ones a teammate has.",
+    "This was read, not run. No migration was generated and nothing was applied."
+  ],
+  "databases": [
+    {
+      "id": "auth_db",
+      "name": "auth_db",
+      "service": "auth-api",
+      "provenance": "clean",
+      "provenance_note": "Every migration ran, no unmapped tables.",
+      "tables": 17,
+      "score": 4.4,
+      "verdict": "In good shape. One missing unique on user email is the one thing to fix before release.",
+      "fix_first": "integrity",
+      "dimensions": [
+        { "id": "drift",       "label": "Drift",       "score": 5,    "why": "Entities and tables agree." },
+        { "id": "types",       "label": "Types",       "score": 5,    "why": "Types fit what they hold." },
+        { "id": "integrity",   "label": "Integrity",   "score": 3,    "why": "Email is not unique." },
+        { "id": "indexes",     "label": "Indexes",     "score": 4,    "why": "One lookup has no index." },
+        { "id": "consistency", "label": "Consistency", "score": 5,    "why": "Tables look alike." },
+        { "id": "growth",      "label": "Growth",      "score": null, "why": "No table large enough to matter." },
+        { "id": "waste",       "label": "Waste",       "score": 5,    "why": "Nothing sits unread." }
+      ],
+      "unmapped": []
+    },
+    {
+      "id": "inventory_db",
+      "name": "inventory_db",
+      "service": "inventory-api",
+      "provenance": "imported",
+      "provenance_note": "Loaded from a dump. Carries audit tables no entity maps.",
+      "tables": 47,
+      "score": 1.0,
+      "verdict": "A tenant id read across the two databases can return another tenant's rows. Fix that first.",
+      "fix_first": "integrity",
+      "dimensions": [
+        { "id": "drift",       "label": "Drift",       "score": 5, "why": "Entities and tables agree." },
+        { "id": "types",       "label": "Types",       "score": 3, "why": "Money sits in a double." },
+        { "id": "integrity",   "label": "Integrity",   "score": 1, "why": "Cross-db tenant id is unsafe." },
+        { "id": "indexes",     "label": "Indexes",     "score": 5, "why": "One index goes unread." },
+        { "id": "consistency", "label": "Consistency", "score": 5, "why": "requestId breaks the snake case." },
+        { "id": "growth",      "label": "Growth",      "score": 4, "why": "material_log has an int key." },
+        { "id": "waste",       "label": "Waste",       "score": 5, "why": "Nothing sits unread." }
+      ],
+      "unmapped": [
+        { "table": "experiment_audit", "note": "no entity" },
+        { "table": "material_audit", "note": "no entity" },
+        { "table": "wallet_audit", "note": "no entity" },
+        { "table": "instrument_audit", "note": "no entity" }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "custom-experiment-tenant_id-crossdb-mismatch",
+      "rank": 1, "sev": 5,
+      "kind": "cross_db", "dimension": "integrity", "confidence": "traced",
+      "database": "inventory_db", "table": "experiment", "column": "tenant_id",
+      "entity_file": "src/entity/experiment/experiment.entity.ts", "entity_line": 58,
+      "fix_in": "entity", "inherited": false,
+      "title": "Tenant id means two different things across the databases",
+      "evidence": "auth_db.user.tenant_id is int; inventory_db.experiment.tenant_id is int but holds the tenant uid, both local dbs",
+      "what": "Core keys tenants by the numeric tenant_id, custom stores the tenant's uid in a column of the same name and type.",
+      "why": "Nothing at the database level catches it because both columns are int. [Assumption] A join or a lookup that carries a tenant id from one service to the other matches the wrong tenant, so an experiment query can return another tenant's rows with no error anywhere.",
+      "fix": "Pick one tenant key across both services. In experiment.entity.ts rename the column to tenant_uid or change it to reference the numeric id, then generate the migration."
+    },
+    {
+      "id": "custom-experiment_bill-amount-double",
+      "rank": 2, "sev": 4,
+      "kind": "type", "dimension": "types", "confidence": "traced",
+      "database": "inventory_db", "table": "experiment_bill", "column": "amount",
+      "entity_file": "src/entity/experiment/experiment-bill.entity.ts", "entity_line": 34,
+      "fix_in": "entity", "inherited": false,
+      "title": "Money is stored in a double",
+      "evidence": "inventory_db.experiment_bill.amount is double, 8,400 rows, local db",
+      "what": "The billed amount is a floating point double, not a fixed decimal.",
+      "why": "Doubles cannot hold every two-place value exactly. [Assumption] Two line items that should sum to 10.00 sum to 9.999999999998, so a bill total drifts by a cent and reconciliation against a real ledger never quite ties out.",
+      "fix": "Change amount to @Column('decimal', { precision: 12, scale: 2 }) in experiment-bill.entity.ts, then generate the migration and backfill nothing — the values round cleanly."
+    },
+    {
+      "id": "core-user-email-no-unique",
+      "rank": 3, "sev": 4,
+      "kind": "integrity", "dimension": "integrity", "confidence": "traced",
+      "database": "auth_db", "table": "user", "column": "email",
+      "entity_file": "src/auth/entity/user.entity.ts", "entity_line": 41,
+      "fix_in": "entity", "inherited": false,
+      "title": "Two users can share an email address",
+      "evidence": "no unique index on auth_db.user.email, 3,200 rows, 4 duplicate addresses already, local db",
+      "what": "The email column has no unique constraint, and four addresses already appear on more than one row.",
+      "why": "Sign-in and password reset look a user up by email. [Assumption] With two rows sharing an address, which account you land in depends on row order, so a reset can hand control of the wrong account. Four duplicates already exist, so adding the constraint now will fail until they are merged.",
+      "fix": "Merge the four duplicates, then add @Index({ unique: true }) on email in user.entity.ts and generate the migration."
+    },
+    {
+      "id": "custom-experiment_run-experiment_id-no-fk",
+      "rank": 4, "sev": 4,
+      "kind": "integrity", "dimension": "integrity", "confidence": "traced",
+      "database": "inventory_db", "table": "experiment_run", "column": "experiment_id",
+      "entity_file": "src/entity/experiment/experiment-run.entity.ts", "entity_line": 27,
+      "fix_in": "entity", "inherited": false,
+      "title": "A run points at an experiment with no foreign key",
+      "evidence": "inventory_db.experiment_run.experiment_id has no FK constraint, 61 of 12,000 rows point at a missing experiment, local db",
+      "what": "experiment_id is a plain int with no foreign key, enforced only by the code that writes it.",
+      "why": "Sixty-one runs already reference an experiment row that is gone. [Assumption] A report that joins runs to experiments silently drops those rows, and a delete on experiments leaves more orphans behind with nothing to stop it.",
+      "fix": "Make experiment_id a @ManyToOne relation to Experiment in experiment-run.entity.ts, clean the 61 orphans, then generate the migration that adds the constraint."
+    },
+    {
+      "id": "custom-experiment-owner_id-nullable",
+      "rank": 5, "sev": 3,
+      "kind": "integrity", "dimension": "integrity", "confidence": "traced",
+      "database": "inventory_db", "table": "experiment", "column": "owner_id",
+      "entity_file": "src/entity/experiment/experiment.entity.ts", "entity_line": 44,
+      "fix_in": "entity", "inherited": false,
+      "title": "Experiments can have no owner",
+      "evidence": "12,000 of 40,000 rows are null in inventory_db.experiment.owner_id, local db",
+      "what": "owner_id is nullable and nearly a third of rows have no value.",
+      "why": "Anything that filters experiments by owner skips those 12,000 rows. [Assumption] If the app treats owner as always present, an owner-scoped list quietly loses a third of its data, and nobody sees an error.",
+      "fix": "Decide whether owner is required. If it is, backfill the nulls and set nullable: false on owner_id in experiment.entity.ts, then generate the migration."
+    },
+    {
+      "id": "core-otp_log-user_id-no-index",
+      "rank": 6, "sev": 3,
+      "kind": "index", "dimension": "indexes", "confidence": "traced",
+      "database": "auth_db", "table": "otp_log", "column": "user_id",
+      "entity_file": "src/auth/entity/otp-log.entity.ts", "entity_line": 22,
+      "fix_in": "entity", "inherited": false,
+      "title": "OTP lookups scan the whole table",
+      "evidence": "no index on auth_db.otp_log.user_id, looked up on every OTP check, local db",
+      "what": "OTP verification looks a row up by user_id, and that column has no index.",
+      "why": "[Assumption] Every OTP check reads the whole otp_log table. It is fine at a few thousand rows and turns into a full scan on every login attempt once the log grows, which is exactly when logins are busiest.",
+      "fix": "Add @Index() on user_id in otp-log.entity.ts and generate the migration."
+    },
+    {
+      "id": "custom-material_log-id-int-pk",
+      "rank": 7, "sev": 3,
+      "kind": "growth", "dimension": "growth", "confidence": "suspected",
+      "database": "inventory_db", "table": "material_log", "column": "id",
+      "entity_file": "src/entity/material/material-log.entity.ts", "entity_line": 15,
+      "fix_in": "upstream", "inherited": false,
+      "title": "The material log key runs out at 2.1 billion",
+      "evidence": "inventory_db.material_log.id is int, 480,000 rows, one row per material movement, local db",
+      "what": "material_log uses a signed int primary key, which stops at about 2.1 billion.",
+      "why": "This table gets a row per material movement, so it is the fastest growing table here. [Assumption] At current shape it is far off, but an int key is the kind of ceiling nobody notices until inserts start failing, and widening a key on a huge table is a slow, locking migration.",
+      "fix": "The id comes from BaseSqlEntity in @acme/node-common. Widening it to bigint is an upstream change to the base class; nobody in this repo can close it alone."
+    },
+    {
+      "id": "custom-labware-status-unused-index",
+      "rank": 8, "sev": 2,
+      "kind": "index", "dimension": "indexes", "confidence": "traced",
+      "database": "inventory_db", "table": "labware", "column": "status",
+      "entity_file": "src/entity/labware/labware.entity.ts", "entity_line": 31,
+      "fix_in": "entity", "inherited": false,
+      "title": "An index on labware status is never read",
+      "evidence": "IDX_labware_status appears in sys.schema_unused_indexes, 900 rows, local db",
+      "what": "There is an index on labware.status that sys.schema_unused_indexes says nothing has read.",
+      "why": "It costs a little on every insert and update and buys nothing. On a small table it is barely friction, but it is one more thing that looks intentional and is not.",
+      "fix": "Remove the @Index() from status in labware.entity.ts and generate the migration, unless a known query needs it."
+    },
+    {
+      "id": "core-sso_config-name-casing",
+      "rank": 9, "sev": 2,
+      "kind": "naming", "dimension": "consistency", "confidence": "traced",
+      "database": "auth_db", "table": "sso_config", "column": "clientId",
+      "entity_file": "src/auth/entity/sso-config.entity.ts", "entity_line": 19,
+      "fix_in": "entity", "inherited": false,
+      "title": "One column is camelCase in a snake_case table",
+      "evidence": "auth_db.sso_config.clientId is camelCase, every other column on the table is snake_case, local db",
+      "what": "clientId has no name mapping, so it landed as camelCase while the rest of the table is snake_case.",
+      "why": "It reads as an oversight next to client_secret and tenant_id beside it. Anyone writing raw SQL against this table has to remember one column breaks the pattern.",
+      "fix": "Add @Column({ name: 'client_id' }) in sso-config.entity.ts and generate the migration, or leave it and accept the odd one out."
+    },
+    {
+      "id": "base-requestId-camelcase",
+      "rank": 10, "sev": 2,
+      "kind": "naming", "dimension": "consistency", "confidence": "traced",
+      "database": "inventory_db", "table": "(every table)", "column": "requestId",
+      "entity_file": "node_modules/@acme/node-common/src/common/entity/base-sql.entity.ts", "entity_line": 26,
+      "fix_in": "upstream", "inherited": true,
+      "title": "requestId is camelCase on every table",
+      "evidence": "requestId carries no name mapping in base-sql.entity.ts, so it is camelCase on all 47 tables, local db",
+      "what": "The shared base class declares requestId with no name mapping, so the column is camelCase everywhere while created_at and the rest are snake_case.",
+      "why": "It is one inconsistency repeated across every table, not sixty-four separate ones. Raw SQL against any table has to quote requestId differently from its neighbours.",
+      "fix": "The fix is in @acme/node-common's base-sql.entity.ts — add name: 'request_id'. Nobody in this repo can close it, and changing it there rewrites the column on every table in both databases."
+    }
+  ],
+  "checked": { "raised": 41, "kept": 10, "dropped": 31 }
+}

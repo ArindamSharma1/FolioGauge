@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breadcrumb health report — {{DATE}}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171717;
+      --muted: #525252;
+      --line: #e5e5e5;
+      --paper: #fff;
+      --wash: #fafafa;
+      --green: #1f7a4d;
+      --green-wash: #edf7f1;
+      --amber: #a36a1c;
+      --amber-wash: #fdf6ea;
+      --red: #b3392f;
+      --red-wash: #fdf1f0;
+      --link: #1d4ed8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-size: 16px; line-height: 1.6; }
+    main { width: min(100% - 32px, 1024px); margin: 0 auto; padding: 42px 0 64px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; }
+    h2 { margin: 36px 0 12px; font-size: 1.3rem; }
+    p { margin: 8px 0; }
+    a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .date { color: var(--muted); font-size: .92rem; }
+    .verdict { margin: 22px 0 18px; padding: 20px 22px; border-radius: 12px; }
+    .verdict h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .verdict p { margin: 0; }
+    .healthy { color: var(--green); background: var(--green-wash); }
+    .updates { color: var(--amber); background: var(--amber-wash); }
+    .unverified { color: var(--red); background: var(--red-wash); }
+    .counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin: 18px 0 28px; }
+    .count { min-height: 92px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+    .count strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 1.7rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .count span { color: var(--muted); font-size: .9rem; }
+    .count.needs-update strong { color: var(--amber); }
+    .count.clear strong { color: var(--green); }
+    .count.unverified-count strong { color: var(--red); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .checked-list { border: 1px solid var(--line); border-radius: 10px; }
+    .checked-list summary { padding: 12px 14px; cursor: pointer; background: var(--wash); font-weight: 650; }
+    .checked-list .table-wrap { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 10px 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    th { background: var(--wash); font-size: .84rem; font-weight: 650; }
+    tr:last-child td { border-bottom: 0; }
+    code { overflow-wrap: anywhere; font-size: .92em; }
+    .status { white-space: nowrap; font-weight: 650; }
+    .status-ok { color: var(--green); }
+    .status-fix { color: var(--amber); }
+    .status-blocked { color: var(--red); }
+    .note { color: var(--muted); font-size: .92rem; }
+    @media (max-width: 600px) {
+      main { width: min(100% - 22px, 1080px); padding-top: 28px; }
+      .verdict { padding: 16px; }
+      table { min-width: 0; }
+      thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      tbody, tbody tr, tbody td { display: block; width: 100%; }
+      tbody tr { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+      tbody tr:last-child { border-bottom: 0; }
+      tbody td { display: grid; grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr); gap: 10px; padding: 7px 0; border: 0; overflow-wrap: anywhere; }
+      tbody td::before { content: attr(data-label); color: var(--muted); font-size: .82rem; font-weight: 650; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Breadcrumb health</h1>
+      <p class="date">Reviewed {{DATE}}</p>
+      <div class="verdict {{HEALTH_CLASS}}">
+        <h2>{{HEALTH}}</h2>
+        <p>{{HEALTH_SUMMARY}}</p>
+      </div>
+      <div class="counts" aria-label="Review totals">
+        <div class="count"><strong>{{FOLDERS_CHECKED}} / {{FOLDERS_TOTAL}}</strong><span>breadcrumb folders reviewed</span></div>
+        <div class="count"><strong>{{PAGES_CHECKED}} / {{PAGES_TOTAL}}</strong><span>breadcrumb pages reviewed</span></div>
+        <div class="count {{UPDATE_COUNT_CLASS}}"><strong>{{FOLDERS_NEED_UPDATE}}</strong><span>folders need updates</span></div>
+        <div class="count"><strong>{{FIXES_SUGGESTED}}</strong><span>documentation changes suggested</span></div>
+        <div class="count {{UNVERIFIED_COUNT_CLASS}}"><strong>{{CLAIMS_UNVERIFIED}}</strong><span>claims could not be checked</span></div>
+      </div>
+    </header>
+
+    <section aria-labelledby="issues-title">
+      <h2 id="issues-title">Pages that need updates</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Breadcrumb page</th>
+            <th>What is wrong</th>
+            <th>What the code does</th>
+            <th>Suggested update</th>
+          </tr></thead>
+          <tbody>
+            {{ISSUE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="gaps-title">
+      <h2 id="gaps-title">Important flows with no breadcrumb</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>What people do</th><th>Where it happens in the code</th><th>What the breadcrumb should cover</th></tr></thead>
+          <tbody>{{GAP_ROWS}}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="checked-title">
+      <h2 id="checked-title">Breadcrumbs checked</h2>
+      <details class="checked-list">
+        <summary>{{FOLDERS_CHECKED}} of {{FOLDERS_TOTAL}} folders checked — show the full list</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Folder</th><th>Pages reviewed</th><th>Result</th></tr></thead>
+            <tbody>{{CHECKED_ROWS}}</tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="review-title">
+      <h2 id="review-title">Pages to review</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Breadcrumb page</th><th>Why it may be out of date</th><th>Suggested decision</th></tr></thead>
+          <tbody>{{REVIEW_ROWS}}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="unverified-title">
+      <h2 id="unverified-title">Could not verify</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Breadcrumb page</th><th>Claim to check</th><th>What was unavailable</th></tr></thead>
+          <tbody>{{UNVERIFIED_ROWS}}</tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

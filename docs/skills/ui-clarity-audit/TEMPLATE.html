@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_SUBJECT}} UI clarity audit</title>
+<!-- Replace all tokens and remove this comment in the finished report. -->
+<style>
+  :root{--bg:#fff;--surface:#f7f8fa;--line:#d8dce2;--ink:#1b1f26;--muted:#586271;--faint:#737e8c;--blue:#1559a6;--good:#197044;--mid:#8a5500;--low:#ad3329;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:ui-monospace,"SF Mono",Consolas,monospace}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}.page{display:grid;grid-template-columns:13rem minmax(0,54rem);gap:3rem;max-width:76rem;margin:0 auto;padding:2.75rem 2rem 5rem}.outline{position:sticky;top:1.5rem;align-self:start;border-left:2px solid var(--line);padding-left:1rem}.outline p,.eyebrow,h2{font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}.outline p{margin:0 0 .55rem}.outline a{display:block;padding:.25rem 0;color:var(--muted);font-size:.86rem;text-decoration:none}.outline a:hover,.outline a:focus{color:var(--blue);text-decoration:underline}.outline a:focus-visible,summary:focus-visible{outline:3px solid #8ebcf2;outline-offset:2px}.content{min-width:0}header{padding-bottom:2rem;border-bottom:1px solid var(--line)}.headline{display:flex;gap:1.5rem;justify-content:space-between;align-items:flex-start}.eyebrow{margin:0 0 .7rem}h1{max-width:35ch;margin:0;font-size:2.2rem;line-height:1.1;letter-spacing:-.035em}.reason{max-width:65ch;margin:.75rem 0 0;color:var(--muted)}.score{flex:0 0 9rem;border:1px solid var(--line);padding:.85rem;text-align:right}.score-number{font:700 2.8rem/1 var(--mono);letter-spacing:-.08em}.grade-high .score-number{color:var(--good)}.grade-mid .score-number{color:var(--mid)}.grade-low .score-number{color:var(--low)}.score p{margin:.45rem 0 0;color:var(--muted);font-size:.76rem;line-height:1.3}.meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}.chip{border:1px solid var(--line);padding:.2rem .5rem;color:var(--muted);font:.72rem var(--mono)}.context{margin-top:1.25rem;border-left:3px solid var(--blue);padding:.1rem 0 .1rem 1rem}.context p{margin:.28rem 0;max-width:72ch;color:var(--muted)}.context strong,.finding-body strong{color:var(--ink)}
+  #findings{padding-top:2.5rem}h2{display:flex;align-items:center;gap:.55rem;margin:0 0 1rem}h2::before{content:"";width:1.55rem;height:3px;background:var(--blue)}.clear{border:1px solid var(--line);padding:1rem 1.15rem;background:var(--surface);color:var(--muted)}details.finding{scroll-margin-top:1.5rem;border:1px solid var(--line);margin:.7rem 0;background:var(--bg)}details.finding summary{display:flex;align-items:baseline;gap:.65rem;cursor:pointer;padding:1rem;font-weight:700;list-style:none}details.finding summary::-webkit-details-marker{display:none}details.finding summary::before{content:"+";font:700 1rem var(--mono);color:var(--blue)}details.finding[open] summary::before{content:"–"}.location{margin-left:auto;color:var(--faint);font:400 .7rem var(--mono);white-space:nowrap}.finding-body{border-top:1px solid var(--line);padding:1rem 1rem 1.1rem 2.5rem}.finding-body p{max-width:72ch;margin:.35rem 0;color:var(--muted)}.evidence-shot{display:block;width:min(100%,29rem);margin:1rem 0 0;padding:0;border:0;background:none;cursor:zoom-in}.evidence-shot img{display:block;width:100%;max-height:16rem;object-fit:contain;object-position:left top;border:1px solid var(--line);padding:.2rem;background:var(--surface)}footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--faint);font:.72rem var(--mono)}
+  @media(max-width:760px){.page{display:block;padding:1.5rem 1rem 3rem}.outline{position:static;margin-bottom:1.5rem}.headline{display:block}.score{width:9rem;margin-top:1rem}.location{white-space:normal;text-align:right}.finding-body{padding-left:1rem}}
+</style>
+</head>
+<body>
+<main class="page">
+  <nav class="outline" aria-label="Findings outline">{{FINDING_OUTLINE_LINKS_OR_OMIT_NAV}}</nav>
+  <div class="content">
+    <header>
+      <div class="headline"><div><p class="eyebrow">UI Clarity Audit</p><h1>{{HEADLINE}}</h1><p class="reason">{{SCORE_REASON}}</p></div><div class="score grade-{{SCORE_GRADE}}"><div class="score-number">{{SCORE}}/10</div><p>Overall UI Quality<br>higher is better</p></div></div>
+      <div class="meta"><span class="chip">Input: {{INPUT}}</span><span class="chip">Length: {{PAGE_VIEWPORTS}} viewports</span><span class="chip">Read-only: input not changed</span></div>
+      <div class="context"><p><strong>Reader:</strong> {{READER}}</p><p><strong>Task:</strong> {{TASK}}</p><p><strong>Reviewed:</strong> {{REVIEWED_SECTIONS}}</p><p><strong>Basis:</strong> {{PURPOSE_BASIS}}</p></div>
+    </header>
+    <section id="findings"><h2>Findings</h2>{{FINDING_ACCORDIONS_OR_CLEAR_RESULT}}</section>
+    <footer>Rendered and reviewed at a desktop viewport. The supplied input was not changed.</footer>
+  </div>
+</main>
+<script>
+document.querySelectorAll('.evidence-shot img').forEach(image => {
+  image.tabIndex = 0;
+  image.setAttribute('role', 'button');
+  image.setAttribute('aria-label', 'Open evidence at full size');
+  const openImage = () => window.open(image.currentSrc || image.src, '_blank', 'noopener');
+  image.addEventListener('click', openImage);
+  image.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openImage(); }
+  });
+});
+</script>
+</body>
+</html>

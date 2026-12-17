@@ -1,0 +1,522 @@
+{
+  "product": "lab material creation and properties",
+  "reviewed": "Read by hand from the three-dot diff at 1fabf5b (web) and 2632038 (api). Nothing was run. Function names are the anchor, line numbers drift.",
+  "model": "claude-opus-5-5 (review and verification), claude-sonnet-5-5 (the seven readers)",
+  "readiness": {
+    "score": 4,
+    "why": "Two bugs hit real cases and the new permission check is mostly untested.",
+    "dimensions": [
+      {
+        "id": "correctness",
+        "label": "Correctness",
+        "score": 3,
+        "why": "Two bugs hit real cases. Weight stock never depletes."
+      },
+      {
+        "id": "scope",
+        "label": "Scope",
+        "score": 4,
+        "why": "Approving inventory sits behind a debug flag."
+      },
+      {
+        "id": "migrations",
+        "label": "Migrations",
+        "score": 4,
+        "why": "No schema change. Old rows keep a stale status."
+      },
+      {
+        "id": "conventions",
+        "label": "Conventions",
+        "score": 4,
+        "why": "The role check moved out of the guards."
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "score": 4,
+        "why": "The new check is untested on most paths."
+      },
+      {
+        "id": "docs",
+        "label": "Docs",
+        "score": 3,
+        "why": "The breadcrumb names six steps, the change touches two."
+      },
+      {
+        "id": "clarity",
+        "label": "Clarity",
+        "score": 5,
+        "why": "Reads well. One flag does two jobs."
+      }
+    ]
+  },
+  "prs": [
+    {
+      "number": 39,
+      "title": "Feat/lab material creation and properties",
+      "url": "https://github.com/acme/inventory-api/pull/39",
+      "repo": "acme/inventory-api",
+      "author": "AbhiSathya",
+      "base": "dev",
+      "head": "feat/lab-material-creation-and-properties",
+      "merge_base": "520c369",
+      "state": "open",
+      "draft": false,
+      "files_changed": 7,
+      "added": 1337,
+      "removed": 90,
+      "checks": "none",
+      "readiness": {
+        "score": 4,
+        "why": "Weight materials never run down once consumed."
+      }
+    },
+    {
+      "number": 32,
+      "title": "Feat/lab material creation and properties",
+      "url": "https://github.com/acme/inventory-web/pull/32",
+      "repo": "acme/inventory-web",
+      "author": "AbhiSathya",
+      "base": "dev",
+      "head": "feat/lab-material-creation-and-properties",
+      "merge_base": "2bf9340",
+      "state": "open",
+      "draft": false,
+      "files_changed": 20,
+      "added": 2209,
+      "removed": 464,
+      "checks": "none",
+      "readiness": {
+        "score": 3.5,
+        "why": "Editing an old researcher material now demands a unit."
+      }
+    }
+  ],
+  "summary": {
+    "headline": "Lab materials get the same definition, properties and inventory as researcher materials, and only lab admins may change them.",
+    "body": "Availability now follows the quantity that inventory puts on a material, instead of lab materials always being available. The web app adds a define dialog, an inventory tab and an operator approval page. Both halves have to land together.",
+    "changes": [
+      {
+        "id": "rbac",
+        "area": "Permissions",
+        "repo": "acme/inventory-api",
+        "what": "Only lab and platform admins may create, edit or delete a lab material.",
+        "files": [
+          "src/service/material.service.ts",
+          "src/service/material-container.service.ts"
+        ]
+      },
+      {
+        "id": "availability",
+        "area": "Stock",
+        "repo": "acme/inventory-api",
+        "what": "A lab material starts unavailable and turns available once it has stock.",
+        "files": [
+          "src/service/material.service.ts"
+        ]
+      },
+      {
+        "id": "consumption",
+        "area": "Consumption",
+        "repo": "acme/inventory-api",
+        "what": "Lab materials are now decremented and logged when a fill task completes, then billed.",
+        "files": [
+          "src/service/experiment-management.service.ts"
+        ]
+      },
+      {
+        "id": "ledger-fallback",
+        "area": "Ledger",
+        "repo": "acme/inventory-api",
+        "what": "With no logs yet, the summary adds up active container quantities instead of showing zeros.",
+        "files": [
+          "src/service/material-log.service.ts"
+        ]
+      },
+      {
+        "id": "define-dialog",
+        "area": "Material dialog",
+        "repo": "acme/inventory-web",
+        "what": "The define material dialog moved out of PageMaterials so both material pages share it.",
+        "files": [
+          "src/component/MaterialDefineDialog/MaterialDefineDialog.tsx",
+          "src/view/PageMaterials/PageMaterials.tsx"
+        ]
+      },
+      {
+        "id": "lab-tabs",
+        "area": "Lab materials page",
+        "repo": "acme/inventory-web",
+        "what": "The page gets a catalog tab and an inventory tab, plus define and edit buttons.",
+        "files": [
+          "src/view/PageLabMaterials/PageLabMaterials.tsx",
+          "src/view/PageLabMaterials/LabMaterialInventoryTab.tsx"
+        ]
+      },
+      {
+        "id": "operator-approval",
+        "area": "Operator",
+        "repo": "acme/inventory-web",
+        "what": "A new page lists pending inventory batches and lets an operator approve one.",
+        "files": [
+          "src/view/PageOperatorInventory/PageOperatorInventory.tsx",
+          "src/service/OperatorInventoryService.ts"
+        ]
+      }
+    ],
+    "out_of_scope": "[Assumption] Nothing backfills the lab materials that already exist. They keep the Available status the old code gave them until someone changes their quantity."
+  },
+  "testing": {
+    "setup": [
+      {
+        "repo": "acme/inventory-api",
+        "cmd": "npm run start:dev"
+      },
+      {
+        "repo": "acme/inventory-web",
+        "cmd": "npm start"
+      }
+    ],
+    "steps": [
+      {
+        "id": "define-lab-material",
+        "n": 1,
+        "do": "As a lab admin, define a new lab material with a weight unit type and no stock.",
+        "expect": "It saves and shows as unavailable, not available.",
+        "where": "http://localhost:3003/dashboard/console/lab-materials?tab=materials",
+        "covers": [
+          "legacy-global-stays-available"
+        ]
+      },
+      {
+        "id": "edit-old-researcher",
+        "n": 2,
+        "do": "Try to break it. Open a researcher material made before this branch and edit only its description.",
+        "expect": "Save is blocked asking for a unit type it never had.",
+        "where": "http://localhost:3003/dashboard/console/materials",
+        "covers": [
+          "unit-forced-on-researcher-edit"
+        ]
+      },
+      {
+        "id": "consume-weight",
+        "n": 3,
+        "do": "Add 5 g of a lab material as inventory, approve it, then run an experiment that uses 5 g.",
+        "expect": "Stock should reach zero. It drops by 5 of 5000.",
+        "where": "http://localhost:6090/custom/api/material/search?materialType=GLOBAL",
+        "covers": [
+          "fill-task-unit-mismatch"
+        ]
+      },
+      {
+        "id": "researcher-blocked",
+        "n": 4,
+        "do": "Try to break it. As a researcher, call move-to-storage on a lab material.",
+        "expect": "Rejected with only lab admins can manage lab materials.",
+        "where": "POST http://localhost:6090/custom/api/material/move-to-storage",
+        "covers": [
+          "guard-untested-on-most-paths"
+        ]
+      },
+      {
+        "id": "container-no-material",
+        "n": 5,
+        "do": "Try to break it. As a researcher, bulk create a container with no material uid.",
+        "expect": "Should be rejected. The new check is skipped instead.",
+        "where": "POST http://localhost:6090/custom/api/material/container/bulk",
+        "covers": [
+          "container-guard-hole"
+        ]
+      },
+      {
+        "id": "ledger-bad-container",
+        "n": 6,
+        "do": "Open the ledger for a lab material whose container has no quantity unit.",
+        "expect": "Blank totals and no error message anywhere on screen.",
+        "where": "http://localhost:3003/dashboard/console/lab-materials?tab=inventory",
+        "covers": [
+          "ledger-throws-silently"
+        ]
+      },
+      {
+        "id": "operator-flag-off",
+        "n": 7,
+        "do": "With SHOW_DEBUG off, sign in as an operator and look for Material Inventory.",
+        "expect": "No tab, and the direct URL shows the 404 page.",
+        "where": "http://localhost:3003/dashboard/console/operator-inventory",
+        "covers": [
+          "approval-behind-debug-flag"
+        ]
+      }
+    ],
+    "automated": "1,025 lines of new backend tests cover the lab admin check on eight actions and the container ledger fallback. No frontend tests. Neither PR runs CI.",
+    "cannot_test": "Whether rows made before this branch really carry a stale status. That needs a database with old data in it."
+  },
+  "findings": [
+    {
+      "id": "unit-forced-on-researcher-edit",
+      "rank": 1,
+      "sev": 4,
+      "kind": "bug",
+      "confidence": "traced",
+      "repo": "acme/inventory-web",
+      "title": "Editing an old researcher material now demands a unit",
+      "file": "src/controller/MaterialsController.ts",
+      "line": 501,
+      "lines": "499-510",
+      "fn": "validateMaterialForm",
+      "evidence": "    if (!isUsedInExperiment) {",
+      "what": "Saving any material now fails until a unit type and unit are picked, researcher materials included.",
+      "why": "Until this branch the API nulled quantityType and quantityUnit on every researcher material at creation, so older ones hold neither. [Assumption] A researcher fixing a typo in a description is now blocked until they choose a unit that becomes part of the definition.",
+      "fix": "Ask for quantityType and quantityUnit only when materialType is GLOBAL. The API still requires neither on researcher materials.",
+      "in_diff": true,
+      "callers": 2,
+      "raised_already": false
+    },
+    {
+      "id": "fill-task-unit-mismatch",
+      "rank": 2,
+      "sev": 4,
+      "kind": "bug",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "Weight and count lab materials never run down",
+      "file": "src/service/experiment-management.service.ts",
+      "line": 402,
+      "lines": "395-408",
+      "fn": "handleFillTask",
+      "evidence": "      const newMaterialQuantity = (material.quantity || 0) - usedQuantity;",
+      "what": "The number is taken straight out of the task text and subtracted with no unit conversion.",
+      "why": "fetch-from-store.service.ts:214 writes the operator's own unit into a tray task, so \"Place 5 g\" subtracts 5 from a figure held in milligrams. Consuming a whole 5 g jar leaves 4995 showing, and the material never goes unavailable. Liquid fills escape because their text is already in microlitres.",
+      "fix": "Convert the parsed amount with convertToCanonical using the material's quantityType and quantityUnit before subtracting, or write the canonical unit into the tray task text.",
+      "in_diff": true,
+      "callers": 1,
+      "raised_already": false
+    },
+    {
+      "id": "approval-behind-debug-flag",
+      "rank": 3,
+      "sev": 3,
+      "kind": "scope",
+      "confidence": "traced",
+      "repo": "acme/inventory-web",
+      "title": "The only way to approve inventory is behind a debug flag",
+      "file": "src/component/Sidebar/Sidebar.tsx",
+      "line": 231,
+      "lines": "230-241",
+      "fn": "Sidebar",
+      "evidence": "    ...(showDebug",
+      "what": "The operator Material Inventory tab and page only appear when the backend SHOW_DEBUG flag is on.",
+      "why": "showDebugFlag.ts says a debug surface must never appear because a status call failed, and defaults to off. Its only other users are DebugBar and the experiment debug view. [Assumption] With the flag off, which is the safe default, an inventory batch can be added but never approved, so the lab material never becomes available.",
+      "fix": "Give the operator page its own flag, or gate it on the operator role alone the way the other operator pages are.",
+      "in_diff": true,
+      "callers": 2,
+      "raised_already": false
+    },
+    {
+      "id": "container-guard-hole",
+      "rank": 4,
+      "sev": 3,
+      "kind": "bug",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "A container with no material skips the new check",
+      "file": "src/service/material-container.service.ts",
+      "line": 654,
+      "lines": "644-659",
+      "fn": "assertCanMutateContainerMaterial",
+      "evidence": "    if ((container as any)?.materialType) {",
+      "what": "When a container carries no material uid the check falls back to a materialType the entity does not have.",
+      "why": "material-container.entity.ts has no materialType column, and copyProperties strips it off the DTO before this runs. So a container mutation with no material uid passes both this check and assertCanCreateContainers without either firing, and the bulk create endpoint accepts exactly that shape.",
+      "fix": "Reject a container mutation that carries no material uid instead of letting it through, and delete the materialType fallback that can never match.",
+      "in_diff": true,
+      "callers": 5,
+      "raised_already": false
+    },
+    {
+      "id": "operator-load-failure-silent",
+      "rank": 5,
+      "sev": 3,
+      "kind": "bug",
+      "confidence": "traced",
+      "repo": "acme/inventory-web",
+      "title": "A failed container load looks like empty inventory",
+      "file": "src/service/OperatorInventoryService.ts",
+      "line": 131,
+      "lines": "129-132",
+      "fn": "fetchContainersByBatch",
+      "evidence": "      return new Map();",
+      "what": "Any error fetching container details returns an empty map and only writes to the console.",
+      "why": "Every row then reports zero containers, which disables its Review button with no message. [Assumption] An operator sees a page of batches they cannot open and no way to tell a network failure from genuinely empty inventory. The same silence covers the fifty page cap a few lines above.",
+      "fix": "Show a toast or banner when the container fetch fails, using the ToastCustom pair the page already renders, instead of only console.warn.",
+      "in_diff": true,
+      "callers": 1,
+      "raised_already": false
+    },
+    {
+      "id": "ledger-throws-silently",
+      "rank": 6,
+      "sev": 3,
+      "kind": "bug",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "The ledger now errors where it used to show zeros",
+      "file": "src/service/material-log.service.ts",
+      "line": 215,
+      "lines": "205-222",
+      "fn": "summaryFromContainers",
+      "evidence": "        throw new FunctionalException(['quantityType is required to summarize material inventory']);",
+      "what": "One container missing a quantity type or unit makes the whole summary throw instead of returning zeros.",
+      "why": "This runs for any material with containers but no logs, which is normal right after adding inventory. The web app catches it in ResearcherMaterialController.getLedgerSummary, but that catch has its toast commented out, so a person opens the ledger and sees blank totals with nothing explaining why.",
+      "fix": "Skip a container that is missing its unit rather than throwing, or catch in summaryofMaterialLog and fall back to the zero response.",
+      "in_diff": true,
+      "callers": 1,
+      "raised_already": false
+    },
+    {
+      "id": "guard-untested-on-most-paths",
+      "rank": 7,
+      "sev": 3,
+      "kind": "test",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "The new lab admin check is untested on most paths",
+      "file": "src/service/material.service.ts",
+      "line": 1822,
+      "lines": "1822, 2135, 2184, 2285, 2407",
+      "fn": "moveToStorage and four others",
+      "evidence": "    await this.assertCanManageGlobalMaterialWrite(material);",
+      "what": "Move to storage, the two QR label methods and the two container clean-up methods have no test naming them.",
+      "why": "The same gap covers MaterialContainerService create, update and createBulk, which the material spec mocks away entirely. A permission check is the line a later refactor deletes by accident, and every test here would stay green if it did.",
+      "fix": "Add a blocked-researcher case per action in test/material-properties-material-flow.spec.ts, copying the shape of the existing toggleMaterialStatus test.",
+      "in_diff": true,
+      "callers": 6,
+      "raised_already": false
+    },
+    {
+      "id": "test-mocks-what-it-covers",
+      "rank": 8,
+      "sev": 3,
+      "kind": "test",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "A test mocks the method it is meant to cover",
+      "file": "test/material-properties-material-flow.spec.ts",
+      "line": 222,
+      "lines": "222-228",
+      "fn": "makeService",
+      "evidence": "  (service as any).enrichEntityForCreate = jest.fn(async (entity: any) => {",
+      "what": "The spec replaces enrichEntityForCreate with a hand-written copy of the method this change edits.",
+      "why": "The new test that researcher materials keep their unit metadata while stock stays empty is checking the stand-in, not material.service.ts. Nothing in the file ever runs the real method, so an edit to it would not turn a single test red.",
+      "fix": "Let at least one create test call the real enrichEntityForCreate, or add a direct test for it that does not go through makeService.",
+      "in_diff": true,
+      "callers": 0,
+      "raised_already": false
+    },
+    {
+      "id": "rbac-in-service-not-guard",
+      "rank": 9,
+      "sev": 3,
+      "kind": "convention",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "The lab admin rule lives in a service, not a guard",
+      "file": "src/service/material.service.ts",
+      "line": 1701,
+      "lines": "1694-1729",
+      "fn": "assertCanManageGlobalMaterial",
+      "evidence": "  private async assertCanManageGlobalMaterial(allowSystemGlobalMaterialWrite = false): Promise<void> {",
+      "what": "This repeats AdminGuard's role list and its user_profile fallback inside MaterialService.",
+      "why": "Every other role check here sits on the controller, like instrument.controller.ts with UseGuards(AdminGuard). The rule now has two homes that have to be kept in step by hand, and each new write path has to remember to call it with no compile error if it forgets.",
+      "fix": "Pull the role lookup out of admin.guard.ts into one shared helper both it and MaterialService call, so there is a single list of admin roles.",
+      "in_diff": true,
+      "callers": 3,
+      "raised_already": false
+    },
+    {
+      "id": "legacy-global-stays-available",
+      "rank": 10,
+      "sev": 3,
+      "kind": "migration",
+      "confidence": "suspected",
+      "repo": "acme/inventory-api",
+      "title": "Lab materials made before this keep showing available",
+      "file": "src/service/material.service.ts",
+      "line": 1668,
+      "lines": "1667-1679",
+      "fn": "applyGlobalQuantityStatus",
+      "evidence": "    if (!this.isGlobalMaterial(material) || !options.quantityChanged) return;",
+      "what": "Status is only recomputed when the same call changes quantity, otherwise this returns straight away.",
+      "why": "The old create set every lab material to AVAILABLE with no quantity. [Assumption] Those rows keep saying available with nothing in stock, because editing a name or label never touches quantity, and there is no migration to fix them. A researcher picking one for an experiment sees stock that is not there.",
+      "fix": "Recompute the status from quantity on every save of a lab material, or add a one-off script setting unavailable where quantity is null or zero.",
+      "in_diff": true,
+      "callers": 2,
+      "raised_already": false
+    },
+    {
+      "id": "material-flow-breadcrumb-stale",
+      "rank": 11,
+      "sev": 3,
+      "kind": "docs",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "The material flow breadcrumb still names the old six steps",
+      "file": "docs/breadcrumb_analysis/material-flow/FLOW.md",
+      "line": 22,
+      "lines": "18-27",
+      "fn": null,
+      "evidence": "Step 4 assigns the material a status before any inventory exists.",
+      "what": "The flow doc says a lab material is marked available at create, but this change makes it start unavailable until it has stock.",
+      "why": "The breadcrumb now describes the opposite of the code. [Assumption] The next person tracing a material that never becomes available follows the doc and looks in the seven steps that no longer exist.",
+      "fix": "Update the material-flow breadcrumb to say status follows quantity, and name the change that made it.",
+      "in_diff": false,
+      "callers": 0,
+      "raised_already": false
+    },
+    {
+      "id": "researcher-sidebar-drive-by",
+      "rank": 12,
+      "sev": 2,
+      "kind": "scope",
+      "confidence": "traced",
+      "repo": "acme/inventory-web",
+      "title": "A researcher page layout change rode along",
+      "file": "src/view/PageResearcherMaterial/PageResearcherMaterial.tsx",
+      "line": 188,
+      "lines": "188, 1674",
+      "fn": "PageResearcherMaterial",
+      "evidence": "    dispatch(setShowSidebar(true));",
+      "what": "The icon-only sidebar is dropped and the page widens from calc(100vw-88px) to full width.",
+      "why": "This page lists materials owned by researchers and has nothing to do with defining lab materials. It arrived as its own commit, 1fabf5b, folded into a feature branch, so the layout change will not get looked at as a layout change.",
+      "fix": "Move it to its own pull request, or say in this one's description that the researcher material page layout changed and why.",
+      "in_diff": true,
+      "callers": 0,
+      "raised_already": false
+    },
+    {
+      "id": "one-flag-two-jobs",
+      "rank": 13,
+      "sev": 2,
+      "kind": "improve",
+      "confidence": "traced",
+      "repo": "acme/inventory-api",
+      "title": "One flag decides who may write and whether to convert",
+      "file": "src/service/material.service.ts",
+      "line": 315,
+      "lines": "313-316",
+      "fn": "update",
+      "evidence": "      convertQuantity: options.allowSystemGlobalMaterialWrite !== true,",
+      "what": "allowSystemGlobalMaterialWrite skips the admin check and also declares the quantity already canonical.",
+      "why": "The name only says the first. Inside update the two meanings cancel out, so the conversion branch this change added can never run there. [Assumption] A later trusted caller that passes a quantity in millilitres will have it stored as microlitres with no error.",
+      "fix": "Split it into two options, one for the admin bypass and one for already-canonical quantities, and set them separately at each call site.",
+      "in_diff": true,
+      "callers": 3,
+      "raised_already": false
+    }
+  ],
+  "checked": {
+    "raised": 41,
+    "kept": 13,
+    "dropped": 28
+  }
+}

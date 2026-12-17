@@ -1,0 +1,83 @@
+# FolioGauge rebuild plan
+
+## Product direction
+
+FolioGauge helps someone preparing a portfolio for job applications decide what to improve before they share it. They submit a public URL, an AI reviews the rendered portfolio, and the report shows what the reviewer observed, why it matters, and what to change. The owner can rescan after editing the site and review what improved. A score can summarize the review once the rubric is calibrated against human evaluations.
+
+Build a new frontend, API, worker and database schema from a clean scaffold. The initial backend and database run on infrastructure we control, starting on a local machine. The old checkout documents the original idea and its lessons. The stack and initial audience below are proposals. Local model inference is the first option to test so the complete scan can run on our infrastructure as well.
+
+Start with early-career web developers applying for roles. Use one job-application review rubric for the beta. The existing product also addresses designers and freelancers, but case-study critique and client-facing credibility require distinct rubrics and examples. The first audience is a proposal to test with users during discovery.
+
+## What the current checkout does
+
+This audit covers `master` at `e048500`. The repository combines a React 19 and Vite single-page app with a separate Python FastAPI backend. Supabase is the intended backend for account and report data. Vercel configuration covers frontend routing. The README describes Next.js, Prisma, browser capture, an LLM and GitHub enrichment. Those describe ambitions or a different architecture than the one in the checkout.
+
+| Area | What is present in the checkout |
+| --- | --- |
+| User journey | The landing page leads to a URL scanner and a profile area with scan history, charts, usage, and account controls. The scan page handles submission, persona selection, report rendering, and ancillary tools. See [routes](src/App.jsx) and [scan page](src/Components/pages/ScanPage.jsx). |
+| Identity | The frontend supplies a fixed mock admin session in all environments. Login, signup, password update, sign-out and deletion are simulated or no-ops. The API still requires a signed Supabase JWT, so the mock token cannot complete authenticated API requests against this backend. See [frontend auth](src/supabaseClient.js), [API auth](backend/app/auth.py) and [profile](src/Components/pages/ProfilePage.jsx). |
+| Capture | The API fetches just the submitted page over HTTP and parses its original HTML. It counts headings, links, paragraphs, images and button-like elements and looks for metadata, font links and basic framework hints. Client-rendered content, layout, contrast, and browser performance are outside that capture. See [scanner](backend/app/scanner.py). |
+| Analysis | Recruiter, design lead and client change heuristic weights or copy. Questions and answers are predefined, the bio tool uses fixed prefixes or truncation, and benchmark percentiles are derived from heuristics without a comparison dataset. The checkout contains no model integration, repo analysis, originality detector or hiring probability model. See [analyzer](backend/app/analyzer.py). |
+| History and entitlements | The API is designed to write scan rows and daily usage in Supabase and returns the latest ten scans. The live response and stored report have different fields. The API omits category scores from its immediate response and omits persona and benchmarks from its saved result. History views fall back to recruiter, and the score chart mixes scans across URLs and personas. Quota checks and writes run separately, so concurrent requests can pass the same check. See [API](backend/app/main.py), [limits](backend/app/limits.py) and [history charts](src/Components/ui/charts/). |
+| Exports and billing | Text export is implemented in the browser. The Figma JSON and branding palette use fixed values. The mockup is an iframe and its PNG button closes the modal. PDF export and billing checkout are absent. Backend daily limits are 3, 5 and 50, and the pricing and FAQ screens make conflicting quota and feature claims. See [scan tools](src/Components/pages/ScanPage.jsx), [pricing](src/Components/ui/landing/pricing.jsx) and [FAQ](src/Components/ui/FAQ/FAQ.jsx). |
+| Reproducibility | The repository has no tracked database migrations, seed data, test suite or CI workflow. Database tables and the deletion RPC are inferred from calls. The README environment instructions and schema setup target a different stack. The standalone scan helper also omits the bearer token and duplicates the request path used by the scan page. See [README](README.md) and [scan helper](src/services/api.js). |
+
+The key product defect is unsupported inference. A heading count can receive full structure points without an H1, fonts and buttons stand in for visual design, and a framework hint drives the performance category. In a local analyzer run on fixed input, removing the viewport tag kept the total at 85 and every category at 100 while the mobile percentile changed from 95 to 15. A raw HTML score can penalize sites whose actual portfolio appears only after JavaScript runs.
+
+Operationally, a scan performs capture, scoring, persistence and quota updates inside one request. The repository shows no network isolation for the URL fetch or explicit response-size bound. That boundary needs protection before a new scanner accepts public submissions. The checks performed for this plan were a source audit, parsing all backend Python files, and running the pure analyzer and rewriter on synthetic input. Frontend and backend dependencies were absent locally. Hosted behavior, deployed versions, actual database schema and end-to-end behavior were outside verification.
+
+## First release
+
+The private beta covers sign-in, one public portfolio per initial user journey, one submitted page per scan, a private report, and a rescan compared against the preceding compatible report for the same portfolio. Capture desktop and mobile views of the submitted page. Project links on that page are evidence of discoverability. Claims about linked project content require a multi-page scan. Show a sample report before signup so users can judge the value.
+
+The report leads with up to three high-priority changes where the evidence supports them. Each finding records its category, priority, evidence references, a practical change, and how the owner can confirm the change. An evidence reference identifies the page, viewport and screenshot region or text excerpt where the user can see the issue. Show strengths, review coverage and areas the model could not assess.
+
+Start the rubric with these review questions. Use browser measurements for facts the browser can verify and ask the model to judge the experience in context.
+
+| Group | What the AI reviews |
+| --- | --- |
+| First impression and positioning | Whether a visitor can tell what role the owner is targeting, what they do, and how to contact them. |
+| Work and credibility | Whether the page makes the best work easy to find and communicates the owner's contribution and outcomes where that evidence is visible. |
+| Visual hierarchy and navigation | What draws attention first, how text and layout guide a visitor, and whether the path to work is clear. |
+| Mobile usability and accessibility | Whether reading and navigation work at the tested size, with separately labeled browser evidence for measurable issues such as overflow or missing accessible names. |
+
+For example, an AI finding could point to the mobile hero where an introductory animation fills the viewport and the first project sits below it. The recommendation would explain why someone reviewing the portfolio quickly may miss the work and suggest moving a selected project into view. The screenshot and page text give the portfolio owner a way to check that advice.
+
+Record the model, prompt version, rubric version and capture scope with each report. Use stable rubric IDs, normalized page and section identifiers, and evidence references to match findings across compatible rescans. A missing finding is insufficient evidence of a fix. Report a finding as resolved only when the new capture supports that conclusion. Show added, persistent or unverified findings where appropriate. Publish the scoring method and coverage rules if a calibrated FolioScore ships. The first release uses findings and coverage and excludes hiring probabilities and synthetic percentiles.
+
+Keep PDF, sharing, GitHub depth, persona variants, scheduled scans, Figma tools and payments outside the first release. Revisit paid scan packs or a subscription after users demonstrate repeat use. Benchmarks would require a defined, representative comparison cohort and a method the product can explain.
+
+## Proposed architecture
+
+Use one repository with independently runnable components. Start locally with container orchestration such as Docker Compose and a persistent PostgreSQL volume. For the beta, the same services can run on a machine we control. Supabase, Render and managed database, authentication and queue services are outside the initial architecture.
+
+| Component | Proposed design |
+| --- | --- |
+| Frontend | A new React and TypeScript app with public landing and example report pages, plus a private workspace organized around portfolios, scans and evidence. Give submission, status, report and comparison their own routes. Use a shared API contract for loading, failure, partial and completed states. Keep marketing assets off the private report route. |
+| Backend API | A separate TypeScript Node service. It owns application sessions, authorization, portfolio and report access, scan submission and status. Serve the API and web app under one origin for the beta. Use a maintained authentication library with database-backed sessions and invite-only beta access. |
+| PostgreSQL | A self-hosted instance with versioned SQL migrations, a local seed for development, persistent storage, and an initial database-backed job queue. The application owns its schema and jobs. |
+| Capture worker | A separate worker coordinates bounded Playwright browser capture. Capture viewport screenshots or relevant page sections and extract rendered headings, visible text and links with stable evidence IDs. Keep screenshots and inputs small enough to judge where model context and latency are limited. [Playwright screenshot guide](https://playwright.dev/docs/screenshots) |
+| AI inference | A separate model runtime behind an internal review interface. Evaluate local vision models for screenshot understanding, structured findings and acceptable hardware requirements. Ollama is a candidate runtime for the spike. Choose the runtime and model from measured quality, latency and memory on the intended machine. [Ollama vision](https://docs.ollama.com/capabilities/vision), [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) |
+
+### Scan lifecycle
+
+1. **Submit.** Authenticate the user, normalize the portfolio URL and retain the submitted URL for display. Create the scan job and reserve capacity in one database transaction. Scope an idempotency key to the account so an accidental retry returns the existing scan. Return a scan ID immediately.
+2. **Capture.** Claim jobs with a lease and enforce per-domain concurrency, per-scan deadlines and limits on requests, redirects and bytes. Restrict browser network access to public web destinations throughout capture, including redirects and resources. Isolate the browser from internal services and credentials. Apply application and network controls together. [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)
+3. **Review.** Give the multimodal model the desktop and mobile screenshots, rendered content and supporting measurements, then ask it to evaluate the portfolio against the rubric and prioritize its findings. The model produces the qualitative review. The browser and measurement tools supply evidence. Page content is untrusted input, and the model receives evidence without browser controls, secrets, database credentials or other tools. Navigation and collection are owned by the capture worker.
+4. **Validate.** Check the response schema, confirm the cited evidence exists, verify quoted text against the capture, and verify numerical claims against measurements. A valid reference alone does not establish a qualitative claim. Evaluate visual and editorial judgments against human reviews during the spike and beta. Surface an explicit incomplete review when capture or inference fails. Allow a bounded retry and reuse the same capture while evidence remains available.
+5. **Persist and present.** Store an immutable report and its provenance linked to the scan. Commit report creation, completion status and quota settlement together so retries cannot create duplicate reports or consume capacity twice. The UI polls initially and shows queued, capturing, reviewing, completed, partial or failed status with a useful reason for incomplete runs.
+
+The initial data model needs accounts, portfolios, scan jobs and reports. Add usage reservations when quotas are enforced and artifact metadata if evidence images are retained. Store only the evidence needed for the report, with explicit expiry for any retained screenshots. Verify ownership for every report read or delete, implement account deletion, and keep full URLs, page text and secrets out of operational logs. Apply schema changes through version-controlled migrations and test the product with synthetic site fixtures.
+
+Start with one machine, a Postgres-backed queue and a single worker. Give browser capture and model inference separate concurrency and memory budgets so one cannot exhaust the other. Track queue time, capture and inference latency, peak memory, incomplete reviews, recommendation accuracy and cost per completed scan. Scale worker replicas or move inference to a dedicated machine we control when sustained demand justifies it. Add a dedicated queue when PostgreSQL contention or throughput becomes a measured constraint. Before beta, rehearse backup and restore, confirm deploy and rollback, and keep the database and model endpoint private.
+
+## Delivery sequence and exit criteria
+
+| Phase | Deliverable | Exit criterion |
+| --- | --- | --- |
+| 0. Report and evaluation set | Draft the rubric and a sample report. Label a small set of consented portfolios and controlled static and JavaScript fixtures. Include before and after examples, strong sites with few issues, and cases where evidence is incomplete. | Human reviewers can identify which claims are supported and whether the top fixes are worth making. Keep held-out examples for evaluating changes. |
+| 1. Local AI scan prototype | From a local command, capture desktop and mobile evidence and return a structured review. Compare model candidates and text-only versus screenshot-plus-text inputs on the same examples. Record evidence accuracy, missed findings, repeated-run consistency, latency and memory. | A local model can produce page-specific recommendations human reviewers can verify on the held-out examples within the hardware budget. If the model falls short, adjust input size, model or hardware and measure again before committing to the stack. Verify browser restrictions before enabling broad URL submission. |
+| 2. End-to-end beta | Build the frontend, API, login, Postgres migrations, queue, review pipeline, private reports and rescan comparison. Run the full stack locally and deploy it to a machine we control when ready. | Two accounts can complete isolated scans. Duplicate submissions, worker restarts and partial results leave history consistent. A known fix is verified on rescan. Account deletion and backup restoration pass. |
+| 3. Calibrate and grow | Measure report completion, first useful action, repeat scans and verified fixes. Review unsupported or unstable findings and measure capacity on the beta host. | Use those results to choose the next investment among multi-page coverage, review quality, scan capacity and repeat usage. |
+
+Treat the old checkout as product reference material. Build the successor from a clean scaffold and validate it in separate staging. Before cutover, inventory any real accounts and reports with authorized access and decide their retention or migration with the owner. If old reports are kept, display them as legacy history with their original scores. Switch traffic after the beta acceptance checks pass and retain a deploy rollback path.

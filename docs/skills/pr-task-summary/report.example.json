@@ -1,0 +1,161 @@
+{
+  "title": "Team PR & Task Summary",
+  "generated_date": "August 5, 2026",
+  "period": "Jul 29 - Aug 5, 2026",
+  "merge_order": [
+    {
+      "task_id": "tenant-export-permissions",
+      "title": "Tenant Export Permissions",
+      "person": "Contributor Beta",
+      "repo": "core",
+      "pr": "Core #315",
+      "reason": "rebase after Report Download Naming merges"
+    },
+    {
+      "task_id": "report-download-naming",
+      "title": "Report Download Naming",
+      "person": "Contributor Beta",
+      "repo": "web",
+      "pr": "Web #106",
+      "reason": "backend contract must land first",
+      "ordered": true
+    },
+    {
+      "task_id": "refresh-dashboard-filters",
+      "title": "Refresh Dashboard Filters",
+      "person": "Contributor Alpha",
+      "repo": "web",
+      "pr": "Web #101",
+      "reason": "not locally verifiable",
+      "ordered": false
+    }
+  ],
+  "people": [
+    {
+      "name": "Contributor Alpha",
+      "open_tasks": [
+        {
+          "id": "refresh-dashboard-filters",
+          "source": "linear",
+          "linear_id": "WEB-101",
+          "linear_url": "https://linear.app/org/issue/WEB-101",
+          "title": "Refresh Dashboard Filters",
+          "summary": "Updates the dashboard filters so saved views keep the selected status and owner values across reloads.",
+          "status": "PR raised; awaiting review",
+          "status_type": "review",
+          "action": "Review needed from the dashboard owner",
+          "merge_state": "already_merged",
+          "target_branch": "dev",
+          "opened_date": "Aug 1, 2026",
+          "prs": [
+            {
+              "label": "Web #101",
+              "url": "https://example.com/org/web/pull/101"
+            }
+          ],
+          "slack_thread": "https://example.com/slack/thread/dashboard-filters"
+        },
+        {
+          "id": "queue-retry-visibility",
+          "source": "paste",
+          "title": "Queue Retry Visibility",
+          "summary": "Adds clearer retry-state handling so operators can see when a queued job is waiting on an upstream service.",
+          "status": "Waiting on worker API changes before this can merge",
+          "depends_on": ["tenant-export-permissions"],
+          "status_type": "waiting",
+          "action": "Waiting for the worker API contract to land",
+          "merge_state": "conflicts_with_base",
+          "target_branch": "main",
+          "opened_date": "Aug 2, 2026",
+          "prs": [
+            {
+              "label": "Backend #204",
+              "url": "https://example.com/org/backend/pull/204"
+            }
+          ]
+        }
+      ],
+      "closed_tasks": [
+        {
+          "id": "tighten-empty-state-copy",
+          "title": "Tighten Empty-State Copy",
+          "summary": "Replaces vague empty-state text with specific next steps for users who have no active tasks.",
+          "status": "Merged",
+          "status_type": "merged",
+          "opened_date": "Jul 30, 2026",
+          "prs": [
+            {
+              "label": "Web #99",
+              "url": "https://example.com/org/web/pull/99"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contributor Beta",
+      "open_tasks": [
+        {
+          "id": "tenant-export-permissions",
+          "source": "paste",
+          "title": "Tenant Export Permissions",
+          "summary": "Adds a permission check before exporting tenant data and keeps the response shape aligned with the existing export endpoint.",
+          "status": "Blocked by failing permission checks in this PR",
+          "status_type": "blocked",
+          "action": "Developer needs to fix the denied-export path",
+          "opened_date": "Aug 3, 2026",
+          "prs": [
+            {
+              "label": "Core #315",
+              "url": "https://example.com/org/core/pull/315"
+            },
+            {
+              "label": "Web #106",
+              "url": "https://example.com/org/web/pull/106"
+            }
+          ],
+          "slack_thread": "https://example.com/slack/thread/tenant-export",
+          "needs_rebase_after": [
+            {
+              "task": "Report Download Naming",
+              "files": ["web/src/exports/filename.ts"],
+              "confirmed": true
+            }
+          ]
+        },
+        {
+          "id": "report-download-naming",
+          "title": "Report Download Naming",
+          "summary": "Standardizes generated report filenames so downloaded files include the report type and date range.",
+          "status": "Implementation in progress",
+          "status_type": "in_progress",
+          "action": "Finish filename coverage for weekly reports",
+          "opened_date": "Aug 4, 2026",
+          "prs": [
+            {
+              "label": "Web #106",
+              "url": "https://example.com/org/web/pull/106"
+            }
+          ]
+        }
+      ],
+      "closed_tasks": [
+        {
+          "id": "remove-legacy-report-toggle",
+          "title": "Remove Legacy Report Toggle",
+          "summary": "Deletes the old report toggle after the replacement workflow became the default.",
+          "status": "Merged",
+          "status_type": "merged",
+          "opened_date": "Jul 31, 2026",
+          "prs": [
+            {
+              "label": "Core #309",
+              "url": "https://example.com/org/core/pull/309"
+            }
+          ],
+          "slack_thread": "https://example.com/slack/thread/legacy-toggle"
+        }
+      ]
+    }
+  ]
+}
