@@ -79,6 +79,16 @@
             },
             "note": "Unlabeled theme toggle."
           }
+        ],
+        "measuredClaims": [
+          {
+            "measurementId": "meas_desktop_unnamed_buttons",
+            "value": 1
+          },
+          {
+            "measurementId": "meas_mobile_unnamed_buttons",
+            "value": 1
+          }
         ]
       }
     ],

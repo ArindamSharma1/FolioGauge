@@ -1,5 +1,5 @@
 import { Capture } from "./capture.js";
-import { EvidenceRef, Report, RubricGroup } from "./report.js";
+import { EvidenceRef, type Finding, Report, RubricGroup } from "./report.js";
 import type { ViewportName } from "./capture.js";
 
 export const MAX_HIGH_PRIORITY = 3;
@@ -33,25 +33,41 @@ function refViewport(ref: EvidenceRef, capture: Capture): ViewportName | undefin
 const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
 const toNumber = (raw: string) => Number(raw.replace(/,/g, ""));
 
+/** Both viewports must be captured before a review can be called complete. */
+export const REQUIRED_VIEWPORTS: readonly ViewportName[] = ["desktop", "mobile"];
+
 /**
- * Every number stated in a finding's title or observation must come from the
- * capture: a cited measurement value, a cited quote, or the tested viewport
- * size. This stops a report from restating a measurement with a different value.
+ * Each measured claim must cite a measurement the finding lists as evidence and
+ * match its value and unit. Every number in the finding's title or observation
+ * must be a claimed value or appear in a cited quote, so a number cannot be
+ * borrowed from an unrelated fact such as the viewport size.
  */
-function checkNumbers(text: string, refs: EvidenceRef[], capture: Capture, path: string, issues: ValidationIssue[]): void {
+function checkClaims(f: Finding, capture: Capture, path: string, issues: ValidationIssue[]): void {
   const allowed = new Set<number>();
-  for (const v of capture.viewports) allowed.add(v.width).add(v.height);
-  for (const ref of refs) {
-    if (ref.kind === "measurement") {
-      const m = capture.measurements.find((x) => x.id === ref.measurementId);
-      if (typeof m?.value === "number") allowed.add(m.value);
-    } else if (ref.kind === "text") {
-      for (const n of ref.quote.match(NUMBER) ?? []) allowed.add(toNumber(n));
+  f.measuredClaims.forEach((claim, ci) => {
+    const cpath = `${path}.measuredClaims.${ci}`;
+    const m = capture.measurements.find((x) => x.id === claim.measurementId);
+    if (!m) {
+      issues.push({ path: cpath, message: `measurement '${claim.measurementId}' is not in the capture` });
+      return;
     }
+    if (!f.evidence.some((r) => r.kind === "measurement" && r.measurementId === m.id)) {
+      issues.push({ path: cpath, message: `measurement '${m.id}' is claimed but not cited as evidence` });
+    }
+    if (claim.value !== m.value) {
+      issues.push({ path: cpath, message: `claims ${String(claim.value)} but '${m.id}' measured ${String(m.value)}` });
+    }
+    if ((claim.unit ?? null) !== (m.unit ?? null)) {
+      issues.push({ path: cpath, message: `claims unit '${claim.unit ?? ""}' but '${m.id}' is in '${m.unit ?? ""}'` });
+    }
+    if (typeof claim.value === "number") allowed.add(claim.value);
+  });
+  for (const ref of f.evidence) {
+    if (ref.kind === "text") for (const n of ref.quote.match(NUMBER) ?? []) allowed.add(toNumber(n));
   }
-  for (const raw of text.match(NUMBER) ?? []) {
+  for (const raw of `${f.title} ${f.observation}`.match(NUMBER) ?? []) {
     if (!allowed.has(toNumber(raw))) {
-      issues.push({ path, message: `the number ${raw} is not backed by a cited measurement or quote` });
+      issues.push({ path: `${path}.observation`, message: `the number ${raw} is not backed by a measured claim or a cited quote` });
     }
   }
 }
@@ -140,7 +156,7 @@ export function validateReport(rawReport: unknown, rawCapture: unknown): Validat
         issues.push({ path: `${path}.evidence.${ei}`, message: `cites ${v} evidence but the finding is about [${f.viewports.join(", ")}]` });
       }
     });
-    checkNumbers(`${f.title} ${f.observation}`, f.evidence, c, `${path}.observation`, issues);
+    checkClaims(f, c, path, issues);
   });
   r.strengths.forEach((s, si) =>
     s.evidence.forEach((ref, ei) => checkRef(ref, c, `report.strengths.${si}.evidence.${ei}`, issues)),
@@ -170,7 +186,7 @@ export function validateReport(rawReport: unknown, rawCapture: unknown): Validat
     if (unassessed.length) {
       issues.push({ path: "report.coverage.assessed", message: `'complete' but these groups were not assessed: ${unassessed.join(", ")}` });
     }
-    const uncaptured = c.viewports.map((v) => v.name).filter((v) => !captured.has(v));
+    const uncaptured = REQUIRED_VIEWPORTS.filter((v) => !captured.has(v));
     if (uncaptured.length) {
       issues.push({ path: "report.status", message: `'complete' but no screenshots were captured for: ${uncaptured.join(", ")}` });
     }

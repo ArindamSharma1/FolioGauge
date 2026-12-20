@@ -106,7 +106,7 @@ describe("validateReport rejects unsupported reports", () => {
 
   it("rejects a number that disagrees with the cited measurement", () => {
     const s = fresh();
-    s.report.findings[2].observation = "At 390 px wide, the project grid is 120 px wider than the screen.";
+    s.report.findings[2].observation = "The page is 120 px wider than the screen.";
     expect(messages(validateReport(s.report, s.capture))).toContain("the number 120 is not backed");
   });
 
@@ -114,5 +114,38 @@ describe("validateReport rejects unsupported reports", () => {
     const s = fresh();
     s.report.findings[2].evidence.push({ kind: "text", textBlockId: "text_desktop_2", quote: "I build things" });
     expect(messages(validateReport(s.report, s.capture))).toContain("cites desktop evidence");
+  });
+
+  it("rejects the viewport width passed off as the overflow amount", () => {
+    const s = fresh();
+    s.report.findings[2].observation = "The page is 390 px wider than the screen.";
+    expect(messages(validateReport(s.report, s.capture))).toContain("the number 390 is not backed");
+  });
+
+  it("rejects a measured claim that disagrees with its measurement", () => {
+    const s = fresh();
+    s.report.findings[2].measuredClaims[0].value = 390;
+    s.report.findings[2].observation = "The page is 390 px wider than the screen.";
+    expect(messages(validateReport(s.report, s.capture))).toContain("claims 390 but 'meas_mobile_overflow' measured 598");
+  });
+
+  it("rejects a claim on a measurement the finding does not cite", () => {
+    const s = fresh();
+    s.report.findings[2].measuredClaims.push({ measurementId: "meas_desktop_overflow", value: 0, unit: "px" });
+    expect(messages(validateReport(s.report, s.capture))).toContain("claimed but not cited");
+  });
+
+  it("rejects a complete review when the capture itself only requested desktop", () => {
+    const s = load("03-strong.json");
+    s.capture.viewports = s.capture.viewports.filter((v: { name: string }) => v.name === "desktop");
+    s.capture.screenshots = s.capture.screenshots.filter((x: { viewport: string }) => x.viewport === "desktop");
+    s.capture.measurements = s.capture.measurements.filter((m: { viewport: string }) => m.viewport === "desktop");
+    s.capture.textBlocks = s.capture.textBlocks.filter((b: { viewport: string }) => b.viewport === "desktop");
+    s.report.provenance.captureScope.viewports = ["desktop"];
+    s.report.findings[0].viewports = ["desktop"];
+    s.report.findings[0].evidence = s.report.findings[0].evidence.filter((e: { measurementId?: string }) => e.measurementId !== "meas_mobile_unnamed_buttons");
+    s.report.findings[0].measuredClaims = [s.report.findings[0].measuredClaims[0]];
+    s.report.strengths = s.report.strengths.slice(0, 2);
+    expect(messages(validateReport(s.report, s.capture))).toEqual("'complete' but no screenshots were captured for: mobile");
   });
 });

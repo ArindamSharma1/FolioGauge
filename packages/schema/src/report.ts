@@ -24,6 +24,18 @@ export const EvidenceRef = z.discriminatedUnion("kind", [
 ]);
 export type EvidenceRef = z.infer<typeof EvidenceRef>;
 
+/**
+ * A number the finding states, tied to the measurement it comes from. Every
+ * number in a finding's title or observation must be one of these values (or
+ * appear in a cited quote), and each claim must equal its measurement.
+ */
+export const MeasuredClaim = z.object({
+  measurementId: z.string(),
+  value: z.union([z.number(), z.boolean(), z.string()]),
+  unit: z.string().optional(),
+});
+export type MeasuredClaim = z.infer<typeof MeasuredClaim>;
+
 export const Finding = z.object({
   id: z.string().min(1),
   rubricId: RubricId,
@@ -37,6 +49,7 @@ export const Finding = z.object({
   /** How the owner can confirm the change worked, ideally visible on rescan. */
   howToConfirm: z.string().min(1),
   evidence: z.array(EvidenceRef).min(1),
+  measuredClaims: z.array(MeasuredClaim).default([]),
 });
 export type Finding = z.infer<typeof Finding>;
 

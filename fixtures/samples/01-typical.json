@@ -94,6 +94,13 @@
             "textBlockId": "text_desktop_1",
             "quote": "Home About Blog Photos Contact"
           }
+        ],
+        "measuredClaims": [
+          {
+            "measurementId": "meas_desktop_first_project_top",
+            "value": 1211,
+            "unit": "px"
+          }
         ]
       },
       {
@@ -104,7 +111,7 @@
           "mobile"
         ],
         "title": "The project grid runs off the side of the phone screen",
-        "observation": "At 390 px wide, the page is 598 px wider than the screen because the project grid keeps three fixed columns. Only one card is visible.",
+        "observation": "On a phone-sized screen, the page is 598 px wider than the screen because the project grid keeps three fixed columns. Only one card is visible.",
         "whyItMatters": "Sideways scrolling makes the page feel broken on a phone, and your other projects are easy to miss.",
         "recommendation": "Let the grid wrap to a single column on narrow screens.",
         "howToConfirm": "On rescan, the mobile horizontal overflow measurement is 0 px.",
@@ -123,6 +130,13 @@
               "height": 180
             },
             "note": "Second project card is cut off at the right edge."
+          }
+        ],
+        "measuredClaims": [
+          {
+            "measurementId": "meas_mobile_overflow",
+            "value": 598,
+            "unit": "px"
           }
         ]
       }
