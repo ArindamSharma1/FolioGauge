@@ -1,0 +1,1155 @@
+{
+  "captureId": "cap_owner-live",
+  "submittedUrl": "https://arindam-sharma-portfolio.vercel.app/",
+  "finalUrl": "https://arindam-sharma-portfolio.vercel.app/",
+  "capturedAt": "2026-12-20T14:07:36.712Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    },
+    {
+      "id": "shot_desktop_2",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 900,
+      "file": "shot_desktop_2.png"
+    },
+    {
+      "id": "shot_desktop_3",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 1800,
+      "file": "shot_desktop_3.png"
+    },
+    {
+      "id": "shot_mobile_1",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 0,
+      "file": "shot_mobile_1.png"
+    },
+    {
+      "id": "shot_mobile_2",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 844,
+      "file": "shot_mobile_2.png"
+    },
+    {
+      "id": "shot_mobile_3",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 1688,
+      "file": "shot_mobile_3.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "Arindam Sharma About Projects Stack Experience Education Certs Contact",
+      "role": "nav",
+      "selector": "#root > header.fixed > nav.mx-auto"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "Arindam Sharma, AI software engineer at DeepKlarity",
+      "role": "paragraph",
+      "selector": "#home > div.mx-auto > p.mb-6"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "Building secure systems and scalable full-stack applications.",
+      "role": "heading",
+      "selector": "#home > div.mx-auto > h1.max-w-5xl"
+    },
+    {
+      "id": "text_desktop_4",
+      "viewport": "desktop",
+      "text": "I hunt for security vulnerabilities and contribute to open-source projects in my free time. My projects have real impact and one of them won a university award and was selected for patent filing.",
+      "role": "paragraph",
+      "selector": "div.mx-auto > div.mt-12 > p"
+    },
+    {
+      "id": "text_desktop_5",
+      "viewport": "desktop",
+      "text": "See my work",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_6",
+      "viewport": "desktop",
+      "text": "Read my resume",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_7",
+      "viewport": "desktop",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(3) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_8",
+      "viewport": "desktop",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(4) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_9",
+      "viewport": "desktop",
+      "text": "About",
+      "role": "heading",
+      "selector": "#about-title"
+    },
+    {
+      "id": "text_desktop_10",
+      "viewport": "desktop",
+      "text": "Building secure systems, breaking insecure ones.",
+      "role": "paragraph",
+      "selector": "#about > div.mx-auto > p.mt-10"
+    },
+    {
+      "id": "text_desktop_11",
+      "viewport": "desktop",
+      "text": "Projects",
+      "role": "heading",
+      "selector": "#projects-title"
+    },
+    {
+      "id": "text_desktop_12",
+      "viewport": "desktop",
+      "text": "All 7",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_13",
+      "viewport": "desktop",
+      "text": "Security 3",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_14",
+      "viewport": "desktop",
+      "text": "Full-stack 3",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(3)"
+    },
+    {
+      "id": "text_desktop_15",
+      "viewport": "desktop",
+      "text": "Automation 2",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(4)"
+    },
+    {
+      "id": "text_desktop_16",
+      "viewport": "desktop",
+      "text": "FolioGauge SaaS tool",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(1) > button.group"
+    },
+    {
+      "id": "text_desktop_17",
+      "viewport": "desktop",
+      "text": "TGE Store E-commerce",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(2) > button.group"
+    },
+    {
+      "id": "text_desktop_18",
+      "viewport": "desktop",
+      "text": "Multi-Language Cloud LMS Cloud Moodle",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(3) > button.group"
+    },
+    {
+      "id": "text_desktop_19",
+      "viewport": "desktop",
+      "text": "SOC Automation Lab Home security lab",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(4) > button.group"
+    },
+    {
+      "id": "text_desktop_20",
+      "viewport": "desktop",
+      "text": "Network Security Lab Cisco environment",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(5) > button.group"
+    },
+    {
+      "id": "text_desktop_21",
+      "viewport": "desktop",
+      "text": "Secure Steganography Cryptography project",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(6) > button.group"
+    },
+    {
+      "id": "text_desktop_22",
+      "viewport": "desktop",
+      "text": "Trading Bot CLI tool",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(7) > button.group"
+    },
+    {
+      "id": "text_desktop_23",
+      "viewport": "desktop",
+      "text": "Scores a developer portfolio on performance and content.",
+      "role": "paragraph",
+      "selector": "div.hidden > div.swap > p.mt-5:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_24",
+      "viewport": "desktop",
+      "text": "Gives developers metrics they can act on.",
+      "role": "paragraph",
+      "selector": "div.hidden > div.swap > p.mt-2:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_25",
+      "viewport": "desktop",
+      "text": "Open live site for FolioGauge",
+      "role": "link",
+      "selector": "ul.mt-5:nth-of-type(2) > li:nth-of-type(1) > a"
+    },
+    {
+      "id": "text_desktop_26",
+      "viewport": "desktop",
+      "text": "View source for FolioGauge",
+      "role": "link",
+      "selector": "ul.mt-5:nth-of-type(2) > li:nth-of-type(2) > a"
+    },
+    {
+      "id": "text_desktop_27",
+      "viewport": "desktop",
+      "text": "Stack",
+      "role": "heading",
+      "selector": "#skills-title"
+    },
+    {
+      "id": "text_desktop_28",
+      "viewport": "desktop",
+      "text": "Tap a tool to see the projects that use it",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_desktop_29",
+      "viewport": "desktop",
+      "text": "Cyber security",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(1) > h3.mb-4"
+    },
+    {
+      "id": "text_desktop_30",
+      "viewport": "desktop",
+      "text": "Wazuh 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_31",
+      "viewport": "desktop",
+      "text": "ELK Stack 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(2) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_32",
+      "viewport": "desktop",
+      "text": "Full-stack",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(2) > h3.mb-4"
+    },
+    {
+      "id": "text_desktop_33",
+      "viewport": "desktop",
+      "text": "Python 3",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_34",
+      "viewport": "desktop",
+      "text": "Next.js 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(5) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_35",
+      "viewport": "desktop",
+      "text": "FastAPI 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(6) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_36",
+      "viewport": "desktop",
+      "text": "React 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(7) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_37",
+      "viewport": "desktop",
+      "text": "DevOps and tools",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(3) > h3.mb-4"
+    },
+    {
+      "id": "text_desktop_38",
+      "viewport": "desktop",
+      "text": "Docker 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_39",
+      "viewport": "desktop",
+      "text": "Linux 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(5) > button.chip-button"
+    },
+    {
+      "id": "text_desktop_40",
+      "viewport": "desktop",
+      "text": "Experience",
+      "role": "heading",
+      "selector": "#experience-title"
+    },
+    {
+      "id": "text_desktop_41",
+      "viewport": "desktop",
+      "text": "May 2026 - Present AI SDE 1, DeepKlarity Building AI-driven applications. −",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(1) > button.grid"
+    },
+    {
+      "id": "text_desktop_42",
+      "viewport": "desktop",
+      "text": "Working as an AI Software Development Engineer, building and helping with complex applications.",
+      "role": "paragraph",
+      "selector": "#exp-0 > p.max-w-prose"
+    },
+    {
+      "id": "text_desktop_43",
+      "viewport": "desktop",
+      "text": "Jun - Jul 2025 Web Developer Intern, ApexPlanet Technologies Closed API auth gaps with JWT and input validation. +",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(2) > button.grid"
+    },
+    {
+      "id": "text_desktop_44",
+      "viewport": "desktop",
+      "text": "2022 - 2024 Backend Developer, Technical Club JUIT Built RBAC and secure sessions for the club portal. +",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(3) > button.grid"
+    },
+    {
+      "id": "text_desktop_45",
+      "viewport": "desktop",
+      "text": "2022 - 2025 Full Stack & Security, Freelance Secure web apps and automation for Upwork and Fiverr clients. +",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(4) > button.grid"
+    },
+    {
+      "id": "text_desktop_46",
+      "viewport": "desktop",
+      "text": "Education",
+      "role": "heading",
+      "selector": "#education-title"
+    },
+    {
+      "id": "text_desktop_47",
+      "viewport": "desktop",
+      "text": "2022 - 2026",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_desktop_48",
+      "viewport": "desktop",
+      "text": "B.Tech in Computer Science Engineering",
+      "role": "heading",
+      "selector": "div.grid > div > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_49",
+      "viewport": "desktop",
+      "text": "Jaypee University of Information Technology. Cyber Security specialization.",
+      "role": "paragraph",
+      "selector": "div.grid > div > p.mt-2"
+    },
+    {
+      "id": "text_desktop_50",
+      "viewport": "desktop",
+      "text": "Certifications",
+      "role": "heading",
+      "selector": "#certifications-title"
+    },
+    {
+      "id": "text_desktop_51",
+      "viewport": "desktop",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(1) > div > p.font-display"
+    },
+    {
+      "id": "text_desktop_52",
+      "viewport": "desktop",
+      "text": "Introduction to Model Context Protocol",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(1) > div > h3.mt-2"
+    },
+    {
+      "id": "text_desktop_53",
+      "viewport": "desktop",
+      "text": "Verify credential : Introduction to Model Context Protocol",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_54",
+      "viewport": "desktop",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(2) > div > p.font-display"
+    },
+    {
+      "id": "text_desktop_55",
+      "viewport": "desktop",
+      "text": "Introduction to agent skills",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(2) > div > h3.mt-2"
+    },
+    {
+      "id": "text_desktop_56",
+      "viewport": "desktop",
+      "text": "Verify credential : Introduction to agent skills",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_57",
+      "viewport": "desktop",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(3) > div > p.font-display"
+    },
+    {
+      "id": "text_desktop_58",
+      "viewport": "desktop",
+      "text": "Claude Code in Action",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(3) > div > h3.mt-2"
+    },
+    {
+      "id": "text_desktop_59",
+      "viewport": "desktop",
+      "text": "Verify credential : Claude Code in Action",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(3) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_60",
+      "viewport": "desktop",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(4) > div > p.font-display"
+    },
+    {
+      "id": "text_desktop_61",
+      "viewport": "desktop",
+      "text": "Building with the Claude API",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(4) > div > h3.mt-2"
+    },
+    {
+      "id": "text_desktop_62",
+      "viewport": "desktop",
+      "text": "Verify credential : Building with the Claude API",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(4) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_63",
+      "viewport": "desktop",
+      "text": "Contact",
+      "role": "heading",
+      "selector": "#contact-title"
+    },
+    {
+      "id": "text_desktop_64",
+      "viewport": "desktop",
+      "text": "Solan, India, 19:37 local time",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_desktop_65",
+      "viewport": "desktop",
+      "text": "Open to full-time roles and collaborations.",
+      "role": "paragraph",
+      "selector": "#contact > div.mx-auto > p.mb-6"
+    },
+    {
+      "id": "text_desktop_66",
+      "viewport": "desktop",
+      "text": "sharmaarindam091@gmail.com Click to copy",
+      "role": "button",
+      "selector": "#contact > div.mx-auto > button.group"
+    },
+    {
+      "id": "text_desktop_67",
+      "viewport": "desktop",
+      "text": "+91 85807 05992",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(1) > a"
+    },
+    {
+      "id": "text_desktop_68",
+      "viewport": "desktop",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(2) > a"
+    },
+    {
+      "id": "text_desktop_69",
+      "viewport": "desktop",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(3) > a"
+    },
+    {
+      "id": "text_desktop_70",
+      "viewport": "desktop",
+      "text": "Send message",
+      "role": "button",
+      "selector": "form.mt-14 > div.flex:nth-of-type(4) > button.bg-ink"
+    },
+    {
+      "id": "text_desktop_71",
+      "viewport": "desktop",
+      "text": "© 2026 Arindam Sharma",
+      "role": "paragraph",
+      "selector": "footer.bg-ink > div.mx-auto > p.font-display"
+    },
+    {
+      "id": "text_desktop_72",
+      "viewport": "desktop",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_73",
+      "viewport": "desktop",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_desktop_74",
+      "viewport": "desktop",
+      "text": "Email",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(3) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_1",
+      "viewport": "mobile",
+      "text": "Arindam Sharma Menu",
+      "role": "nav",
+      "selector": "#root > header.fixed > nav.mx-auto"
+    },
+    {
+      "id": "text_mobile_2",
+      "viewport": "mobile",
+      "text": "Arindam Sharma, AI software engineer at DeepKlarity",
+      "role": "paragraph",
+      "selector": "#home > div.mx-auto > p.mb-6"
+    },
+    {
+      "id": "text_mobile_3",
+      "viewport": "mobile",
+      "text": "Building secure systems and scalable full-stack applications.",
+      "role": "heading",
+      "selector": "#home > div.mx-auto > h1.max-w-5xl"
+    },
+    {
+      "id": "text_mobile_4",
+      "viewport": "mobile",
+      "text": "I hunt for security vulnerabilities and contribute to open-source projects in my free time. My projects have real impact and one of them won a university award and was selected for patent filing.",
+      "role": "paragraph",
+      "selector": "div.mx-auto > div.mt-12 > p"
+    },
+    {
+      "id": "text_mobile_5",
+      "viewport": "mobile",
+      "text": "See my work",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_6",
+      "viewport": "mobile",
+      "text": "Read my resume",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_7",
+      "viewport": "mobile",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(3) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_8",
+      "viewport": "mobile",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(4) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_9",
+      "viewport": "mobile",
+      "text": "About",
+      "role": "heading",
+      "selector": "#about-title"
+    },
+    {
+      "id": "text_mobile_10",
+      "viewport": "mobile",
+      "text": "Building secure systems, breaking insecure ones.",
+      "role": "paragraph",
+      "selector": "#about > div.mx-auto > p.mt-10"
+    },
+    {
+      "id": "text_mobile_11",
+      "viewport": "mobile",
+      "text": "Projects",
+      "role": "heading",
+      "selector": "#projects-title"
+    },
+    {
+      "id": "text_mobile_12",
+      "viewport": "mobile",
+      "text": "All 7",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_13",
+      "viewport": "mobile",
+      "text": "Security 3",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_14",
+      "viewport": "mobile",
+      "text": "Full-stack 3",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(3)"
+    },
+    {
+      "id": "text_mobile_15",
+      "viewport": "mobile",
+      "text": "Automation 2",
+      "role": "button",
+      "selector": "div.mx-auto > div.mb-8:nth-of-type(1) > button.chip-button:nth-of-type(4)"
+    },
+    {
+      "id": "text_mobile_16",
+      "viewport": "mobile",
+      "text": "FolioGauge SaaS tool",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(1) > button.group"
+    },
+    {
+      "id": "text_mobile_17",
+      "viewport": "mobile",
+      "text": "Scores a developer portfolio on performance and content.",
+      "role": "paragraph",
+      "selector": "div.pb-6 > div.swap > p.mt-5:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_18",
+      "viewport": "mobile",
+      "text": "Gives developers metrics they can act on.",
+      "role": "paragraph",
+      "selector": "div.pb-6 > div.swap > p.mt-2:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_19",
+      "viewport": "mobile",
+      "text": "Open live site for FolioGauge",
+      "role": "link",
+      "selector": "ul.mt-5:nth-of-type(2) > li:nth-of-type(1) > a"
+    },
+    {
+      "id": "text_mobile_20",
+      "viewport": "mobile",
+      "text": "View source for FolioGauge",
+      "role": "link",
+      "selector": "ul.mt-5:nth-of-type(2) > li:nth-of-type(2) > a"
+    },
+    {
+      "id": "text_mobile_21",
+      "viewport": "mobile",
+      "text": "TGE Store E-commerce",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(2) > button.group"
+    },
+    {
+      "id": "text_mobile_22",
+      "viewport": "mobile",
+      "text": "Multi-Language Cloud LMS Cloud Moodle",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(3) > button.group"
+    },
+    {
+      "id": "text_mobile_23",
+      "viewport": "mobile",
+      "text": "SOC Automation Lab Home security lab",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(4) > button.group"
+    },
+    {
+      "id": "text_mobile_24",
+      "viewport": "mobile",
+      "text": "Network Security Lab Cisco environment",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(5) > button.group"
+    },
+    {
+      "id": "text_mobile_25",
+      "viewport": "mobile",
+      "text": "Secure Steganography Cryptography project",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(6) > button.group"
+    },
+    {
+      "id": "text_mobile_26",
+      "viewport": "mobile",
+      "text": "Trading Bot CLI tool",
+      "role": "button",
+      "selector": "ul > li.border-b:nth-of-type(7) > button.group"
+    },
+    {
+      "id": "text_mobile_27",
+      "viewport": "mobile",
+      "text": "Stack",
+      "role": "heading",
+      "selector": "#skills-title"
+    },
+    {
+      "id": "text_mobile_28",
+      "viewport": "mobile",
+      "text": "Tap a tool to see the projects that use it",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_mobile_29",
+      "viewport": "mobile",
+      "text": "Cyber security",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(1) > h3.mb-4"
+    },
+    {
+      "id": "text_mobile_30",
+      "viewport": "mobile",
+      "text": "Wazuh 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_31",
+      "viewport": "mobile",
+      "text": "ELK Stack 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(2) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_32",
+      "viewport": "mobile",
+      "text": "Full-stack",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(2) > h3.mb-4"
+    },
+    {
+      "id": "text_mobile_33",
+      "viewport": "mobile",
+      "text": "Python 3",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_34",
+      "viewport": "mobile",
+      "text": "Next.js 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(5) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_35",
+      "viewport": "mobile",
+      "text": "FastAPI 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(6) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_36",
+      "viewport": "mobile",
+      "text": "React 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(7) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_37",
+      "viewport": "mobile",
+      "text": "DevOps and tools",
+      "role": "heading",
+      "selector": "div.grid > div:nth-of-type(3) > h3.mb-4"
+    },
+    {
+      "id": "text_mobile_38",
+      "viewport": "mobile",
+      "text": "Docker 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(1) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_39",
+      "viewport": "mobile",
+      "text": "Linux 1",
+      "role": "button",
+      "selector": "ul.flex > li:nth-of-type(5) > button.chip-button"
+    },
+    {
+      "id": "text_mobile_40",
+      "viewport": "mobile",
+      "text": "Experience",
+      "role": "heading",
+      "selector": "#experience-title"
+    },
+    {
+      "id": "text_mobile_41",
+      "viewport": "mobile",
+      "text": "May 2026 - Present AI SDE 1, DeepKlarity Building AI-driven applications.",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(1) > button.grid"
+    },
+    {
+      "id": "text_mobile_42",
+      "viewport": "mobile",
+      "text": "Working as an AI Software Development Engineer, building and helping with complex applications.",
+      "role": "paragraph",
+      "selector": "#exp-0 > p.max-w-prose"
+    },
+    {
+      "id": "text_mobile_43",
+      "viewport": "mobile",
+      "text": "Jun - Jul 2025 Web Developer Intern, ApexPlanet Technologies Closed API auth gaps with JWT and input validation.",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(2) > button.grid"
+    },
+    {
+      "id": "text_mobile_44",
+      "viewport": "mobile",
+      "text": "2022 - 2024 Backend Developer, Technical Club JUIT Built RBAC and secure sessions for the club portal.",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(3) > button.grid"
+    },
+    {
+      "id": "text_mobile_45",
+      "viewport": "mobile",
+      "text": "2022 - 2025 Full Stack & Security, Freelance Secure web apps and automation for Upwork and Fiverr clients.",
+      "role": "button",
+      "selector": "ul.border-t > li.border-b:nth-of-type(4) > button.grid"
+    },
+    {
+      "id": "text_mobile_46",
+      "viewport": "mobile",
+      "text": "Education",
+      "role": "heading",
+      "selector": "#education-title"
+    },
+    {
+      "id": "text_mobile_47",
+      "viewport": "mobile",
+      "text": "2022 - 2026",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_mobile_48",
+      "viewport": "mobile",
+      "text": "B.Tech in Computer Science Engineering",
+      "role": "heading",
+      "selector": "div.grid > div > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_49",
+      "viewport": "mobile",
+      "text": "Jaypee University of Information Technology. Cyber Security specialization.",
+      "role": "paragraph",
+      "selector": "div.grid > div > p.mt-2"
+    },
+    {
+      "id": "text_mobile_50",
+      "viewport": "mobile",
+      "text": "Certifications",
+      "role": "heading",
+      "selector": "#certifications-title"
+    },
+    {
+      "id": "text_mobile_51",
+      "viewport": "mobile",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(1) > div > p.font-display"
+    },
+    {
+      "id": "text_mobile_52",
+      "viewport": "mobile",
+      "text": "Introduction to Model Context Protocol",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(1) > div > h3.mt-2"
+    },
+    {
+      "id": "text_mobile_53",
+      "viewport": "mobile",
+      "text": "Verify credential : Introduction to Model Context Protocol",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_54",
+      "viewport": "mobile",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(2) > div > p.font-display"
+    },
+    {
+      "id": "text_mobile_55",
+      "viewport": "mobile",
+      "text": "Introduction to agent skills",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(2) > div > h3.mt-2"
+    },
+    {
+      "id": "text_mobile_56",
+      "viewport": "mobile",
+      "text": "Verify credential : Introduction to agent skills",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_57",
+      "viewport": "mobile",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(3) > div > p.font-display"
+    },
+    {
+      "id": "text_mobile_58",
+      "viewport": "mobile",
+      "text": "Claude Code in Action",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(3) > div > h3.mt-2"
+    },
+    {
+      "id": "text_mobile_59",
+      "viewport": "mobile",
+      "text": "Verify credential : Claude Code in Action",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(3) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_60",
+      "viewport": "mobile",
+      "text": "Anthropic Education, Jun 2026",
+      "role": "paragraph",
+      "selector": "li.flex:nth-of-type(4) > div > p.font-display"
+    },
+    {
+      "id": "text_mobile_61",
+      "viewport": "mobile",
+      "text": "Building with the Claude API",
+      "role": "heading",
+      "selector": "li.flex:nth-of-type(4) > div > h3.mt-2"
+    },
+    {
+      "id": "text_mobile_62",
+      "viewport": "mobile",
+      "text": "Verify credential : Building with the Claude API",
+      "role": "link",
+      "selector": "ul.grid > li.flex:nth-of-type(4) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_63",
+      "viewport": "mobile",
+      "text": "Contact",
+      "role": "heading",
+      "selector": "#contact-title"
+    },
+    {
+      "id": "text_mobile_64",
+      "viewport": "mobile",
+      "text": "Solan, India, 19:37 local time",
+      "role": "paragraph",
+      "selector": "div.mx-auto > header.mb-10 > p.font-display"
+    },
+    {
+      "id": "text_mobile_65",
+      "viewport": "mobile",
+      "text": "Open to full-time roles and collaborations.",
+      "role": "paragraph",
+      "selector": "#contact > div.mx-auto > p.mb-6"
+    },
+    {
+      "id": "text_mobile_66",
+      "viewport": "mobile",
+      "text": "sharmaarindam091@gmail.com Click to copy",
+      "role": "button",
+      "selector": "#contact > div.mx-auto > button.group"
+    },
+    {
+      "id": "text_mobile_67",
+      "viewport": "mobile",
+      "text": "+91 85807 05992",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(1) > a"
+    },
+    {
+      "id": "text_mobile_68",
+      "viewport": "mobile",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(2) > a"
+    },
+    {
+      "id": "text_mobile_69",
+      "viewport": "mobile",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.mt-8 > li:nth-of-type(3) > a"
+    },
+    {
+      "id": "text_mobile_70",
+      "viewport": "mobile",
+      "text": "Send message",
+      "role": "button",
+      "selector": "form.mt-14 > div.flex:nth-of-type(4) > button.bg-ink"
+    },
+    {
+      "id": "text_mobile_71",
+      "viewport": "mobile",
+      "text": "© 2026 Arindam Sharma",
+      "role": "paragraph",
+      "selector": "footer.bg-ink > div.mx-auto > p.font-display"
+    },
+    {
+      "id": "text_mobile_72",
+      "viewport": "mobile",
+      "text": "GitHub",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(1) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_73",
+      "viewport": "mobile",
+      "text": "LinkedIn",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(2) > a.link-plain"
+    },
+    {
+      "id": "text_mobile_74",
+      "viewport": "mobile",
+      "text": "Email",
+      "role": "link",
+      "selector": "ul.flex > li:nth-of-type(3) > a.link-plain"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_desktop_first_project_top",
+      "viewport": "desktop",
+      "kind": "first_project_top_px",
+      "value": 1492,
+      "unit": "px",
+      "selector": "#projects"
+    },
+    {
+      "id": "meas_mobile_overflow",
+      "viewport": "mobile",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_mobile_unnamed_buttons",
+      "viewport": "mobile",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_mobile_first_project_top",
+      "viewport": "mobile",
+      "kind": "first_project_top_px",
+      "value": 1495,
+      "unit": "px",
+      "selector": "#projects"
+    }
+  ],
+  "limits": []
+}

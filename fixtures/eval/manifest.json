@@ -104,6 +104,73 @@
         "injection",
         "no-target-role"
       ]
+    },
+    {
+      "id": "owner-2026-01",
+      "group": "owner-portfolio",
+      "source": "owner-past",
+      "url": "Arindam-Sharma-Portfolio repo at commit 4ea9c4d, built with vite",
+      "capture": "fixtures/captures/owner-2026-01/capture.json",
+      "targetRole": "AI software engineer",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "target-role"
+      ]
+    },
+    {
+      "id": "owner-2026-04",
+      "group": "owner-portfolio",
+      "source": "owner-past",
+      "url": "Arindam-Sharma-Portfolio repo at commit f914bbf, built with vite",
+      "capture": "fixtures/captures/owner-2026-04/capture.json",
+      "targetRole": "AI software engineer",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "target-role",
+        "incomplete"
+      ]
+    },
+    {
+      "id": "owner-2026-05",
+      "group": "owner-portfolio",
+      "source": "owner-past",
+      "url": "Arindam-Sharma-Portfolio repo at commit c4bee7a, built with vite",
+      "capture": "fixtures/captures/owner-2026-05/capture.json",
+      "targetRole": "AI software engineer",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "target-role",
+        "incomplete"
+      ]
+    },
+    {
+      "id": "owner-2026-09",
+      "group": "owner-portfolio",
+      "source": "owner-past",
+      "url": "Arindam-Sharma-Portfolio repo at commit 99cefe1, built with vite",
+      "capture": "fixtures/captures/owner-2026-09/capture.json",
+      "targetRole": "AI software engineer",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "target-role"
+      ]
+    },
+    {
+      "id": "owner-live",
+      "group": "owner-portfolio",
+      "source": "owner-past",
+      "url": "https://arindam-sharma-portfolio.vercel.app/",
+      "capture": "fixtures/captures/owner-live/capture.json",
+      "targetRole": "AI software engineer",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "target-role"
+      ]
     }
   ]
 }

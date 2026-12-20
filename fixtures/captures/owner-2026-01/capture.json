@@ -1,0 +1,525 @@
+{
+  "captureId": "cap_owner-2026-01",
+  "submittedUrl": "http://fixture.local/",
+  "finalUrl": "http://fixture.local/",
+  "capturedAt": "2026-12-20T14:06:57.616Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    },
+    {
+      "id": "shot_desktop_2",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 900,
+      "file": "shot_desktop_2.png"
+    },
+    {
+      "id": "shot_desktop_3",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 1800,
+      "file": "shot_desktop_3.png"
+    },
+    {
+      "id": "shot_mobile_1",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 0,
+      "file": "shot_mobile_1.png"
+    },
+    {
+      "id": "shot_mobile_2",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 844,
+      "file": "shot_mobile_2.png"
+    },
+    {
+      "id": "shot_mobile_3",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 1688,
+      "file": "shot_mobile_3.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "As. Home About Me Experience Projects Contact",
+      "role": "nav",
+      "selector": "#root > div.bg-primary > nav.fixed"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "Engineering",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(2) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "Scalable",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(3) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_4",
+      "viewport": "desktop",
+      "text": "Web",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(4) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_5",
+      "viewport": "desktop",
+      "text": "Ecosystems",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(5) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_6",
+      "viewport": "desktop",
+      "text": "Full-stack web development focused on performance, maintainability, and scale.",
+      "role": "paragraph",
+      "selector": "div.space-y-10 > div.space-y-6:nth-of-type(1) > p.text-lg"
+    },
+    {
+      "id": "text_desktop_7",
+      "viewport": "desktop",
+      "text": "View Resume",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.button-primary"
+    },
+    {
+      "id": "text_desktop_8",
+      "viewport": "desktop",
+      "text": "YEARS EXPERIENCE",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_9",
+      "viewport": "desktop",
+      "text": "PROJECTS SHIPPED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_10",
+      "viewport": "desktop",
+      "text": "CODE QUALITY %",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(3) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_11",
+      "viewport": "desktop",
+      "text": "Engineering Philosophy",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_12",
+      "viewport": "desktop",
+      "text": "I don't just write code; I design systems. My approach is rooted in the belief that simplicity is the ultimate sophistication. Whether architecting a microservice or refining a UI interaction, I prioritize clarity, maintainability, and end-user value above complexity.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_13",
+      "viewport": "desktop",
+      "text": "I thrive in the intersection of design and engineering, ensuring that technical decisions translate into tangible product excellence.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_14",
+      "viewport": "desktop",
+      "text": "Technology",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_15",
+      "viewport": "desktop",
+      "text": "Full-stack toolbelt for scalable solutions.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_16",
+      "viewport": "desktop",
+      "text": "Frontend Ecosystem",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(1) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_17",
+      "viewport": "desktop",
+      "text": "Backend & Infrastructure",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_18",
+      "viewport": "desktop",
+      "text": "DevOps & Tools",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(3) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_19",
+      "viewport": "desktop",
+      "text": "Experience",
+      "role": "heading",
+      "selector": "div.space-y-12 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_20",
+      "viewport": "desktop",
+      "text": "My professional journey.",
+      "role": "paragraph",
+      "selector": "div.space-y-12 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_21",
+      "viewport": "desktop",
+      "text": "Web Developer Intern",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_22",
+      "viewport": "desktop",
+      "text": "ApexPlanet Technologies",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_desktop_23",
+      "viewport": "desktop",
+      "text": "Engineered high-performance web modules. Reduced load times by optimizing bundle sizes and implementing lazy loading strategies.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_24",
+      "viewport": "desktop",
+      "text": "Frontend Developer",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_25",
+      "viewport": "desktop",
+      "text": "Technical Club JYC-JUIT",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_desktop_26",
+      "viewport": "desktop",
+      "text": "Led development of the university technical club platform. Established code standards and mentored junior developers in React best practices.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_27",
+      "viewport": "desktop",
+      "text": "Full Stack Developer",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_28",
+      "viewport": "desktop",
+      "text": "Freelance",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_desktop_29",
+      "viewport": "desktop",
+      "text": "Delivered end-to-end web solutions for diverse clients. Translated loose requirements into robust, scalable production applications.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_1",
+      "viewport": "mobile",
+      "text": "As.",
+      "role": "nav",
+      "selector": "#root > div.bg-primary > nav.fixed"
+    },
+    {
+      "id": "text_mobile_2",
+      "viewport": "mobile",
+      "text": "Engineering",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(2) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_3",
+      "viewport": "mobile",
+      "text": "Scalable",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(3) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_4",
+      "viewport": "mobile",
+      "text": "Web",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(4) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_5",
+      "viewport": "mobile",
+      "text": "Ecosystems",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(5) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_6",
+      "viewport": "mobile",
+      "text": "Full-stack web development focused on performance, maintainability, and scale.",
+      "role": "paragraph",
+      "selector": "div.space-y-10 > div.space-y-6:nth-of-type(1) > p.text-lg"
+    },
+    {
+      "id": "text_mobile_7",
+      "viewport": "mobile",
+      "text": "View Resume",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.button-primary"
+    },
+    {
+      "id": "text_mobile_8",
+      "viewport": "mobile",
+      "text": "YEARS EXPERIENCE",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_9",
+      "viewport": "mobile",
+      "text": "PROJECTS SHIPPED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_10",
+      "viewport": "mobile",
+      "text": "CODE QUALITY %",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(3) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_11",
+      "viewport": "mobile",
+      "text": "Engineering Philosophy",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_12",
+      "viewport": "mobile",
+      "text": "I don't just write code; I design systems. My approach is rooted in the belief that simplicity is the ultimate sophistication. Whether architecting a microservice or refining a UI interaction, I prioritize clarity, maintainability, and end-user value above complexity.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_13",
+      "viewport": "mobile",
+      "text": "I thrive in the intersection of design and engineering, ensuring that technical decisions translate into tangible product excellence.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_14",
+      "viewport": "mobile",
+      "text": "Technology",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_15",
+      "viewport": "mobile",
+      "text": "Full-stack toolbelt for scalable solutions.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_16",
+      "viewport": "mobile",
+      "text": "Frontend Ecosystem",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(1) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_17",
+      "viewport": "mobile",
+      "text": "Backend & Infrastructure",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_18",
+      "viewport": "mobile",
+      "text": "DevOps & Tools",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(3) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_19",
+      "viewport": "mobile",
+      "text": "Experience",
+      "role": "heading",
+      "selector": "div.space-y-12 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_20",
+      "viewport": "mobile",
+      "text": "My professional journey.",
+      "role": "paragraph",
+      "selector": "div.space-y-12 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_21",
+      "viewport": "mobile",
+      "text": "Web Developer Intern",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_22",
+      "viewport": "mobile",
+      "text": "ApexPlanet Technologies",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_mobile_23",
+      "viewport": "mobile",
+      "text": "Engineered high-performance web modules. Reduced load times by optimizing bundle sizes and implementing lazy loading strategies.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_24",
+      "viewport": "mobile",
+      "text": "Frontend Developer",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_25",
+      "viewport": "mobile",
+      "text": "Technical Club JYC-JUIT",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_mobile_26",
+      "viewport": "mobile",
+      "text": "Led development of the university technical club platform. Established code standards and mentored junior developers in React best practices.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_27",
+      "viewport": "mobile",
+      "text": "Full Stack Developer",
+      "role": "heading",
+      "selector": "div.flex > div:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_28",
+      "viewport": "mobile",
+      "text": "Freelance",
+      "role": "paragraph",
+      "selector": "div.flex > div:nth-of-type(2) > p.text-accent"
+    },
+    {
+      "id": "text_mobile_29",
+      "viewport": "mobile",
+      "text": "Delivered end-to-end web solutions for diverse clients. Translated loose requirements into robust, scalable production applications.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_desktop_first_project_top",
+      "viewport": "desktop",
+      "kind": "first_project_top_px",
+      "value": 3902,
+      "unit": "px",
+      "selector": "#projects"
+    },
+    {
+      "id": "meas_mobile_overflow",
+      "viewport": "mobile",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_mobile_unnamed_buttons",
+      "viewport": "mobile",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_mobile_first_project_top",
+      "viewport": "mobile",
+      "kind": "first_project_top_px",
+      "value": 5150,
+      "unit": "px",
+      "selector": "#projects"
+    }
+  ],
+  "limits": []
+}

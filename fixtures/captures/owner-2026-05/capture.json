@@ -1,0 +1,782 @@
+{
+  "captureId": "cap_owner-2026-05",
+  "submittedUrl": "http://fixture.local/",
+  "finalUrl": "http://fixture.local/",
+  "capturedAt": "2026-12-20T14:07:18.748Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    },
+    {
+      "id": "shot_desktop_2",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 900,
+      "file": "shot_desktop_2.png"
+    },
+    {
+      "id": "shot_desktop_3",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 1800,
+      "file": "shot_desktop_3.png"
+    },
+    {
+      "id": "shot_mobile_1",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 0,
+      "file": "shot_mobile_1.png"
+    },
+    {
+      "id": "shot_mobile_2",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 844,
+      "file": "shot_mobile_2.png"
+    },
+    {
+      "id": "shot_mobile_3",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 1688,
+      "file": "shot_mobile_3.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "As. Home About Skills Projects Experience Education Contact",
+      "role": "nav",
+      "selector": "#root > div.bg-primary > nav.fixed"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "Building",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(2) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "secure",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(3) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_4",
+      "viewport": "desktop",
+      "text": "systems",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(4) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_5",
+      "viewport": "desktop",
+      "text": "and",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(5) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_6",
+      "viewport": "desktop",
+      "text": "scalable",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(6) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_7",
+      "viewport": "desktop",
+      "text": "full-stack",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(7) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_8",
+      "viewport": "desktop",
+      "text": "applications.",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(8) > h1.text-5xl"
+    },
+    {
+      "id": "text_desktop_9",
+      "viewport": "desktop",
+      "text": "Final-year B.Tech student in Cyber Security at JUIT (2026). Available for SOC Analyst, Software Developer, and DevOps roles. Developer of a patent-filed hackathon project.",
+      "role": "paragraph",
+      "selector": "div.space-y-10 > div.space-y-6:nth-of-type(1) > p.text-lg"
+    },
+    {
+      "id": "text_desktop_10",
+      "viewport": "desktop",
+      "text": "View Projects",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.button-primary:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_11",
+      "viewport": "desktop",
+      "text": "GitHub Profile",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.px-6:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_12",
+      "viewport": "desktop",
+      "text": "YEARS OF BUILDING",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_13",
+      "viewport": "desktop",
+      "text": "PROJECTS SHIPPED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_14",
+      "viewport": "desktop",
+      "text": "PATENT FILED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(3) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_15",
+      "viewport": "desktop",
+      "text": "Engineering Philosophy",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_16",
+      "viewport": "desktop",
+      "text": "I am a Computer Science student at JUIT specializing in Cyber Security. My work spans from building scalable full-stack applications to hardening infrastructure and automating security operations.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_17",
+      "viewport": "desktop",
+      "text": "I have experience deploying SIEM systems like Wazuh and ELK for real-time threat detection, while also building live SaaS products using Next.js, FastAPI, and PostgreSQL.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_18",
+      "viewport": "desktop",
+      "text": "I focus on writing clean, maintainable code and securing it through rigorous input validation, RBAC implementation, and containerized deployments using Docker.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(3)"
+    },
+    {
+      "id": "text_desktop_19",
+      "viewport": "desktop",
+      "text": "My hackathon projects have been recognized with university awards and selected for patent filing, demonstrating my ability to build innovative solutions that solve real problems.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(4)"
+    },
+    {
+      "id": "text_desktop_20",
+      "viewport": "desktop",
+      "text": "Skills",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_21",
+      "viewport": "desktop",
+      "text": "Tools and technologies I use to secure systems.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_22",
+      "viewport": "desktop",
+      "text": "Cyber Security",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(1) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_23",
+      "viewport": "desktop",
+      "text": "Full Stack Development",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_24",
+      "viewport": "desktop",
+      "text": "DevOps & Tools",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(3) > h3.text-xl"
+    },
+    {
+      "id": "text_desktop_25",
+      "viewport": "desktop",
+      "text": "Selected Work",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_desktop_26",
+      "viewport": "desktop",
+      "text": "Building products that solve real problems.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_27",
+      "viewport": "desktop",
+      "text": "FolioGauge",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_28",
+      "viewport": "desktop",
+      "text": "Most developers have no objective way to evaluate their portfolio UX. Built a SaaS tool that automatically evaluates performance and content using rule-based scoring.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_29",
+      "viewport": "desktop",
+      "text": "OUTCOME Provides actionable metrics for developers to improve their professional presence.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_30",
+      "viewport": "desktop",
+      "text": "TGE Store",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_31",
+      "viewport": "desktop",
+      "text": "Identified that original auth design exposed session tokens to client scripts. Rebuilt authentication using HTTP-only cookies and added RBAC middleware to enforce access control.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_32",
+      "viewport": "desktop",
+      "text": "OUTCOME Eliminated session theft risks and secured administrative routes.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_33",
+      "viewport": "desktop",
+      "text": "Multi-Language Cloud LMS",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_34",
+      "viewport": "desktop",
+      "text": "Found no access separation between admin and student roles in existing campus tools. Designed a custom RBAC system and deployed it on cloud infrastructure.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_35",
+      "viewport": "desktop",
+      "text": "OUTCOME Won 1st Prize at university hackathon; selected for patent filing.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_36",
+      "viewport": "desktop",
+      "text": "SOC Automation Lab",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(4) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_37",
+      "viewport": "desktop",
+      "text": "Raw logs from multiple endpoints were inconsistent and difficult to track. Wrote Python scripts to normalize log formats and centralized them in a SIEM for real-time alert triage.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(4) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_38",
+      "viewport": "desktop",
+      "text": "OUTCOME Reduced incident response time by providing a single pane of glass for all endpoint events.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_39",
+      "viewport": "desktop",
+      "text": "Network Security Lab",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(5) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_40",
+      "viewport": "desktop",
+      "text": "Identified ACL misconfigurations that allowed unintended traffic between departments. Designed a segmented network topology with VLANs and strict ACLs to isolate sensitive zones.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(5) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_41",
+      "viewport": "desktop",
+      "text": "OUTCOME Verified network segmentation by simulating and blocking lateral movement attempts.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_42",
+      "viewport": "desktop",
+      "text": "Secure Steganography System",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(6) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_43",
+      "viewport": "desktop",
+      "text": "Standard data transmission was vulnerable to interception. Built a system to hide encrypted data within image pixels using Least Significant Bit techniques.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(6) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_44",
+      "viewport": "desktop",
+      "text": "OUTCOME Ensured data confidentiality even if the carrier file is intercepted.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_desktop_45",
+      "viewport": "desktop",
+      "text": "Trading Bot",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(7) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_desktop_46",
+      "viewport": "desktop",
+      "text": "Manual trading execution on testnets was slow and prone to human error. Developed a CLI tool for automated trade execution and portfolio monitoring on Binance Testnet.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(7) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_desktop_47",
+      "viewport": "desktop",
+      "text": "OUTCOME Enabled consistent execution of trading strategies without manual intervention.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_1",
+      "viewport": "mobile",
+      "text": "As.",
+      "role": "nav",
+      "selector": "#root > div.bg-primary > nav.fixed"
+    },
+    {
+      "id": "text_mobile_2",
+      "viewport": "mobile",
+      "text": "Building",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(2) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_3",
+      "viewport": "mobile",
+      "text": "secure",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(3) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_4",
+      "viewport": "mobile",
+      "text": "systems",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(4) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_5",
+      "viewport": "mobile",
+      "text": "and",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(5) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_6",
+      "viewport": "mobile",
+      "text": "scalable",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(6) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_7",
+      "viewport": "mobile",
+      "text": "full-stack",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(7) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_8",
+      "viewport": "mobile",
+      "text": "applications.",
+      "role": "heading",
+      "selector": "div.overflow-hidden:nth-of-type(1) > span.inline-block:nth-of-type(8) > h1.text-5xl"
+    },
+    {
+      "id": "text_mobile_9",
+      "viewport": "mobile",
+      "text": "Final-year B.Tech student in Cyber Security at JUIT (2026). Available for SOC Analyst, Software Developer, and DevOps roles. Developer of a patent-filed hackathon project.",
+      "role": "paragraph",
+      "selector": "div.space-y-10 > div.space-y-6:nth-of-type(1) > p.text-lg"
+    },
+    {
+      "id": "text_mobile_10",
+      "viewport": "mobile",
+      "text": "View Projects",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.button-primary:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_11",
+      "viewport": "mobile",
+      "text": "GitHub Profile",
+      "role": "link",
+      "selector": "div.space-y-6:nth-of-type(1) > div.pt-4:nth-of-type(2) > a.px-6:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_12",
+      "viewport": "mobile",
+      "text": "YEARS OF BUILDING",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_13",
+      "viewport": "mobile",
+      "text": "PROJECTS SHIPPED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_14",
+      "viewport": "mobile",
+      "text": "PATENT FILED",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.text-left:nth-of-type(3) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_15",
+      "viewport": "mobile",
+      "text": "Engineering Philosophy",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_16",
+      "viewport": "mobile",
+      "text": "I am a Computer Science student at JUIT specializing in Cyber Security. My work spans from building scalable full-stack applications to hardening infrastructure and automating security operations.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_17",
+      "viewport": "mobile",
+      "text": "I have experience deploying SIEM systems like Wazuh and ELK for real-time threat detection, while also building live SaaS products using Next.js, FastAPI, and PostgreSQL.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_18",
+      "viewport": "mobile",
+      "text": "I focus on writing clean, maintainable code and securing it through rigorous input validation, RBAC implementation, and containerized deployments using Docker.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(3)"
+    },
+    {
+      "id": "text_mobile_19",
+      "viewport": "mobile",
+      "text": "My hackathon projects have been recognized with university awards and selected for patent filing, demonstrating my ability to build innovative solutions that solve real problems.",
+      "role": "paragraph",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-8:nth-of-type(1) > p.text-lg:nth-of-type(4)"
+    },
+    {
+      "id": "text_mobile_20",
+      "viewport": "mobile",
+      "text": "Skills",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_21",
+      "viewport": "mobile",
+      "text": "Tools and technologies I use to secure systems.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_22",
+      "viewport": "mobile",
+      "text": "Cyber Security",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(1) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_23",
+      "viewport": "mobile",
+      "text": "Full Stack Development",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(2) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_24",
+      "viewport": "mobile",
+      "text": "DevOps & Tools",
+      "role": "heading",
+      "selector": "div.grid:nth-of-type(2) > div.space-y-6:nth-of-type(3) > h3.text-xl"
+    },
+    {
+      "id": "text_mobile_25",
+      "viewport": "mobile",
+      "text": "Selected Work",
+      "role": "heading",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > h2.text-4xl"
+    },
+    {
+      "id": "text_mobile_26",
+      "viewport": "mobile",
+      "text": "Building products that solve real problems.",
+      "role": "paragraph",
+      "selector": "div.space-y-16 > div.max-w-xl:nth-of-type(1) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_27",
+      "viewport": "mobile",
+      "text": "FolioGauge",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_28",
+      "viewport": "mobile",
+      "text": "Most developers have no objective way to evaluate their portfolio UX. Built a SaaS tool that automatically evaluates performance and content using rule-based scoring.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(1) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_29",
+      "viewport": "mobile",
+      "text": "OUTCOME Provides actionable metrics for developers to improve their professional presence.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_30",
+      "viewport": "mobile",
+      "text": "TGE Store",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_31",
+      "viewport": "mobile",
+      "text": "Identified that original auth design exposed session tokens to client scripts. Rebuilt authentication using HTTP-only cookies and added RBAC middleware to enforce access control.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(2) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_32",
+      "viewport": "mobile",
+      "text": "OUTCOME Eliminated session theft risks and secured administrative routes.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_33",
+      "viewport": "mobile",
+      "text": "Multi-Language Cloud LMS",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_34",
+      "viewport": "mobile",
+      "text": "Found no access separation between admin and student roles in existing campus tools. Designed a custom RBAC system and deployed it on cloud infrastructure.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(3) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_35",
+      "viewport": "mobile",
+      "text": "OUTCOME Won 1st Prize at university hackathon; selected for patent filing.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_36",
+      "viewport": "mobile",
+      "text": "SOC Automation Lab",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(4) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_37",
+      "viewport": "mobile",
+      "text": "Raw logs from multiple endpoints were inconsistent and difficult to track. Wrote Python scripts to normalize log formats and centralized them in a SIEM for real-time alert triage.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(4) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_38",
+      "viewport": "mobile",
+      "text": "OUTCOME Reduced incident response time by providing a single pane of glass for all endpoint events.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_39",
+      "viewport": "mobile",
+      "text": "Network Security Lab",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(5) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_40",
+      "viewport": "mobile",
+      "text": "Identified ACL misconfigurations that allowed unintended traffic between departments. Designed a segmented network topology with VLANs and strict ACLs to isolate sensitive zones.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(5) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_41",
+      "viewport": "mobile",
+      "text": "OUTCOME Verified network segmentation by simulating and blocking lateral movement attempts.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_42",
+      "viewport": "mobile",
+      "text": "Secure Steganography System",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(6) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_43",
+      "viewport": "mobile",
+      "text": "Standard data transmission was vulnerable to interception. Built a system to hide encrypted data within image pixels using Least Significant Bit techniques.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(6) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_44",
+      "viewport": "mobile",
+      "text": "OUTCOME Ensured data confidentiality even if the carrier file is intercepted.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    },
+    {
+      "id": "text_mobile_45",
+      "viewport": "mobile",
+      "text": "Trading Bot",
+      "role": "heading",
+      "selector": "div.group:nth-of-type(7) > div.p-6:nth-of-type(2) > h3.text-2xl"
+    },
+    {
+      "id": "text_mobile_46",
+      "viewport": "mobile",
+      "text": "Manual trading execution on testnets was slow and prone to human error. Developed a CLI tool for automated trade execution and portfolio monitoring on Binance Testnet.",
+      "role": "paragraph",
+      "selector": "div.group:nth-of-type(7) > div.p-6:nth-of-type(2) > p.text-txt-secondary"
+    },
+    {
+      "id": "text_mobile_47",
+      "viewport": "mobile",
+      "text": "OUTCOME Enabled consistent execution of trading strategies without manual intervention.",
+      "role": "paragraph",
+      "selector": "div.p-6:nth-of-type(2) > div.mb-6:nth-of-type(2) > p.text-sm"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_desktop_first_project_top",
+      "viewport": "desktop",
+      "kind": "first_project_top_px",
+      "value": 3214,
+      "unit": "px",
+      "selector": "#projects"
+    },
+    {
+      "id": "meas_mobile_overflow",
+      "viewport": "mobile",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_mobile_unnamed_buttons",
+      "viewport": "mobile",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_mobile_first_project_top",
+      "viewport": "mobile",
+      "kind": "first_project_top_px",
+      "value": 4659,
+      "unit": "px",
+      "selector": "#projects"
+    }
+  ],
+  "limits": [
+    {
+      "reason": "external_resources_blocked",
+      "detail": "Requests to https://images.unsplash.com were blocked, so content from them is missing."
+    }
+  ]
+}

@@ -4,6 +4,16 @@ import { chromium, type Page } from "playwright";
 import { Capture, type CoverageLimit, type Measurement, type Screenshot, type TextBlock, type ViewportName } from "@foliogauge/schema";
 
 /**
+ * Live captures are allowed only for these hosts: portfolios the project owner
+ * controls. This is not the Phase 1 public-URL worker and has no SSRF
+ * protection beyond this list, so never add a host you do not own.
+ */
+const ALLOWED_LIVE_HOSTS = new Set(["arindam-sharma-portfolio.vercel.app"]);
+
+/** Web-font hosts allowed for owner portfolios (--dir and --live), so captures use the real typography. */
+const FONT_ORIGINS = new Set(["https://fonts.googleapis.com", "https://fonts.gstatic.com"]);
+
+/**
  * Captures the synthetic fixture sites in fixtures/sites into fixtures/captures.
  * Sites are served from disk under http://fixture.local/<site>/; every other
  * request is aborted, so the browser never touches the network.
@@ -18,6 +28,8 @@ const OUT = join(ROOT, "fixtures/captures");
 const ORIGIN = "http://fixture.local";
 const READINESS_MS = 5_000;
 const MAX_SCREENS = 3;
+/** Time allowed for entrance animations after the page has been scrolled through. */
+const SETTLE_MS = 1_500;
 const VIEWPORTS: { name: ViewportName; width: number; height: number }[] = [
   { name: "desktop", width: 1440, height: 900 },
   { name: "mobile", width: 390, height: 844 },
@@ -48,9 +60,9 @@ async function waitUntilReady(page: Page): Promise<boolean> {
   }
 }
 
-async function captureViewport(page: Page, site: string, vp: (typeof VIEWPORTS)[number], outDir: string): Promise<ViewportResult> {
+async function captureViewport(page: Page, url: string, vp: (typeof VIEWPORTS)[number], outDir: string): Promise<ViewportResult> {
   await page.setViewportSize({ width: vp.width, height: vp.height });
-  await page.goto(`${ORIGIN}/${site}/`, { waitUntil: "domcontentloaded" });
+  await page.goto(url, { waitUntil: "domcontentloaded" });
   if (!(await waitUntilReady(page))) {
     return {
       screenshots: [],
@@ -60,12 +72,27 @@ async function captureViewport(page: Page, site: string, vp: (typeof VIEWPORTS)[
     };
   }
   await page.addStyleTag({ content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}" });
+  // Many portfolios reveal content with scroll-triggered JavaScript. Scroll through once so it fires, then let it settle.
+  await page.evaluate(async () => {
+    const step = innerHeight;
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+      scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    scrollTo(0, 0);
+  });
+  await page.waitForTimeout(SETTLE_MS);
 
   const facts = await page.evaluate(() => {
     const visible = (el: Element) => {
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
-      return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && r.right > 0 && r.left < innerWidth + 1;
+      if (!(r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none" && r.right > 0 && r.left < innerWidth + 1)) return false;
+      // Text inside a (nearly) transparent ancestor is not visible to a person, so it is not evidence.
+      for (let cur: Element | null = el; cur; cur = cur.parentElement) {
+        if (Number(getComputedStyle(cur).opacity) < 0.1) return false;
+      }
+      return true;
     };
     const selectorOf = (el: Element): string => {
       const parts: string[] = [];
@@ -161,54 +188,118 @@ async function captureViewport(page: Page, site: string, vp: (typeof VIEWPORTS)[
   return { screenshots, textBlocks, measurements, limits };
 }
 
-async function main() {
-  const only = process.argv[2];
-  const sites = readdirSync(SITES, { withFileTypes: true })
+interface Job {
+  name: string;
+  url: string;
+  /** Serves the request, or returns false to block it. */
+  serve: (url: URL) => Buffer | "network" | false;
+}
+
+/**
+ * Serves a folder from disk, falling back to index.html for client-side routes.
+ * Synthetic sites live under http://fixture.local/<name>/. A built app (--dir)
+ * is mounted at the origin root because bundlers emit absolute asset paths.
+ */
+function dirJob(name: string, dir: string, atRoot = false): Job {
+  const root = resolve(dir);
+  const prefix = atRoot ? "/" : `/${name}/`;
+  return {
+    name,
+    url: `${ORIGIN}${prefix}`,
+    serve: (url) => {
+      if (atRoot && FONT_ORIGINS.has(url.origin)) return "network";
+      if (url.origin !== ORIGIN || !url.pathname.startsWith(prefix)) return false;
+      const rel = decodeURIComponent(url.pathname.slice(prefix.length)) || "index.html";
+      const file = resolve(root, rel);
+      if (!file.startsWith(root)) return false;
+      try {
+        return readFileSync(file);
+      } catch {
+        return readFileSync(join(root, "index.html"));
+      }
+    },
+  };
+}
+
+/** Loads an allow-listed live site; only same-origin requests reach the network. */
+function liveJob(name: string, raw: string): Job {
+  const target = new URL(raw);
+  if (target.protocol !== "https:" || !ALLOWED_LIVE_HOSTS.has(target.hostname)) {
+    throw new Error(`Live capture is limited to https on: ${[...ALLOWED_LIVE_HOSTS].join(", ")}`);
+  }
+  return { name, url: target.href, serve: (url) => (url.origin === target.origin || FONT_ORIGINS.has(url.origin) ? "network" : false) };
+}
+
+function parseJobs(args: string[]): Job[] {
+  const flag = (f: string) => {
+    const i = args.indexOf(f);
+    return i >= 0 ? args[i + 1] : undefined;
+  };
+  const name = flag("--name");
+  const dir = flag("--dir");
+  const live = flag("--live");
+  if (dir || live) {
+    if (!name || !/^[a-z0-9-]+$/.test(name)) throw new Error("--name <lowercase-id> is required with --dir or --live");
+    return [dir ? dirJob(name, dir, true) : liveJob(name, live!)];
+  }
+  const only = args[0];
+  return readdirSync(SITES, { withFileTypes: true })
     .filter((d) => d.isDirectory() && (!only || d.name === only))
-    .map((d) => d.name)
-    .sort();
+    .map((d) => dirJob(d.name, join(SITES, d.name)))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+async function main() {
+  const jobs = parseJobs(process.argv.slice(2));
   const browser = await chromium.launch();
   try {
-    for (const site of sites) {
+    for (const job of jobs) {
       const context = await browser.newContext({ reducedMotion: "reduce", deviceScaleFactor: 1 });
+      const blocked = new Set<string>();
       await context.route("**/*", async (route) => {
         const url = new URL(route.request().url());
-        if (url.origin !== ORIGIN) return route.abort("blockedbyclient");
-        const [, name, ...rest] = url.pathname.split("/");
-        const file = join(SITES, name ?? "", rest.join("/") || "index.html");
-        if (!resolve(file).startsWith(SITES)) return route.abort("accessdenied");
-        try {
-          return route.fulfill({ body: readFileSync(file), ...(file.endsWith(".html") ? { contentType: "text/html" } : {}) });
-        } catch {
-          return route.fulfill({ status: 404, body: "not found" });
+        const result = job.serve(url);
+        if (result === false) {
+          blocked.add(url.origin);
+          return route.abort("blockedbyclient");
         }
+        if (result === "network") return route.continue();
+        const type = url.pathname.endsWith(".js") ? "text/javascript" : url.pathname.endsWith(".css") ? "text/css" : undefined;
+        return route.fulfill({ body: result, ...(type ? { contentType: type } : {}) });
       });
       // tsx compiles named functions with an esbuild `__name` helper; define it in the page so evaluate() works.
       await context.addInitScript("globalThis.__name = (fn) => fn;");
       const page = await context.newPage();
-      const outDir = join(OUT, site);
+      const outDir = join(OUT, job.name);
       rmSync(outDir, { recursive: true, force: true });
       mkdirSync(outDir, { recursive: true });
 
       const results: ViewportResult[] = [];
-      for (const vp of VIEWPORTS) results.push(await captureViewport(page, site, vp, outDir));
+      for (const vp of VIEWPORTS) results.push(await captureViewport(page, job.url, vp, outDir));
+      const finalUrl = page.url();
       await context.close();
 
       const capture = Capture.parse({
-        captureId: `cap_${site}`,
-        submittedUrl: `${ORIGIN}/${site}/`,
-        finalUrl: `${ORIGIN}/${site}/`,
+        captureId: `cap_${job.name}`,
+        submittedUrl: job.url,
+        finalUrl,
         capturedAt: new Date().toISOString(),
         browser: { name: "chromium", version: browser.version() },
         viewports: VIEWPORTS,
         screenshots: results.flatMap((r) => r.screenshots),
         textBlocks: results.flatMap((r) => r.textBlocks),
         measurements: results.flatMap((r) => r.measurements),
-        limits: results.flatMap((r) => r.limits),
+        limits: [
+          ...results.flatMap((r) => r.limits),
+          ...(blocked.size
+            ? [{ reason: "external_resources_blocked" as const, detail: `Requests to ${[...blocked].join(", ")} were blocked, so content from them is missing.` }]
+            : []),
+        ],
       });
       writeFileSync(join(outDir, "capture.json"), JSON.stringify(capture, null, 2) + "\n");
-      const lim = capture.limits.map((l) => `${l.viewport}:${l.reason}`).join(", ") || "none";
-      console.log(`${site}: ${capture.screenshots.length} screenshots, ${capture.textBlocks.length} text blocks, limits ${lim}`);
+      const lim = capture.limits.map((l) => `${l.viewport ?? "all"}:${l.reason}`).join(", ") || "none";
+      const blk = blocked.size ? `; blocked ${[...blocked].join(", ")}` : "";
+      console.log(`${job.name}: ${capture.screenshots.length} screenshots, ${capture.textBlocks.length} text blocks, limits ${lim}${blk}`);
     }
   } finally {
     await browser.close();

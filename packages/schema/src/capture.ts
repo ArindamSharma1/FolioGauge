@@ -54,6 +54,7 @@ export const CoverageLimit = z.object({
     "robots_disallowed",
     "navigation_failed",
     "content_truncated",
+    "external_resources_blocked",
   ]),
   detail: z.string().optional(),
 });

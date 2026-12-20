@@ -1,0 +1,23 @@
+{
+  "_how": "Copy to <case-id>.json. Fill it in BEFORE looking at any AI output for this case. Delete this _how field.",
+  "caseId": "owner-live",
+  "labeledBy": "owner",
+  "labeledAt": "YYYY-MM-DD",
+  "strong": false,
+  "firstImpression": {
+    "perceivedRole": "What role does the first screen signal to you?",
+    "firstNoticedProject": "Which project do you notice first, or null"
+  },
+  "highImpactIssues": [
+    {
+      "rubricId": "positioning.target_role",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "issue": "One sentence: what is wrong and where.",
+      "evidenceHint": "Optional: screenshot file and area, or the text that shows it."
+    }
+  ],
+  "notes": "Optional: anything you were unsure about."
+}

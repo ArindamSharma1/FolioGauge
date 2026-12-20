@@ -4,7 +4,14 @@ There are about 15 portfolios, drawn from synthetic fixtures built for the proje
 
 ## Status
 
-The set is **not yet labeled or split**. `manifest.json` lists the seven synthetic sites from `fixtures/sites`, with `split` still `null`. The owner's past portfolios still need to be added. Then the owner labels every case, assigns splits and freezes the set before any model runs. That step completes the Phase 0 exit criterion. The planted issues in `fixtures/sites/README.md` are a starting point for labels, not labels.
+The set is **not yet labeled or split**. `manifest.json` lists 12 cases:
+
+- 7 synthetic sites from `fixtures/sites`. Their planted issues in `fixtures/sites/README.md` are a starting point for labels, not labels.
+- 5 versions of the owner's portfolio, all in group `owner-portfolio` with target role "AI software engineer": January, April, May and September 2026, plus the live site. The four past versions were built from the portfolio repo's history and captured with `--dir`; the live site was captured with `--live`. The April and May captures are missing stock photos because external image hosts are blocked, and they record that as a coverage limit.
+
+About 3 more cases would reach the planned 15. Then the owner labels every case, assigns splits and freezes the set before any model runs. That step completes the Phase 0 exit criterion.
+
+Label files go in `labels/<case-id>.json`, copied from `labels/_template.json`.
 
 ## Steps
 
