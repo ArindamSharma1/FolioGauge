@@ -18,6 +18,8 @@ export const Screenshot = z.object({
   height: z.number().int().positive(),
   /** Vertical offset of this image within the full page, in CSS pixels. */
   pageOffsetY: z.number().int().nonnegative().default(0),
+  /** Image file name, relative to the capture's folder. */
+  file: z.string().regex(/^[\w.-]+\.png$/).optional(),
 });
 export type Screenshot = z.infer<typeof Screenshot>;
 

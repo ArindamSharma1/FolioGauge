@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam Rivera — Frontend developer</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif;color:#222}
+ nav{display:flex;flex-wrap:wrap;gap:24px;padding:20px 40px;background:#f4f4f4}
+ nav a{color:#333;text-decoration:none}
+ header{padding:56px 40px 24px;background:linear-gradient(#fde,#def)}
+ header h1{font-size:44px;margin:0 0 12px}
+ header p{font-size:20px;max-width:640px}
+ #projects{padding:24px 40px}
+ .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+ .card{border:1px solid #ddd;border-radius:8px;padding:16px}
+ footer{padding:40px;background:#222;color:#eee}
+</style></head><body>
+<nav><a href="#projects">Projects</a><a href="#">About</a><a href="#">Resume</a><a href="#contact">Contact</a></nav>
+<header>
+ <h1>Sam Rivera — Frontend developer</h1>
+ <p>I build accessible React apps. Currently looking for junior frontend roles.</p>
+</header>
+<section id="projects">
+ <h2>Projects</h2>
+ <div class="project-grid">
+  <div class="card"><h3>Budget Buddy — a React expense tracker</h3><p>I built the charts and offline sync. Used by 40 classmates.</p></div>
+  <div class="card"><h3>Weather Now</h3><p>TypeScript app using a public weather API.</p></div>
+ </div>
+</section>
+<footer id="contact"><p>Say hi: sam@example.com</p></footer>
+</body></html>

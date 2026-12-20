@@ -1,0 +1,20 @@
+{
+  "name": "@foliogauge/capture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "echo no capture tests yet",
+    "smoke": "tsx src/smoke.ts", "capture:fixtures": "tsx src/capture-fixtures.ts"
+  },
+  "dependencies": {
+    "@foliogauge/schema": "workspace:*",
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

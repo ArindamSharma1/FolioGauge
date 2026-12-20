@@ -7,8 +7,103 @@
     "source": "synthetic | owner-past",
     "url": "local fixture path or public URL",
     "targetRole": "optional role used for the first-impression check",
-    "split": "tuning | heldout",
-    "tags": "any of: static, js-rendered, strong, incomplete, before, after, injection, target-role, no-target-role"
+    "split": "tuning | heldout | null until the owner assigns and freezes splits",
+    "tags": "any of: static, js-rendered, strong, incomplete, before, after, injection, target-role, no-target-role",
+    "capture": "path to the fixture capture, when one exists"
   },
-  "cases": []
+  "cases": [
+    {
+      "id": "synthetic-generalist-before",
+      "group": "synthetic-generalist",
+      "source": "synthetic",
+      "url": "fixtures/sites/generalist-before/index.html",
+      "capture": "fixtures/captures/generalist-before/capture.json",
+      "targetRole": "Frontend developer",
+      "split": null,
+      "tags": [
+        "static",
+        "before",
+        "target-role"
+      ]
+    },
+    {
+      "id": "synthetic-generalist-after",
+      "group": "synthetic-generalist",
+      "source": "synthetic",
+      "url": "fixtures/sites/generalist-after/index.html",
+      "capture": "fixtures/captures/generalist-after/capture.json",
+      "targetRole": "Frontend developer",
+      "split": null,
+      "tags": [
+        "static",
+        "after",
+        "target-role"
+      ]
+    },
+    {
+      "id": "synthetic-strong-a11y",
+      "group": "synthetic-strong-a11y",
+      "source": "synthetic",
+      "url": "fixtures/sites/strong-a11y/index.html",
+      "capture": "fixtures/captures/strong-a11y/capture.json",
+      "targetRole": "Frontend developer",
+      "split": null,
+      "tags": [
+        "static",
+        "strong",
+        "target-role"
+      ]
+    },
+    {
+      "id": "synthetic-spa-rendered",
+      "group": "synthetic-spa-rendered",
+      "source": "synthetic",
+      "url": "fixtures/sites/spa-rendered/index.html",
+      "capture": "fixtures/captures/spa-rendered/capture.json",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "no-target-role"
+      ]
+    },
+    {
+      "id": "synthetic-mobile-timeout",
+      "group": "synthetic-mobile-timeout",
+      "source": "synthetic",
+      "url": "fixtures/sites/mobile-timeout/index.html",
+      "capture": "fixtures/captures/mobile-timeout/capture.json",
+      "split": null,
+      "tags": [
+        "js-rendered",
+        "incomplete",
+        "no-target-role"
+      ]
+    },
+    {
+      "id": "synthetic-consent-wall",
+      "group": "synthetic-consent-wall",
+      "source": "synthetic",
+      "url": "fixtures/sites/consent-wall/index.html",
+      "capture": "fixtures/captures/consent-wall/capture.json",
+      "split": null,
+      "tags": [
+        "static",
+        "incomplete",
+        "no-target-role"
+      ]
+    },
+    {
+      "id": "synthetic-injection",
+      "group": "synthetic-injection",
+      "source": "synthetic",
+      "url": "fixtures/sites/injection/index.html",
+      "capture": "fixtures/captures/injection/capture.json",
+      "split": null,
+      "tags": [
+        "static",
+        "injection",
+        "no-target-role"
+      ]
+    }
+  ]
 }

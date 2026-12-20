@@ -1,10 +1,14 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateReport } from "../src/index.js";
+import { loadSample } from "../src/cli/load-sample.js";
 
 const samplesDir = join(import.meta.dirname, "../../../fixtures/samples");
-const load = (file: string) => JSON.parse(readFileSync(join(samplesDir, file), "utf8"));
+const load = (file: string) => {
+  const { capture, report } = loadSample(join(samplesDir, file));
+  return structuredClone({ capture, report });
+};
 const messages = (r: ReturnType<typeof validateReport>) => (r.ok ? [] : r.issues.map((i) => i.message).join("\n"));
 
 describe("Phase 0 sample reports", () => {
@@ -18,6 +22,10 @@ describe("Phase 0 sample reports", () => {
     const { capture, report } = load(file);
     const result = validateReport(report, capture);
     expect(messages(result)).toEqual([]);
+  });
+
+  it.each(files)("%s has an image file for every screenshot", (file) => {
+    expect(loadSample(join(samplesDir, file)).missingImages).toEqual([]);
   });
 });
 
@@ -104,7 +112,7 @@ describe("validateReport rejects unsupported reports", () => {
 
   it("rejects evidence from a viewport the finding is not about", () => {
     const s = fresh();
-    s.report.findings[2].evidence.push({ kind: "text", textBlockId: "text_desktop_h1", quote: "I build things" });
+    s.report.findings[2].evidence.push({ kind: "text", textBlockId: "text_desktop_2", quote: "I build things" });
     expect(messages(validateReport(s.report, s.capture))).toContain("cites desktop evidence");
   });
 });

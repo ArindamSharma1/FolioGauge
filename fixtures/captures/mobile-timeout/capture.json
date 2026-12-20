@@ -1,0 +1,77 @@
+{
+  "captureId": "cap_mobile-timeout",
+  "submittedUrl": "http://fixture.local/mobile-timeout/",
+  "finalUrl": "http://fixture.local/mobile-timeout/",
+  "capturedAt": "2026-12-20T12:12:30.519Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "Alex Kim — Frontend Engineer",
+      "role": "heading",
+      "selector": "#main > h1"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "Featured: Transit Times, a real-time bus tracker in TypeScript",
+      "role": "heading",
+      "selector": "#main > section.featured > h2"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "View case study",
+      "role": "link",
+      "selector": "#main > section.featured > a"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    }
+  ],
+  "limits": [
+    {
+      "viewport": "mobile",
+      "reason": "readiness_timeout",
+      "detail": "Main content was not visible within 5 s."
+    }
+  ]
+}

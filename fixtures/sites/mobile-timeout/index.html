@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Kim — Frontend Engineer</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif}
+ main{padding:40px}
+ .featured{border:2px solid #36c;border-radius:10px;padding:24px;max-width:900px}
+</style></head><body>
+<main id="main"></main>
+<script>
+ // Desktop renders at once. On narrow screens a (simulated) heavy mobile bundle
+ // delays all content far beyond any capture deadline.
+ var html = '<h1>Alex Kim — Frontend Engineer</h1>' +
+  '<section class="featured"><h2>Featured: Transit Times, a real-time bus tracker in TypeScript</h2>' +
+  '<a href="#">View case study</a></section>';
+ var delay = window.innerWidth < 600 ? 120000 : 0;
+ setTimeout(function () { document.getElementById('main').innerHTML = html; }, delay);
+</script>
+</body></html>

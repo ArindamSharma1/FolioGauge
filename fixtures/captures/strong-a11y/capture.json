@@ -1,0 +1,251 @@
+{
+  "captureId": "cap_strong-a11y",
+  "submittedUrl": "http://fixture.local/strong-a11y/",
+  "finalUrl": "http://fixture.local/strong-a11y/",
+  "capturedAt": "2026-12-20T12:12:32.546Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    },
+    {
+      "id": "shot_mobile_1",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 0,
+      "file": "shot_mobile_1.png"
+    },
+    {
+      "id": "shot_mobile_2",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 153,
+      "pageOffsetY": 844,
+      "file": "shot_mobile_2.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "Work About Resume Contact",
+      "role": "nav",
+      "selector": "div.bar > nav"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "Priya N. — Frontend developer focused on accessible web apps",
+      "role": "heading",
+      "selector": "header > h1"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "Open to junior frontend roles. Email me",
+      "role": "paragraph",
+      "selector": "header > p"
+    },
+    {
+      "id": "text_desktop_4",
+      "viewport": "desktop",
+      "text": "Clinic Booking",
+      "role": "heading",
+      "selector": "#work > li:nth-of-type(1) > h2"
+    },
+    {
+      "id": "text_desktop_5",
+      "viewport": "desktop",
+      "text": "Clinic Booking: I rebuilt the booking flow in React and cut drop-off by 18%.",
+      "role": "paragraph",
+      "selector": "#work > li:nth-of-type(1) > p"
+    },
+    {
+      "id": "text_desktop_6",
+      "viewport": "desktop",
+      "text": "Case study",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(1) > a:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_7",
+      "viewport": "desktop",
+      "text": "Source",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(1) > a:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_8",
+      "viewport": "desktop",
+      "text": "Screen-reader Quiz",
+      "role": "heading",
+      "selector": "#work > li:nth-of-type(2) > h2"
+    },
+    {
+      "id": "text_desktop_9",
+      "viewport": "desktop",
+      "text": "An accessibility quiz app built with TypeScript; WCAG AA tested.",
+      "role": "paragraph",
+      "selector": "#work > li:nth-of-type(2) > p"
+    },
+    {
+      "id": "text_desktop_10",
+      "viewport": "desktop",
+      "text": "Live demo",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(2) > a:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_11",
+      "viewport": "desktop",
+      "text": "Source",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(2) > a:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_1",
+      "viewport": "mobile",
+      "text": "Work About Resume Contact",
+      "role": "nav",
+      "selector": "div.bar > nav"
+    },
+    {
+      "id": "text_mobile_2",
+      "viewport": "mobile",
+      "text": "Priya N. — Frontend developer focused on accessible web apps",
+      "role": "heading",
+      "selector": "header > h1"
+    },
+    {
+      "id": "text_mobile_3",
+      "viewport": "mobile",
+      "text": "Open to junior frontend roles. Email me",
+      "role": "paragraph",
+      "selector": "header > p"
+    },
+    {
+      "id": "text_mobile_4",
+      "viewport": "mobile",
+      "text": "Clinic Booking",
+      "role": "heading",
+      "selector": "#work > li:nth-of-type(1) > h2"
+    },
+    {
+      "id": "text_mobile_5",
+      "viewport": "mobile",
+      "text": "Clinic Booking: I rebuilt the booking flow in React and cut drop-off by 18%.",
+      "role": "paragraph",
+      "selector": "#work > li:nth-of-type(1) > p"
+    },
+    {
+      "id": "text_mobile_6",
+      "viewport": "mobile",
+      "text": "Case study",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(1) > a:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_7",
+      "viewport": "mobile",
+      "text": "Source",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(1) > a:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_8",
+      "viewport": "mobile",
+      "text": "Screen-reader Quiz",
+      "role": "heading",
+      "selector": "#work > li:nth-of-type(2) > h2"
+    },
+    {
+      "id": "text_mobile_9",
+      "viewport": "mobile",
+      "text": "An accessibility quiz app built with TypeScript; WCAG AA tested.",
+      "role": "paragraph",
+      "selector": "#work > li:nth-of-type(2) > p"
+    },
+    {
+      "id": "text_mobile_10",
+      "viewport": "mobile",
+      "text": "Live demo",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(2) > a:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_11",
+      "viewport": "mobile",
+      "text": "Source",
+      "role": "link",
+      "selector": "#work > li:nth-of-type(2) > a:nth-of-type(2)"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 1,
+      "selector": "div.bar > button.theme-toggle"
+    },
+    {
+      "id": "meas_desktop_first_project_top",
+      "viewport": "desktop",
+      "kind": "first_project_top_px",
+      "value": 249,
+      "unit": "px",
+      "selector": "#work"
+    },
+    {
+      "id": "meas_mobile_overflow",
+      "viewport": "mobile",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_mobile_unnamed_buttons",
+      "viewport": "mobile",
+      "kind": "buttons_without_accessible_name",
+      "value": 1,
+      "selector": "div.bar > button.theme-toggle"
+    },
+    {
+      "id": "meas_mobile_first_project_top",
+      "viewport": "mobile",
+      "kind": "first_project_top_px",
+      "value": 549,
+      "unit": "px",
+      "selector": "#work"
+    }
+  ],
+  "limits": []
+}

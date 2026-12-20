@@ -1,8 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { validateReport } from "../validate.js";
+import { loadSample } from "./load-sample.js";
 
-/** Validates every `*.json` sample in a folder. Each file holds `{ capture, report }`. */
+/** Validates every `*.json` sample in a folder against its capture, including that every screenshot image exists. */
 const dir = resolve(process.argv[2] ?? ".");
 const files = readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
 if (files.length === 0) {
@@ -12,14 +13,15 @@ if (files.length === 0) {
 
 let failed = 0;
 for (const file of files) {
-  const { capture, report } = JSON.parse(readFileSync(join(dir, file), "utf8"));
+  const { capture, report, missingImages } = loadSample(join(dir, file));
   const result = validateReport(report, capture);
-  if (result.ok) {
+  if (result.ok && missingImages.length === 0) {
     console.log(`PASS ${file} (${result.report.status}, ${result.report.findings.length} findings)`);
   } else {
     failed++;
     console.log(`FAIL ${file}`);
-    for (const i of result.issues) console.log(`  ${i.path}: ${i.message}`);
+    if (!result.ok) for (const i of result.issues) console.log(`  ${i.path}: ${i.message}`);
+    for (const id of missingImages) console.log(`  screenshot '${id}' has no image file`);
   }
 }
 process.exit(failed ? 1 : 0);

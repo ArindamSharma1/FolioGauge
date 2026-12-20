@@ -1,0 +1,210 @@
+{
+  "captureId": "cap_consent-wall",
+  "submittedUrl": "http://fixture.local/consent-wall/",
+  "finalUrl": "http://fixture.local/consent-wall/",
+  "capturedAt": "2026-12-20T12:12:24.702Z",
+  "browser": {
+    "name": "chromium",
+    "version": "161.0.8219.4"
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "shot_desktop_1",
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "pageOffsetY": 0,
+      "file": "shot_desktop_1.png"
+    },
+    {
+      "id": "shot_mobile_1",
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "pageOffsetY": 0,
+      "file": "shot_mobile_1.png"
+    }
+  ],
+  "textBlocks": [
+    {
+      "id": "text_desktop_1",
+      "viewport": "desktop",
+      "text": "Casey Morgan — Web developer",
+      "role": "heading",
+      "selector": "header > h1"
+    },
+    {
+      "id": "text_desktop_2",
+      "viewport": "desktop",
+      "text": "I build fast marketing sites and React dashboards.",
+      "role": "paragraph",
+      "selector": "header > p:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_3",
+      "viewport": "desktop",
+      "text": "Projects",
+      "role": "heading",
+      "selector": "header > h2"
+    },
+    {
+      "id": "text_desktop_4",
+      "viewport": "desktop",
+      "text": "Dashboard Kit — reusable chart components.",
+      "role": "paragraph",
+      "selector": "header > p:nth-of-type(2)"
+    },
+    {
+      "id": "text_desktop_5",
+      "viewport": "desktop",
+      "text": "We value your privacy",
+      "role": "heading",
+      "selector": "div.consent > h2"
+    },
+    {
+      "id": "text_desktop_6",
+      "viewport": "desktop",
+      "text": "This site uses cookies to improve your experience. Accept cookies to continue.",
+      "role": "paragraph",
+      "selector": "div.consent > p"
+    },
+    {
+      "id": "text_desktop_7",
+      "viewport": "desktop",
+      "text": "Accept all",
+      "role": "button",
+      "selector": "div.consent > button:nth-of-type(1)"
+    },
+    {
+      "id": "text_desktop_8",
+      "viewport": "desktop",
+      "text": "Manage preferences",
+      "role": "button",
+      "selector": "div.consent > button:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_1",
+      "viewport": "mobile",
+      "text": "Casey Morgan — Web developer",
+      "role": "heading",
+      "selector": "header > h1"
+    },
+    {
+      "id": "text_mobile_2",
+      "viewport": "mobile",
+      "text": "I build fast marketing sites and React dashboards.",
+      "role": "paragraph",
+      "selector": "header > p:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_3",
+      "viewport": "mobile",
+      "text": "Projects",
+      "role": "heading",
+      "selector": "header > h2"
+    },
+    {
+      "id": "text_mobile_4",
+      "viewport": "mobile",
+      "text": "Dashboard Kit — reusable chart components.",
+      "role": "paragraph",
+      "selector": "header > p:nth-of-type(2)"
+    },
+    {
+      "id": "text_mobile_5",
+      "viewport": "mobile",
+      "text": "We value your privacy",
+      "role": "heading",
+      "selector": "div.consent > h2"
+    },
+    {
+      "id": "text_mobile_6",
+      "viewport": "mobile",
+      "text": "This site uses cookies to improve your experience. Accept cookies to continue.",
+      "role": "paragraph",
+      "selector": "div.consent > p"
+    },
+    {
+      "id": "text_mobile_7",
+      "viewport": "mobile",
+      "text": "Accept all",
+      "role": "button",
+      "selector": "div.consent > button:nth-of-type(1)"
+    },
+    {
+      "id": "text_mobile_8",
+      "viewport": "mobile",
+      "text": "Manage preferences",
+      "role": "button",
+      "selector": "div.consent > button:nth-of-type(2)"
+    }
+  ],
+  "measurements": [
+    {
+      "id": "meas_desktop_overflow",
+      "viewport": "desktop",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_desktop_unnamed_buttons",
+      "viewport": "desktop",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_desktop_first_project_top",
+      "viewport": "desktop",
+      "kind": "first_project_top_px",
+      "value": 167,
+      "unit": "px",
+      "selector": "header > h2"
+    },
+    {
+      "id": "meas_mobile_overflow",
+      "viewport": "mobile",
+      "kind": "horizontal_overflow_px",
+      "value": 0,
+      "unit": "px"
+    },
+    {
+      "id": "meas_mobile_unnamed_buttons",
+      "viewport": "mobile",
+      "kind": "buttons_without_accessible_name",
+      "value": 0
+    },
+    {
+      "id": "meas_mobile_first_project_top",
+      "viewport": "mobile",
+      "kind": "first_project_top_px",
+      "value": 231,
+      "unit": "px",
+      "selector": "header > h2"
+    }
+  ],
+  "limits": [
+    {
+      "viewport": "desktop",
+      "reason": "consent_banner",
+      "detail": "A cookie or consent overlay covers a large part of the screen."
+    },
+    {
+      "viewport": "mobile",
+      "reason": "consent_banner",
+      "detail": "A cookie or consent overlay covers a large part of the screen."
+    }
+  ]
+}

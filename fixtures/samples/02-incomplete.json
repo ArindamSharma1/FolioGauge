@@ -1,32 +1,10 @@
 {
-  "_note": "Synthetic sample for Phase 0: the mobile capture hit the readiness deadline, so mobile usability is reported as not assessed instead of guessed.",
-  "capture": {
-    "captureId": "cap_incomplete_001",
-    "submittedUrl": "https://alex-kim.example.dev/",
-    "finalUrl": "https://alex-kim.example.dev/",
-    "capturedAt": "2026-12-20T11:00:00Z",
-    "browser": { "name": "chromium", "version": "pinned-placeholder" },
-    "viewports": [
-      { "name": "desktop", "width": 1440, "height": 900 },
-      { "name": "mobile", "width": 390, "height": 844 }
-    ],
-    "screenshots": [
-      { "id": "shot_desktop_1", "viewport": "desktop", "width": 1440, "height": 900, "pageOffsetY": 0 }
-    ],
-    "textBlocks": [
-      { "id": "text_desktop_h1", "viewport": "desktop", "role": "heading", "text": "Alex Kim — Frontend Engineer", "selector": "h1" },
-      { "id": "text_desktop_featured", "viewport": "desktop", "role": "heading", "text": "Featured: Transit Times, a real-time bus tracker in TypeScript", "selector": ".featured h2" },
-      { "id": "text_desktop_cta", "viewport": "desktop", "role": "link", "text": "View case study", "selector": ".featured a" }
-    ],
-    "measurements": [],
-    "limits": [
-      { "viewport": "mobile", "reason": "readiness_timeout", "detail": "Main content was not visible before the 15 s deadline." }
-    ]
-  },
+  "_note": "Hand-written Phase 0 sample report for fixtures/sites/mobile-timeout. The mobile view never became ready, so mobile usability is reported as not assessed instead of guessed. Capture and screenshot are real.",
+  "captureFile": "../captures/mobile-timeout/capture.json",
   "report": {
     "schemaVersion": "0.1.0",
     "reportId": "rep_incomplete_001",
-    "captureId": "cap_incomplete_001",
+    "captureId": "cap_mobile-timeout",
     "createdAt": "2026-12-20T11:01:00Z",
     "status": "partial",
     "provenance": {
@@ -34,15 +12,34 @@
       "model": "hand-written",
       "promptVersion": "none",
       "rubricVersion": "0.1.0",
-      "captureScope": { "pages": 1, "viewports": ["desktop"] }
+      "captureScope": {
+        "pages": 1,
+        "viewports": [
+          "desktop"
+        ]
+      }
     },
     "firstImpression": {
       "perceivedRole": "Frontend engineer",
       "firstNoticedProject": "Transit Times",
-      "explanation": "The heading names the role and a featured project with its technology is visible in the first desktop screen.",
+      "explanation": "The heading names the role, and a featured project with its technology is visible in the first desktop screen.",
       "evidence": [
-        { "kind": "text", "textBlockId": "text_desktop_h1", "quote": "Frontend Engineer" },
-        { "kind": "region", "screenshotId": "shot_desktop_1", "box": { "x": 160, "y": 420, "width": 1120, "height": 360 }, "note": "Featured project card." }
+        {
+          "kind": "text",
+          "textBlockId": "text_desktop_1",
+          "quote": "Frontend Engineer"
+        },
+        {
+          "kind": "region",
+          "screenshotId": "shot_desktop_1",
+          "box": {
+            "x": 40,
+            "y": 126,
+            "width": 952,
+            "height": 145
+          },
+          "note": "Featured project card."
+        }
       ]
     },
     "findings": [
@@ -50,15 +47,25 @@
         "id": "f1",
         "rubricId": "work.contribution",
         "priority": "medium",
-        "viewports": ["desktop"],
+        "viewports": [
+          "desktop"
+        ],
         "title": "The featured project doesn't say what you built or what changed",
         "observation": "The featured card names the project and its language but gives no outcome or role, only a \"View case study\" link.",
         "whyItMatters": "A reviewer skimming the homepage may not click through, so the card is your one chance to show impact.",
         "recommendation": "Add one line about your role and one result, for example how many riders use it or what problem it solved.",
         "howToConfirm": "On rescan, the featured card includes a sentence about your contribution or an outcome.",
         "evidence": [
-          { "kind": "text", "textBlockId": "text_desktop_featured", "quote": "a real-time bus tracker in TypeScript" },
-          { "kind": "text", "textBlockId": "text_desktop_cta", "quote": "View case study" }
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_2",
+            "quote": "a real-time bus tracker in TypeScript"
+          },
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_3",
+            "quote": "View case study"
+          }
         ]
       }
     ],
@@ -66,13 +73,26 @@
       {
         "rubricId": "positioning.target_role",
         "summary": "The main heading states your name and role clearly.",
-        "evidence": [{ "kind": "text", "textBlockId": "text_desktop_h1", "quote": "Alex Kim — Frontend Engineer" }]
+        "evidence": [
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_1",
+            "quote": "Alex Kim — Frontend Engineer"
+          }
+        ]
       }
     ],
     "coverage": {
-      "assessed": ["positioning", "work", "hierarchy"],
+      "assessed": [
+        "positioning",
+        "work",
+        "hierarchy"
+      ],
       "notAssessed": [
-        { "area": "mobile_a11y", "reason": "The mobile view did not finish loading within the time limit, so mobile reading and navigation could not be reviewed. Try rescanning; if it happens again, check what delays your page on phones." }
+        {
+          "area": "mobile_a11y",
+          "reason": "The mobile view did not finish loading within the time limit, so mobile reading and navigation could not be reviewed. Try rescanning; if it happens again, check what delays your page on phones."
+        }
       ]
     }
   }

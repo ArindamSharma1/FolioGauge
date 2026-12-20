@@ -4,7 +4,7 @@ There are about 15 portfolios, drawn from synthetic fixtures built for the proje
 
 ## Status
 
-The set is **not yet labeled**: `manifest.json` has no entries. Fill it in before any model runs. That step completes the Phase 0 exit criterion.
+The set is **not yet labeled or split**. `manifest.json` lists the seven synthetic sites from `fixtures/sites`, with `split` still `null`. The owner's past portfolios still need to be added. Then the owner labels every case, assigns splits and freezes the set before any model runs. That step completes the Phase 0 exit criterion. The planted issues in `fixtures/sites/README.md` are a starting point for labels, not labels.
 
 ## Steps
 

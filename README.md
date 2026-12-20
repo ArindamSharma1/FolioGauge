@@ -70,10 +70,15 @@ corepack pnpm install
 corepack pnpm test              # schema and validation tests
 corepack pnpm typecheck
 corepack pnpm validate:samples  # check fixtures/samples against the schema
+corepack pnpm capture:fixtures  # re-capture the synthetic sites (needs Chromium; see below)
 ```
 
+The first time on a machine, run `corepack pnpm exec playwright install chromium` in `workers/capture`.
+
 - `packages/schema`: Zod schemas for captures and reports, plus evidence validation
-- `fixtures/samples`: typical, incomplete and strong sample reports
+- `fixtures/sites`: seven synthetic portfolios with planted issues; `fixtures/captures`: their real captures
+- `workers/capture`: pinned Playwright, with a local-only fixture capture script
+- `fixtures/samples`: typical, incomplete and strong sample reports, written against real captures
 - `fixtures/eval`: evaluation set manifest and labeling rules (not yet labeled)
 - `docs/phase0/rubric.md`: review rubric v0.1.0 (draft)
 

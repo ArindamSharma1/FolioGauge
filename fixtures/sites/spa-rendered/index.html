@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan Lee</title>
+<style>
+ body{margin:0;font-family:system-ui,sans-serif}
+ #root{padding:40px}
+ .loading{color:#888}
+ .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+ .projects article{border:1px solid #ddd;padding:12px;border-radius:6px}
+</style></head><body>
+<div id="root"><p class="loading">Loading…</p></div>
+<script>
+ // Content only exists after JavaScript runs, like a client-rendered SPA.
+ setTimeout(function () {
+  document.getElementById('root').innerHTML =
+   '<h1>Jordan Lee</h1>' +
+   '<p>Full-stack JavaScript developer. I like Node, React and clean APIs.</p>' +
+   '<h2>Projects</h2><div class="projects">' +
+   '<article><h3>Task Board</h3><p>A Kanban board with drag and drop.</p></article>' +
+   '<article><h3>URL Shortener</h3><p>Node and Postgres service.</p></article>' +
+   '</div>';
+ }, 800);
+</script>
+</body></html>

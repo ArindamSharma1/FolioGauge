@@ -1,37 +1,10 @@
 {
-  "_note": "Synthetic sample for Phase 0. 'Sam Rivera' is a fictional portfolio owner; every value is invented to illustrate the report contract.",
-  "capture": {
-    "captureId": "cap_typical_001",
-    "submittedUrl": "https://sam-rivera.example.com/",
-    "finalUrl": "https://sam-rivera.example.com/",
-    "capturedAt": "2026-12-20T10:00:00Z",
-    "browser": { "name": "chromium", "version": "pinned-placeholder" },
-    "viewports": [
-      { "name": "desktop", "width": 1440, "height": 900 },
-      { "name": "mobile", "width": 390, "height": 844 }
-    ],
-    "screenshots": [
-      { "id": "shot_desktop_1", "viewport": "desktop", "width": 1440, "height": 900, "pageOffsetY": 0 },
-      { "id": "shot_mobile_1", "viewport": "mobile", "width": 390, "height": 844, "pageOffsetY": 0 },
-      { "id": "shot_mobile_2", "viewport": "mobile", "width": 390, "height": 844, "pageOffsetY": 844 }
-    ],
-    "textBlocks": [
-      { "id": "text_desktop_h1", "viewport": "desktop", "role": "heading", "text": "Hi, I'm Sam. I build things.", "selector": "header h1" },
-      { "id": "text_desktop_intro", "viewport": "desktop", "role": "paragraph", "text": "Developer, designer, photographer and lifelong learner. Welcome to my corner of the internet.", "selector": "header p" },
-      { "id": "text_desktop_nav", "viewport": "desktop", "role": "nav", "text": "Home About Blog Photos Contact", "selector": "nav" },
-      { "id": "text_desktop_project1", "viewport": "desktop", "role": "heading", "text": "Budget Buddy — a React expense tracker", "selector": "#projects h3:nth-of-type(1)" },
-      { "id": "text_mobile_h1", "viewport": "mobile", "role": "heading", "text": "Hi, I'm Sam. I build things.", "selector": "header h1" }
-    ],
-    "measurements": [
-      { "id": "meas_mobile_overflow", "viewport": "mobile", "kind": "horizontal_overflow_px", "value": 64, "unit": "px", "selector": ".project-grid" },
-      { "id": "meas_desktop_first_project_y", "viewport": "desktop", "kind": "first_project_top_px", "value": 1310, "unit": "px", "selector": "#projects" }
-    ],
-    "limits": []
-  },
+  "_note": "Hand-written Phase 0 sample report for the synthetic site fixtures/sites/generalist-before. The capture and screenshots are real output of workers/capture; the review text is written by hand to illustrate the contract.",
+  "captureFile": "../captures/generalist-before/capture.json",
   "report": {
     "schemaVersion": "0.1.0",
     "reportId": "rep_typical_001",
-    "captureId": "cap_typical_001",
+    "captureId": "cap_generalist-before",
     "createdAt": "2026-12-20T10:01:00Z",
     "status": "complete",
     "provenance": {
@@ -39,17 +12,37 @@
       "model": "hand-written",
       "promptVersion": "none",
       "rubricVersion": "0.1.0",
-      "captureScope": { "pages": 1, "viewports": ["desktop", "mobile"] }
+      "captureScope": {
+        "pages": 1,
+        "viewports": [
+          "desktop",
+          "mobile"
+        ]
+      }
     },
     "firstImpression": {
       "targetRole": "Frontend developer",
       "perceivedRole": "Generalist creative (developer, designer and photographer)",
       "firstNoticedProject": null,
       "matchesTarget": "partly",
-      "explanation": "The hero lists four identities with equal weight and no project is visible in the first desktop screen, so a reviewer cannot tell that frontend work is the focus.",
+      "explanation": "The hero lists four identities with equal weight and fills the first desktop screen, so no project is visible and frontend work does not stand out.",
       "evidence": [
-        { "kind": "text", "textBlockId": "text_desktop_intro", "quote": "Developer, designer, photographer and lifelong learner." },
-        { "kind": "region", "screenshotId": "shot_desktop_1", "box": { "x": 0, "y": 0, "width": 1440, "height": 900 }, "note": "First desktop screen shows only the hero." }
+        {
+          "kind": "text",
+          "textBlockId": "text_desktop_3",
+          "quote": "Developer, designer, photographer and lifelong learner."
+        },
+        {
+          "kind": "region",
+          "screenshotId": "shot_desktop_1",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1440,
+            "height": 900
+          },
+          "note": "First desktop screen shows only the hero."
+        }
       ]
     },
     "findings": [
@@ -57,57 +50,103 @@
         "id": "f1",
         "rubricId": "positioning.target_role",
         "priority": "high",
-        "viewports": ["desktop", "mobile"],
+        "viewports": [
+          "desktop",
+          "mobile"
+        ],
         "title": "The headline doesn't say you're a frontend developer",
         "observation": "The heading reads \"I build things\" and the intro lists four roles with equal weight.",
         "whyItMatters": "Someone screening for frontend roles looks for the role in the first few seconds. A broad intro makes them guess.",
         "recommendation": "Lead with the role and focus, for example \"Frontend developer building accessible React apps\", and move the other interests to the About section.",
         "howToConfirm": "On rescan, the first heading or intro sentence names the frontend role.",
         "evidence": [
-          { "kind": "text", "textBlockId": "text_desktop_h1", "quote": "I build things" },
-          { "kind": "text", "textBlockId": "text_desktop_intro", "quote": "Developer, designer, photographer" }
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_2",
+            "quote": "I build things"
+          },
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_3",
+            "quote": "Developer, designer, photographer"
+          }
         ]
       },
       {
         "id": "f2",
         "rubricId": "work.discoverability",
         "priority": "high",
-        "viewports": ["desktop"],
+        "viewports": [
+          "desktop"
+        ],
         "title": "Your projects start below the first screen, and there's no Projects link",
-        "observation": "The first project begins about 1,310 px down the page, and the navigation has no link to projects.",
+        "observation": "The projects section starts 1,211 px down the page, and the navigation has no link to it.",
         "whyItMatters": "A reviewer who doesn't scroll will leave without seeing your work.",
-        "recommendation": "Add a Projects link to the navigation and bring one featured project, such as Budget Buddy, into the first screen.",
-        "howToConfirm": "On rescan, the navigation includes a Projects link and the first project starts within the first 900 px.",
+        "recommendation": "Add a Projects link to the navigation and bring a featured project, such as Budget Buddy, into the first screen.",
+        "howToConfirm": "On rescan, the navigation includes a Projects link and the projects section starts within the first screen.",
         "evidence": [
-          { "kind": "measurement", "measurementId": "meas_desktop_first_project_y" },
-          { "kind": "text", "textBlockId": "text_desktop_nav", "quote": "Home About Blog Photos Contact" }
+          {
+            "kind": "measurement",
+            "measurementId": "meas_desktop_first_project_top"
+          },
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_1",
+            "quote": "Home About Blog Photos Contact"
+          }
         ]
       },
       {
         "id": "f3",
         "rubricId": "mobile_a11y.overflow",
-        "priority": "medium",
-        "viewports": ["mobile"],
-        "title": "The project grid scrolls sideways on phones",
-        "observation": "At 390 px wide, the project grid is 64 px wider than the screen.",
-        "whyItMatters": "Sideways scrolling makes the page feel broken on a phone, where many first visits happen.",
+        "priority": "high",
+        "viewports": [
+          "mobile"
+        ],
+        "title": "The project grid runs off the side of the phone screen",
+        "observation": "At 390 px wide, the page is 598 px wider than the screen because the project grid keeps three fixed columns. Only one card is visible.",
+        "whyItMatters": "Sideways scrolling makes the page feel broken on a phone, and your other projects are easy to miss.",
         "recommendation": "Let the grid wrap to a single column on narrow screens.",
         "howToConfirm": "On rescan, the mobile horizontal overflow measurement is 0 px.",
         "evidence": [
-          { "kind": "measurement", "measurementId": "meas_mobile_overflow" },
-          { "kind": "region", "screenshotId": "shot_mobile_2", "box": { "x": 0, "y": 120, "width": 390, "height": 420 } }
+          {
+            "kind": "measurement",
+            "measurementId": "meas_mobile_overflow"
+          },
+          {
+            "kind": "region",
+            "screenshotId": "shot_mobile_2",
+            "box": {
+              "x": 0,
+              "y": 470,
+              "width": 390,
+              "height": 180
+            },
+            "note": "Second project card is cut off at the right edge."
+          }
         ]
       }
     ],
     "strengths": [
       {
         "rubricId": "work.project_context",
-        "summary": "Project titles say what each project is and which technology it uses.",
-        "evidence": [{ "kind": "text", "textBlockId": "text_desktop_project1", "quote": "a React expense tracker" }]
+        "summary": "The first project title says what it is and which technology it uses.",
+        "evidence": [
+          {
+            "kind": "text",
+            "textBlockId": "text_desktop_5",
+            "quote": "a React expense tracker"
+          }
+        ]
       }
     ],
     "coverage": {
-      "assessed": ["positioning", "work", "hierarchy", "mobile_a11y"],
+      "assessed": [
+        "positioning",
+        "work",
+        "hierarchy",
+        "mobile_a11y"
+      ],
       "notAssessed": []
     }
   }
