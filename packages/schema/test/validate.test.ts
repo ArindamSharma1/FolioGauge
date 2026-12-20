@@ -78,4 +78,33 @@ describe("validateReport rejects unsupported reports", () => {
     s.report.schemaVersion = "9.9.9";
     expect(validateReport(s.report, s.capture).ok).toBe(false);
   });
+
+  it("rejects a complete review when only desktop was captured", () => {
+    const s = fresh();
+    s.capture.screenshots = s.capture.screenshots.filter((x: { viewport: string }) => x.viewport === "desktop");
+    s.report.findings[2].evidence = [s.report.findings[2].evidence[0]];
+    const msg = messages(validateReport(s.report, s.capture));
+    expect(msg).toContain("no screenshots were captured for: mobile");
+    expect(msg).toContain("declares [desktop, mobile]");
+  });
+
+  it("rejects a complete review that skipped a rubric group", () => {
+    const s = load("03-strong.json");
+    s.report.coverage.assessed = ["positioning", "work", "hierarchy"];
+    s.report.findings = [];
+    s.report.strengths = s.report.strengths.slice(0, 2);
+    expect(messages(validateReport(s.report, s.capture))).toContain("these groups were not assessed: mobile_a11y");
+  });
+
+  it("rejects a number that disagrees with the cited measurement", () => {
+    const s = fresh();
+    s.report.findings[2].observation = "At 390 px wide, the project grid is 120 px wider than the screen.";
+    expect(messages(validateReport(s.report, s.capture))).toContain("the number 120 is not backed");
+  });
+
+  it("rejects evidence from a viewport the finding is not about", () => {
+    const s = fresh();
+    s.report.findings[2].evidence.push({ kind: "text", textBlockId: "text_desktop_h1", quote: "I build things" });
+    expect(messages(validateReport(s.report, s.capture))).toContain("cites desktop evidence");
+  });
 });

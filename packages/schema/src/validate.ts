@@ -1,5 +1,6 @@
 import { Capture } from "./capture.js";
-import { EvidenceRef, Report } from "./report.js";
+import { EvidenceRef, Report, RubricGroup } from "./report.js";
+import type { ViewportName } from "./capture.js";
 
 export const MAX_HIGH_PRIORITY = 3;
 
@@ -15,6 +16,44 @@ export type ValidationResult =
 /** Collapse whitespace and unify quotes so a faithful quote is not rejected over formatting. */
 function normalize(text: string): string {
   return text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/** The viewport of the capture item a reference points at, or undefined if it does not resolve. */
+function refViewport(ref: EvidenceRef, capture: Capture): ViewportName | undefined {
+  switch (ref.kind) {
+    case "region":
+      return capture.screenshots.find((s) => s.id === ref.screenshotId)?.viewport;
+    case "text":
+      return capture.textBlocks.find((b) => b.id === ref.textBlockId)?.viewport;
+    case "measurement":
+      return capture.measurements.find((m) => m.id === ref.measurementId)?.viewport;
+  }
+}
+
+const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
+const toNumber = (raw: string) => Number(raw.replace(/,/g, ""));
+
+/**
+ * Every number stated in a finding's title or observation must come from the
+ * capture: a cited measurement value, a cited quote, or the tested viewport
+ * size. This stops a report from restating a measurement with a different value.
+ */
+function checkNumbers(text: string, refs: EvidenceRef[], capture: Capture, path: string, issues: ValidationIssue[]): void {
+  const allowed = new Set<number>();
+  for (const v of capture.viewports) allowed.add(v.width).add(v.height);
+  for (const ref of refs) {
+    if (ref.kind === "measurement") {
+      const m = capture.measurements.find((x) => x.id === ref.measurementId);
+      if (typeof m?.value === "number") allowed.add(m.value);
+    } else if (ref.kind === "text") {
+      for (const n of ref.quote.match(NUMBER) ?? []) allowed.add(toNumber(n));
+    }
+  }
+  for (const raw of text.match(NUMBER) ?? []) {
+    if (!allowed.has(toNumber(raw))) {
+      issues.push({ path, message: `the number ${raw} is not backed by a cited measurement or quote` });
+    }
+  }
 }
 
 function checkRef(ref: EvidenceRef, capture: Capture, path: string, issues: ValidationIssue[]): void {
@@ -75,11 +114,33 @@ export function validateReport(rawReport: unknown, rawCapture: unknown): Validat
     issues.push({ path: "report.captureId", message: `does not match capture '${c.captureId}'` });
   }
 
+  // The capture scope is derived from what was actually captured, not from what the report says.
+  const captured = new Set(c.screenshots.map((s) => s.viewport));
+  const declared = new Set(r.provenance.captureScope.viewports);
+  const sameScope = captured.size === declared.size && [...captured].every((v) => declared.has(v));
+  if (!sameScope) {
+    issues.push({
+      path: "report.provenance.captureScope.viewports",
+      message: `declares [${[...declared].join(", ")}] but the capture has screenshots for [${[...captured].join(", ")}]`,
+    });
+  }
+
   const findingIds = new Set<string>();
   r.findings.forEach((f, fi) => {
-    if (findingIds.has(f.id)) issues.push({ path: `report.findings.${fi}.id`, message: `duplicate finding id '${f.id}'` });
+    const path = `report.findings.${fi}`;
+    if (findingIds.has(f.id)) issues.push({ path: `${path}.id`, message: `duplicate finding id '${f.id}'` });
     findingIds.add(f.id);
-    f.evidence.forEach((ref, ei) => checkRef(ref, c, `report.findings.${fi}.evidence.${ei}`, issues));
+    for (const v of f.viewports) {
+      if (!captured.has(v)) issues.push({ path: `${path}.viewports`, message: `claims the ${v} view, which was not captured` });
+    }
+    f.evidence.forEach((ref, ei) => {
+      checkRef(ref, c, `${path}.evidence.${ei}`, issues);
+      const v = refViewport(ref, c);
+      if (v && !f.viewports.includes(v)) {
+        issues.push({ path: `${path}.evidence.${ei}`, message: `cites ${v} evidence but the finding is about [${f.viewports.join(", ")}]` });
+      }
+    });
+    checkNumbers(`${f.title} ${f.observation}`, f.evidence, c, `${path}.observation`, issues);
   });
   r.strengths.forEach((s, si) =>
     s.evidence.forEach((ref, ei) => checkRef(ref, c, `report.strengths.${si}.evidence.${ei}`, issues)),
@@ -103,6 +164,16 @@ export function validateReport(rawReport: unknown, rawCapture: unknown): Validat
   const missing = r.coverage.notAssessed.length > 0 || r.firstImpression === null;
   if (r.status === "complete" && (missing || c.limits.length > 0)) {
     issues.push({ path: "report.status", message: "'complete' but coverage is missing or the capture recorded limits" });
+  }
+  if (r.status === "complete") {
+    const unassessed = RubricGroup.options.filter((g) => !r.coverage.assessed.includes(g));
+    if (unassessed.length) {
+      issues.push({ path: "report.coverage.assessed", message: `'complete' but these groups were not assessed: ${unassessed.join(", ")}` });
+    }
+    const uncaptured = c.viewports.map((v) => v.name).filter((v) => !captured.has(v));
+    if (uncaptured.length) {
+      issues.push({ path: "report.status", message: `'complete' but no screenshots were captured for: ${uncaptured.join(", ")}` });
+    }
   }
   if (r.status === "partial" && r.coverage.notAssessed.length === 0) {
     issues.push({ path: "report.coverage.notAssessed", message: "a partial report must say what was not assessed" });
