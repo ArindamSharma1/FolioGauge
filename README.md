@@ -2,7 +2,7 @@
 
 FolioGauge helps people improve their portfolio before they apply for jobs. You submit a public portfolio URL, and an AI reviews the rendered page at desktop and mobile widths. It returns a short, prioritized list of changes, each tied to evidence you can see: a screenshot region or a quote from the page. You make a change, rescan, and the report shows what the new capture confirms as fixed.
 
-> **Status (December 2026):** FolioGauge is being rebuilt from scratch. The new app has no runnable code yet. Work starts with the Phase 1 prototype described below. The React/Vite app, FastAPI backend and Supabase integration in this repository are the **legacy** implementation, kept as reference.
+> **Status (December 2026):** FolioGauge is being rebuilt from scratch, and Phase 0 is in progress. The report schema, sample reports and rubric draft exist. Capture, review and the app are not built yet.
 
 ## How a scan works (target design)
 
@@ -57,21 +57,25 @@ db/migrations     versioned SQL migrations
 fixtures/         controlled test portfolios
 ```
 
-## Legacy app (reference only)
+## Legacy app
 
-The current checkout contains the original prototype:
+The original React/Vite + FastAPI prototype was removed on 2026-12-20. Its last state is preserved at the `legacy-final` git tag, and [REBUILD_PLAN.md](REBUILD_PLAN.md) has a full audit of it.
 
-- `src/`: React 19 + Vite frontend with a mock login
-- `backend/`: FastAPI service with a static-HTML heuristic scanner and Supabase storage
+## Development (what runs today)
 
-Its scores come from HTML heuristics, not an AI review. Some features it advertised were never implemented. [REBUILD_PLAN.md](REBUILD_PLAN.md) has a full audit. If you need to run it:
+Requires Node 22 or later. pnpm is used through corepack.
 
 ```bash
-npm install
-npm run dev                     # frontend (on Windows use npm.cmd)
-pip install -r backend/requirements.txt
-python -m uvicorn backend.app.main:app --reload   # backend, needs Supabase config
+corepack pnpm install
+corepack pnpm test              # schema and validation tests
+corepack pnpm typecheck
+corepack pnpm validate:samples  # check fixtures/samples against the schema
 ```
+
+- `packages/schema`: Zod schemas for captures and reports, plus evidence validation
+- `fixtures/samples`: typical, incomplete and strong sample reports
+- `fixtures/eval`: evaluation set manifest and labeling rules (not yet labeled)
+- `docs/phase0/rubric.md`: review rubric v0.1.0 (draft)
 
 ## Contributing
 

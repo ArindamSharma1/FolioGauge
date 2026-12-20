@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /profile
-Disallow: /scan
-
-Sitemap: https://folio-gauge.vercel.app/sitemap.xml

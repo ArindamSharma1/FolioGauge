@@ -35,3 +35,9 @@ env/
 .env
 .env.*
 *.env
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+coverage

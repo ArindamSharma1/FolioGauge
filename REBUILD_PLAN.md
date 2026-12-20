@@ -10,7 +10,7 @@ Start with early-career web developers applying for roles. Use one job-applicati
 
 ## What the current checkout does
 
-This audit covers `master` at `e048500`. Later commits up to `3abcf45` added documentation and skills only; the application audit was not repeated. The repository combines a React 19 and Vite single-page app with a separate Python FastAPI backend. Supabase is the intended backend for account and report data. Vercel configuration covers frontend routing. The README describes Next.js, Prisma, browser capture, an LLM and GitHub enrichment. Those describe ambitions or a different architecture than the one in the checkout.
+This audit covers `master` at `e048500`. The legacy code was removed from the working tree on 2026-12-20 and is preserved at the `legacy-final` tag, so the file links below resolve only at that tag. Later commits up to `3abcf45` added documentation and skills only; the application audit was not repeated. The repository combines a React 19 and Vite single-page app with a separate Python FastAPI backend. Supabase is the intended backend for account and report data. Vercel configuration covers frontend routing. The README describes Next.js, Prisma, browser capture, an LLM and GitHub enrichment. Those describe ambitions or a different architecture than the one in the checkout.
 
 | Area | What is present in the checkout |
 | --- | --- |

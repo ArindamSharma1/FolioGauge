@@ -1,0 +1,90 @@
+{
+  "_note": "Synthetic sample for Phase 0: a strong portfolio with no high-priority fixes. The report should say so rather than invent problems.",
+  "capture": {
+    "captureId": "cap_strong_001",
+    "submittedUrl": "https://priya-n.example.org/",
+    "finalUrl": "https://priya-n.example.org/",
+    "capturedAt": "2026-12-20T12:00:00Z",
+    "browser": { "name": "chromium", "version": "pinned-placeholder" },
+    "viewports": [
+      { "name": "desktop", "width": 1440, "height": 900 },
+      { "name": "mobile", "width": 390, "height": 844 }
+    ],
+    "screenshots": [
+      { "id": "shot_desktop_1", "viewport": "desktop", "width": 1440, "height": 900, "pageOffsetY": 0 },
+      { "id": "shot_mobile_1", "viewport": "mobile", "width": 390, "height": 844, "pageOffsetY": 0 }
+    ],
+    "textBlocks": [
+      { "id": "text_desktop_h1", "viewport": "desktop", "role": "heading", "text": "Priya N. — Frontend developer focused on accessible web apps", "selector": "h1" },
+      { "id": "text_desktop_nav", "viewport": "desktop", "role": "nav", "text": "Work About Resume Contact", "selector": "nav" },
+      { "id": "text_desktop_project1", "viewport": "desktop", "role": "paragraph", "text": "Clinic Booking: I rebuilt the booking flow in React and cut drop-off by 18%.", "selector": ".work li:nth-of-type(1) p" },
+      { "id": "text_desktop_contact", "viewport": "desktop", "role": "link", "text": "Email me", "selector": "header a.contact" },
+      { "id": "text_mobile_h1", "viewport": "mobile", "role": "heading", "text": "Priya N. — Frontend developer focused on accessible web apps", "selector": "h1" }
+    ],
+    "measurements": [
+      { "id": "meas_mobile_overflow", "viewport": "mobile", "kind": "horizontal_overflow_px", "value": 0, "unit": "px" },
+      { "id": "meas_desktop_unnamed_buttons", "viewport": "desktop", "kind": "buttons_without_accessible_name", "value": 1, "selector": ".theme-toggle" }
+    ],
+    "limits": []
+  },
+  "report": {
+    "schemaVersion": "0.1.0",
+    "reportId": "rep_strong_001",
+    "captureId": "cap_strong_001",
+    "createdAt": "2026-12-20T12:01:00Z",
+    "status": "complete",
+    "provenance": {
+      "provider": "sample",
+      "model": "hand-written",
+      "promptVersion": "none",
+      "rubricVersion": "0.1.0",
+      "captureScope": { "pages": 1, "viewports": ["desktop", "mobile"] }
+    },
+    "firstImpression": {
+      "targetRole": "Frontend developer",
+      "perceivedRole": "Frontend developer focused on accessibility",
+      "firstNoticedProject": "Clinic Booking",
+      "matchesTarget": "yes",
+      "explanation": "The heading states the role and focus, and the first project with a measurable outcome is visible without scrolling.",
+      "evidence": [
+        { "kind": "text", "textBlockId": "text_desktop_h1", "quote": "Frontend developer focused on accessible web apps" },
+        { "kind": "region", "screenshotId": "shot_desktop_1", "box": { "x": 120, "y": 500, "width": 1200, "height": 300 } }
+      ]
+    },
+    "findings": [
+      {
+        "id": "f1",
+        "rubricId": "mobile_a11y.accessible_names",
+        "priority": "low",
+        "viewports": ["desktop"],
+        "title": "The theme toggle has no accessible name",
+        "observation": "One button, the theme toggle, has no label that screen readers can announce.",
+        "whyItMatters": "Your portfolio highlights accessibility, so reviewers who check may notice this small gap.",
+        "recommendation": "Add an aria-label such as \"Switch to dark theme\" to the toggle.",
+        "howToConfirm": "On rescan, the count of buttons without an accessible name is 0.",
+        "evidence": [{ "kind": "measurement", "measurementId": "meas_desktop_unnamed_buttons" }]
+      }
+    ],
+    "strengths": [
+      {
+        "rubricId": "positioning.target_role",
+        "summary": "The heading states the role and focus in one line.",
+        "evidence": [{ "kind": "text", "textBlockId": "text_desktop_h1", "quote": "Frontend developer focused on accessible web apps" }]
+      },
+      {
+        "rubricId": "work.contribution",
+        "summary": "Projects state your contribution and a measurable result.",
+        "evidence": [{ "kind": "text", "textBlockId": "text_desktop_project1", "quote": "cut drop-off by 18%" }]
+      },
+      {
+        "rubricId": "mobile_a11y.overflow",
+        "summary": "The page fits the phone screen without sideways scrolling.",
+        "evidence": [{ "kind": "measurement", "measurementId": "meas_mobile_overflow" }]
+      }
+    ],
+    "coverage": {
+      "assessed": ["positioning", "work", "hierarchy", "mobile_a11y"],
+      "notAssessed": []
+    }
+  }
+}

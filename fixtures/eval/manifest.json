@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "splitFrozen": false,
+  "fields": {
+    "id": "case id, e.g. synthetic-generalist-hero",
+    "group": "shared by both versions of a before-and-after pair; otherwise equal to id",
+    "source": "synthetic | owner-past",
+    "url": "local fixture path or public URL",
+    "targetRole": "optional role used for the first-impression check",
+    "split": "tuning | heldout",
+    "tags": "any of: static, js-rendered, strong, incomplete, before, after, injection, target-role, no-target-role"
+  },
+  "cases": []
+}
